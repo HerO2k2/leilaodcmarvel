@@ -39,7 +39,7 @@ button:disabled{opacity:.35;cursor:default}
 .jog small{color:#ddd;display:block}
 .esconde{display:none!important}
 #log{font-size:13px;color:#ccc;margin-top:10px}
-#arena{max-height:70vh;overflow:auto;text-align:left}
+#arena{text-align:left}
 #arena h3{margin-top:16px;text-align:center;color:var(--destaque)}
 .ev{padding:5px 8px;border-left:3px solid var(--borda);margin:4px 0;animation:surge .35s}
 .ev.p3,.ev.p4{border-color:#ffcc33;font-weight:700}
@@ -47,6 +47,28 @@ button:disabled{opacity:.35;cursor:default}
 .ev.res{text-align:center;border:2px solid var(--destaque);border-radius:8px;font-weight:800}
 .ev table{width:100%;border-collapse:collapse;font-size:13px}
 .ev td,.ev th{padding:3px;text-align:center}
+.jog b.passou{color:#ffb347}
+.jog b.completo{color:#5dff8f}
+.fase{text-align:center;font-weight:800;font-size:20px;text-transform:uppercase;border:2px solid var(--destaque);border-radius:8px;padding:8px;background:var(--botao);margin:8px 0}
+#quadro{display:grid;grid-template-columns:1fr 1fr;background:#000;border:2px solid var(--borda);border-radius:10px;overflow:hidden}
+.lado{display:flex;gap:2px;padding:6px 2px;min-height:270px}
+.lado+.lado{border-left:2px dashed var(--borda)}
+.col{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-around;align-items:center;gap:4px}
+.lutador{width:100%;text-align:center;font-size:10px;line-height:1.1;position:relative}
+.lutador span{display:block;min-height:22px;overflow-wrap:anywhere}
+.bola{width:34px;height:34px;margin:2px auto 0;border-radius:50%;background:#5F6ED8;border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-size:18px;position:relative}
+.lado+.lado .bola{background:#BE4FB9}
+.lutador.fora{opacity:.35}
+.lutador.fora .bola{background:#555}
+.lutador.destruido .bola{background:transparent;border-style:dotted}
+.lutador.preso .bola{box-shadow:0 0 0 4px #ffcc33}
+.efeito{position:absolute;left:50%;top:14px;transform:translateX(-50%);font-weight:800;font-size:18px;pointer-events:none;white-space:nowrap;z-index:3}
+#vidas{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;margin-top:8px}
+.vida{position:relative;height:20px;background:#333;border-radius:4px;overflow:hidden;font-size:11px}
+.vida i{position:absolute;left:0;top:0;bottom:0;background:#1e9e45;transition:width .4s}
+.vida span{position:relative;display:block;padding:2px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#narracao{text-align:center;font-weight:700;min-height:44px;margin:8px 0}
+#hist{max-height:35vh;overflow:auto}
 @keyframes surge{from{opacity:0;transform:translateX(-12px)}}
 #queda{margin-bottom:12px;border-color:#ffcc33}
 </style>
@@ -66,7 +88,7 @@ button:disabled{opacity:.35;cursor:default}
 
 <div id="sala" class="esconde">
   <div id="queda" class="box linha esconde"><span style="flex:1">A conexão com a sala caiu.</span><button id="reconectar">Reconectar</button></div>
-  <div class="linha box" style="margin-bottom:12px"><span id="info" style="flex:1"></span><button id="mata">Iniciar mata-mata</button><button id="voltar">Voltar à sala</button><button id="sair">Sair</button></div>
+  <div class="linha box" style="margin-bottom:12px"><span id="info" style="flex:1"></span><button id="mata">Iniciar mata-mata</button><button id="voltar">Voltar à sala</button><button id="som" title="Som">🔊</button><button id="sair">Sair</button></div>
   <div id="config" class="linha box" style="margin-bottom:12px">
     <label>Modo <select id="modo"><option value="mix">DC + Marvel</option><option value="dc">DC</option><option value="marvel">Marvel</option></select></label>
     <label>Bots <select id="bots"></select></label>
@@ -88,7 +110,10 @@ button:disabled{opacity:.35;cursor:default}
         <div id="quem" style="margin-top:8px;font-size:13px"></div>
         <div id="log"></div>
       </div>
-      <div id="torneio" class="esconde"><button id="pular">Pular animação</button><div id="arena"></div></div>
+      <div id="torneio" class="esconde">
+        <div id="pulos" class="linha" style="justify-content:center"><button id="pularLuta">Pular luta</button><button id="pular">Pular tudo</button></div>
+        <div id="arena"><div id="faseAtual"></div><div id="luta" class="esconde"><h3 id="duelo"></h3><div id="quadro"></div><div id="vidas"></div></div><div id="narracao"></div><div id="hist"></div></div>
+      </div>
     </div>
     <div class="box"><h3>Jogadores</h3><div id="lista"></div></div>
   </div>
@@ -127,9 +152,32 @@ const esc = s => String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const rand = a => a[Math.floor(Math.random()*a.length)];
 const embaralhar = a => { for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
 
+const HEROIS_BOT = {
+  marvel:["Homem de Ferro","Thor","Hulk","Homem-Aranha","Pantera Negra","Tempestade","Wolverine","Visão","Ciclope","Nova"],
+  dc:["Batman","Superman","Flash","Aquaman","Zatanna","Shazam","Ravena","Ciborgue","Robin","Estelar"]
+};
+
+// ===== SOM (o navegador só libera depois do primeiro toque) =====
+let audio = null, mudo = false;
+function destravarSom(){
+  const A = window.AudioContext || window.webkitAudioContext;
+  if(!A) return;
+  audio = audio || new A();
+  if(audio.state==="suspended") audio.resume();
+}
+function tocar(){
+  if(mudo || !audio) return;
+  [660,990].forEach((f,i)=>{
+    const o=audio.createOscillator(), g=audio.createGain(), t=audio.currentTime+i*.12;
+    o.type="triangle"; o.frequency.value=f;
+    g.gain.setValueAtTime(.25,t); g.gain.exponentialRampToValueAtTime(.001,t+.18);
+    o.connect(g); g.connect(audio.destination); o.start(t); o.stop(t+.2);
+  });
+}
+
 // ===== SESSÃO (tudo é zerado por limparSessao) =====
 let G, V, meuId, ehHost, ehLocal, ativo, sel, peer = null, conHost = null;
-let codSala, latencia, ultimoHost, tentativas, fotoAtual, mostrados;
+let numSom, codSala, latencia, ultimoHost, tentativas, fotoAtual, mostrados;
 let sessao = 0;              // eventos de uma sessão antiga são ignorados
 const conexoes = new Map();  // conexão -> id do jogador
 const visto = new Map();     // conexão -> último sinal de vida
@@ -143,8 +191,8 @@ function fecharRede(){
 function limparSessao(){
   fecharRede();
   G = V = null; meuId = 0; ehHost = ehLocal = false; ativo = 0; sel = null;
-  codSala = ""; latencia = 0; ultimoHost = 0; tentativas = 0; fotoAtual = undefined; mostrados = 0;
-  $("arena").innerHTML = ""; $("custom").value = ""; $("queda").classList.add("esconde");
+  codSala = ""; numSom = 0; latencia = 0; ultimoHost = 0; tentativas = 0; fotoAtual = undefined; mostrados = 0;
+  limparArena(); $("custom").value = ""; $("queda").classList.add("esconde");
   document.body.className = "";
 }
 
@@ -162,7 +210,8 @@ function comecar(){
   if(!ehHost || G.fase!=="espera") return;
   G.jogadores = G.jogadores.filter(j=>!j.bot);
   const nBots = Math.min(+$("bots").value, 10-G.jogadores.length);
-  for(let i=1;i<=nBots;i++) G.jogadores.push(novoJogador("Bot "+i,true));
+  const nomesBots = embaralhar(G.modo==="mix" ? [...HEROIS_BOT.marvel,...HEROIS_BOT.dc] : [...HEROIS_BOT[G.modo]]);
+  for(let i=0;i<nBots;i++) G.jogadores.push(novoJogador("🤖 "+nomesBots[i],true));
   if(G.jogadores.length<2){ alert("Precisa de pelo menos 2 (jogadores ou bots)."); return; }
   const unis = G.modo==="mix" ? ["dc","marvel"] : [G.modo];
   const todos = embaralhar(unis.flatMap(u => PERSONAGENS[u].flatMap((linha,n)=>linha.split(",").map(nome=>({nome,nivel:n})))));
@@ -241,58 +290,73 @@ function voltarSala(){
 }
 
 // ===== TORNEIO =====
+// Cada personagem tem 100 de vida. Se uma equipe inteira cair, perde; senão vence quem fez mais pontos.
+// Empate: a luta continua e o primeiro a fazer mais 10 pontos vence.
 function batalha(a,b){
-  const lados = [a,b].map((j,s)=>j.time.map((p,i)=>p && {nome:p.nome,nivel:p.nivel,s,frente:i<+j.form[0],vivo:true,preso:false}).filter(Boolean));
+  const lados = [a,b].map((j,s)=>j.time.map((p,i)=>p && {nome:p.nome,nivel:p.nivel,frente:i<+j.form[0],hp:100,preso:false}).filter(Boolean));
+  const ficha = lados.map(l=>l.map(u=>({n:u.nome,f:u.frente}))); // sem raridade
   const bonus = [VENCE[a.form]===b.form?1.1:1, VENCE[b.form]===a.form?1.1:1];
   const ev = [], pts = [0,0];
-  let s = Math.random()<.5?0:1;
-  for(let t=0;t<14;t++, s=1-s){
-    const meus = lados[s].filter(u=>u.vivo), deles = lados[1-s].filter(u=>u.vivo);
-    if(!meus.length || !deles.length) break;
-    const x = rand(meus);
+  let s = Math.random()<.5?0:1, alvo = null;
+  const acabou = () => lados.some(l=>l.every(u=>u.hp<=0));
+  for(let t=0; t<600 && !acabou(); t++, s=1-s){
+    if(t>=18){
+      if(alvo===null){
+        if(pts[0]!==pts[1]) break;
+        alvo = pts[0]+10;
+        ev.push({k:"aviso",x:"Empate em "+pts[0]+"! O primeiro a fazer mais 10 pontos vence."});
+      }
+      if(pts[0]>=alvo || pts[1]>=alvo) break;
+    }
+    const x = rand(lados[s].filter(u=>u.hp>0));
+    const deles = lados[1-s].filter(u=>u.hp>0);
     const frente = deles.filter(u=>u.frente);
     const y = rand(frente.length?frente:deles);
     const solta = x.preso ? x.nome+" se solta. " : "";
     x.preso = false;
     const fa = Math.pow(FORCA[x.nivel],1.2), fd = Math.pow(FORCA[y.nivel],1.2);
     const chance = Math.min(.95,Math.max(.08,fa/(fa+fd)*bonus[s]));
-    if(Math.random()>chance){ ev.push({k:"ev",p:0,x:solta+x.nome+" ataca "+y.nome+", "+y.nome+" desvia"}); continue; }
-    const g = chance+(Math.random()-.5)*.6;
-    let p = g<.4?1 : g<.6?2 : g<.8?3 : 4;
-    if(x.nivel===5 && g>=.6) p = 5;                 // só entidades cósmicas destroem
-    if(y.nivel===5 && x.nivel<5) p = Math.min(p,3); // mortal não mata entidade cósmica
-    const verbo = ["","acerta","imobiliza","nocauteia","mata","destrói"][p];
-    if(p===2) y.preso = true;
-    if(p>=3) y.vivo = false;
+    const base = {k:"ev",s,a:lados[s].indexOf(x),b:lados[1-s].indexOf(y)};
+    if(Math.random()>chance){ ev.push({...base,p:0,hp:y.hp,x:solta+x.nome+" ataca "+y.nome+", "+y.nome+" desvia"}); continue; }
+    let dano = Math.max(8,Math.round(chance*75*(.6+Math.random()*.8)));
+    if(x.nivel-y.nivel>=2 && Math.random()<.3) dano = 100; // golpe fulminante
+    let p;
+    if(dano>=y.hp){
+      p = chance>.7 ? 4 : 3;
+      if(x.nivel===5) p = 5;                          // só entidades cósmicas destroem
+      if(y.nivel===5 && x.nivel<5) p = 3;             // mortal não mata entidade cósmica
+      y.hp = 0; y.preso = false;
+    } else if(Math.random()<.2){ p = 2; y.preso = true; y.hp -= Math.ceil(dano/3); }
+    else { p = 1; y.hp -= dano; }
     pts[s] += p;
-    ev.push({k:"ev",p,x:solta+x.nome+" "+verbo+" "+y.nome+" (+"+p+" · "+[a,b][s].nome+")"});
+    const verbo = ["","acerta","imobiliza","nocauteia","mata","destrói"][p];
+    ev.push({...base,p,hp:y.hp,x:solta+x.nome+" "+verbo+" "+y.nome+" (+"+p+" · "+[a,b][s].nome+")"});
   }
-  // equipe inteira fora perde; senão vale a pontuação
-  const vivos = lados.map(l=>l.filter(u=>u.vivo).reduce((n,u)=>n+FORCA[u.nivel],0));
+  const vivos = lados.map(l=>l.some(u=>u.hp>0));
   let v, como;
   if(!vivos[0] || !vivos[1]){ v = vivos[0]?0:1; como = "eliminou a equipe inteira ("+pts[v]+" x "+pts[1-v]+")"; }
-  else if(pts[0]!==pts[1]){ v = pts[0]>pts[1]?0:1; como = "venceu por "+pts[v]+" x "+pts[1-v]+" pontos"; }
-  else { v = vivos[0]!==vivos[1] ? (vivos[0]>vivos[1]?0:1) : rand([0,1]); como = "venceu no desempate ("+pts[0]+" x "+pts[1]+")"; }
-  return {ev, pts, v:[a,b][v], texto:[a,b][v].nome+" "+como};
+  else { v = pts[0]>=pts[1]?0:1; como = "venceu por "+pts[v]+" x "+pts[1-v]+" pontos"+(alvo===null?"":" no desempate"); }
+  return {ev, pts, ficha, v:[a,b][v], texto:[a,b][v].nome+" "+como};
 }
-function disputar(a,b){
+function disputar(a,b,fase){
   const r = batalha(a,b);
-  if(!a.bot || !b.bot) G.chave.push({k:"t",x:a.nome+" ⚔ "+b.nome},...r.ev); // bot x bot mostra só o resultado
-  G.chave.push({k:"res",x:r.texto});
+  // bot x bot mostra só o resultado
+  if(!a.bot || !b.bot) G.chave.push({k:"luta",fase,nomes:[a.nome,b.nome],ficha:r.ficha},...r.ev);
+  G.chave.push({k:"res",fase,x:r.texto});
   return r;
 }
 function mataMata(){
   if(!ehHost || G.fase!=="formacao") return;
   const todos = embaralhar([...G.jogadores]);
-  let finalistas = todos;
+  let vivos = todos;
   if(todos.length>2){
     const grupos = todos.length>=6 ? [todos.filter((_,i)=>i%2===0), todos.filter((_,i)=>i%2===1)] : [todos];
     const tabelas = grupos.map((g,n)=>{
-      const nomeG = "Grupo "+"AB"[n];
-      G.chave.push({k:"t",x:"Fase de grupos · "+nomeG+": "+g.map(j=>j.nome).join(", ")});
+      const nomeG = "Grupo "+"AB"[n], fase = "Fase de grupos · "+nomeG;
+      G.chave.push({k:"t",x:fase,d:g.map(j=>j.nome).join(", ")});
       const tab = g.map(j=>({j,v:0,saldo:0,pro:0,sorte:Math.random()}));
       for(let i=0;i<g.length;i++) for(let k=i+1;k<g.length;k++){
-        const r = disputar(g[i],g[k]);
+        const r = disputar(g[i],g[k],fase);
         [[i,0],[k,1]].forEach(([t,s])=>{ tab[t].pro+=r.pts[s]; tab[t].saldo+=r.pts[s]-r.pts[1-s]; if(r.v===g[t]) tab[t].v++; });
       }
       tab.sort((p,q)=>q.v-p.v || q.saldo-p.saldo || q.pro-p.pro || q.sorte-p.sorte);
@@ -301,13 +365,18 @@ function mataMata(){
     });
     if(grupos.length===2){
       const [A,B] = tabelas;
-      G.chave.push({k:"t",x:"Semifinais"});
-      finalistas = [disputar(A[0],B[1]).v, disputar(B[0],A[1]).v];
-    } else finalistas = tabelas[0].slice(0,2);
+      // 8 ou mais: quartas com os 4 melhores de cada grupo; 6 ou 7: direto na semifinal
+      vivos = todos.length>=8 ? [A[0],B[3],B[1],A[2],B[0],A[3],A[1],B[2]] : [A[0],B[1],B[0],A[1]];
+    } else vivos = tabelas[0].slice(0,2);
   }
-  G.chave.push({k:"t",x:"Grande final"});
-  const campeao = disputar(finalistas[0],finalistas[1]).v;
-  G.chave.push({k:"res",x:"🏆 Campeão: "+campeao.nome});
+  while(vivos.length>1){
+    const fase = {8:"Quartas de final",4:"Semifinal",2:"Grande final"}[vivos.length];
+    G.chave.push({k:"t",x:fase});
+    const prox = [];
+    for(let i=0;i<vivos.length;i+=2) prox.push(disputar(vivos[i],vivos[i+1],fase).v);
+    vivos = prox;
+  }
+  G.chave.push({k:"fim",x:"🏆 Campeão: "+vivos[0].nome});
   G.fase = "fim";
   enviar();
 }
@@ -464,18 +533,89 @@ const aviso = t => $("aviso").textContent = t;
 function abrirSala(){ $("lobby").classList.add("esconde"); $("sala").classList.remove("esconde"); }
 const mostra = (id,sim) => $(id).classList.toggle("esconde",!sim);
 
-function itemTorneio(c){
-  if(c.k==="t") return "<h3>"+esc(c.x)+"</h3>";
-  if(c.k==="tab") return `<div class="ev"><table><tr><th>${esc(c.x)}</th><th>Pts</th><th>Vit.</th><th>Saldo</th></tr>${c.l.map(l=>`<tr>${l.map(v=>"<td>"+esc(v)+"</td>").join("")}</tr>`).join("")}</table></div>`;
-  return `<div class="ev ${c.k==="res"?"res":"p"+Number(c.p)}">${esc(c.x)}</div>`;
+let esperaArena = 0;
+const lutador = (s,i) => $("quadro").querySelector(`[data-l="${s}-${i}"]`);
+function montarLuta(c){
+  $("duelo").textContent = c.nomes[0]+" ⚔ "+c.nomes[1];
+  $("quadro").innerHTML = c.ficha.map((time,s)=>{
+    const col = frente => `<div class="col">${time.map((u,i)=>u.f===frente?`<div class="lutador" data-l="${s}-${i}"><span>${esc(u.n)}</span><div class="bola"></div></div>`:"").join("")}</div>`;
+    // a linha de frente fica perto do centro
+    return `<div class="lado">${s===0?col(false)+col(true):col(true)+col(false)}</div>`;
+  }).join("");
+  const barra = (s,i) => { const u=c.ficha[s][i]; return u?`<div class="vida" data-v="${s}-${i}"><i style="width:100%"></i><span>[100/100] ${esc(u.n)}</span></div>`:"<div></div>"; };
+  $("vidas").innerHTML = [0,1,2,3,4,5].map(i=>barra(0,i)+barra(1,i)).join("");
+  mostra("luta",true);
 }
-function revelar(quantos){
+function efeito(el,texto){
+  const e = document.createElement("div");
+  e.className = "efeito"; e.textContent = texto; el.appendChild(e);
+  if(e.animate) e.animate([{marginTop:"0px",opacity:1},{marginTop:"-22px",opacity:0}],{duration:1100,fill:"forwards"});
+  setTimeout(()=>e.remove(),1100);
+}
+function golpe(c,animar){
+  const a = lutador(c.s,c.a), b = lutador(1-c.s,c.b);
+  if(!a || !b) return;
+  a.classList.remove("preso");
+  const barra = $("vidas").querySelector(`[data-v="${1-c.s}-${c.b}"]`);
+  barra.querySelector("i").style.width = c.hp+"%";
+  barra.querySelector("span").textContent = "["+c.hp+"/100] "+b.querySelector("span").textContent;
+  const aplicar = () => {
+    if(c.p===2) b.classList.add("preso");
+    if(c.p>=3){ b.classList.add("fora"); b.classList.remove("preso"); b.querySelector(".bola").textContent = ["💫","💀",""][c.p-3]; }
+    if(c.p===5) b.classList.add("destruido");
+  };
+  if(!animar || !a.animate) return aplicar();
+  const de = a.querySelector(".bola"), para = b.querySelector(".bola");
+  const r1 = de.getBoundingClientRect(), r2 = para.getBoundingClientRect();
+  de.style.zIndex = 2;
+  de.animate([{transform:"none"},{transform:`translate(${(r2.left-r1.left)*.8}px,${(r2.top-r1.top)*.8}px)`},{transform:"none"}],{duration:600,easing:"ease-in-out"});
+  setTimeout(()=>{
+    if(c.p===0){ para.animate([{transform:"none"},{transform:"translateY(-18px)"},{transform:"none"}],{duration:400}); efeito(b,"💨"); }
+    else {
+      efeito(b,["","💥","⛓️","💫","💀","☄️"][c.p]);
+      para.animate(c.p===5 ? [{transform:"scale(1)"},{transform:"scale(2.6) rotate(180deg)",opacity:0},{transform:"scale(1)"}]
+        : [{transform:"translateX(0)"},{transform:"translateX(-7px)"},{transform:"translateX(7px)"},{transform:"translateX(0)"}],{duration:c.p===5?700:300});
+    }
+    aplicar();
+  },300);
+}
+const historico = html => { $("hist").insertAdjacentHTML("afterbegin",html); };
+function aplicarEntrada(c,animar){
+  if(c.k==="t"){
+    mostra("luta",false);
+    $("faseAtual").innerHTML = `<div class="fase">${esc(c.x)}</div>`;
+    $("narracao").textContent = c.d||"";
+    historico("<h3>"+esc(c.x)+"</h3>");
+  } else if(c.k==="luta"){
+    $("faseAtual").innerHTML = `<div class="fase">${esc(c.fase)}</div>`;
+    $("narracao").textContent = "Lutem!";
+    montarLuta(c);
+  } else if(c.k==="ev"){ golpe(c,animar); $("narracao").textContent = c.x; }
+  else if(c.k==="aviso") $("narracao").textContent = c.x;
+  else if(c.k==="res"){ $("narracao").textContent = c.x; historico(`<div class="ev res">${esc(c.x)}</div>`); }
+  else if(c.k==="tab") historico(`<div class="ev"><table><tr><th>${esc(c.x)}</th><th>Pts</th><th>Vit.</th><th>Saldo</th></tr>${c.l.map(l=>`<tr>${l.map(v=>"<td>"+esc(v)+"</td>").join("")}</tr>`).join("")}</table></div>`);
+  else if(c.k==="fim"){
+    mostra("luta",false);
+    $("faseAtual").innerHTML = `<div class="fase">${esc(c.x)}</div>`;
+    $("narracao").textContent = "";
+    historico(`<div class="ev res">${esc(c.x)}</div>`);
+  }
+}
+function revelar(quantos,animar){
   if(!V) return;
-  const fim = Math.min(V.chave.length, mostrados+quantos);
-  if(fim===mostrados) return;
-  while(mostrados<fim) $("arena").insertAdjacentHTML("beforeend",itemTorneio(V.chave[mostrados++]));
-  $("arena").scrollTop = $("arena").scrollHeight;
-  mostra("pular",mostrados<V.chave.length);
+  while(quantos-->0 && mostrados<V.chave.length){
+    const c = V.chave[mostrados++];
+    aplicarEntrada(c,animar);
+    esperaArena = Date.now()+({res:2600,t:2200,luta:1500,aviso:2000}[c.k]||1100);
+  }
+  mostra("pulos",mostrados<V.chave.length);
+}
+function pularLuta(){
+  while(V && mostrados<V.chave.length){ const k=V.chave[mostrados].k; revelar(1,false); if(k==="res") break; }
+}
+function limparArena(){
+  mostrados = 0; esperaArena = 0; mostra("luta",false);
+  for(const id of ["faseAtual","narracao","hist","quadro","vidas","duelo"]) $(id).innerHTML = "";
 }
 function desenhar(){
   const eu = V.jogadores[ehLocal?ativo:meuId];
@@ -486,7 +626,9 @@ function desenhar(){
   mostra("mata",ehHost&&V.fase==="formacao");
   mostra("voltar",ehHost&&V.fase!=="espera");
   mostra("leilao",V.fase!=="fim"); mostra("torneio",V.fase==="fim");
-  if(!V.chave.length){ mostrados=0; $("arena").innerHTML=""; }
+  if(!V.chave.length && mostrados) limparArena();
+  if(V.fase==="leilao" && V.num!==numSom){ numSom = V.num; tocar(); }
+  if(V.fase!=="leilao") numSom = 0;
 
   $("donoTime").textContent = "Equipe de "+eu.nome;
   const frente = +eu.form[0];
@@ -494,7 +636,7 @@ function desenhar(){
   $("time").innerHTML = `<div class="formacao"><small>Frente</small><div class="fileira">${[0,1,2,3,4,5].slice(0,frente).map(slot).join("")}</div><small>Trás</small><div class="fileira">${[0,1,2,3,4,5].slice(frente).map(slot).join("")}</div></div>`;
   $("formacao").value = eu.form;
 
-  $("lista").innerHTML = V.jogadores.map(j=>`<div class="jog ${V.lider===j.id?"lider":""} ${ehLocal&&ativo===j.id?"ativo":""}" data-id="${j.id}"><b>${esc(j.nome)}</b> · 💰${j.moedas} · ${j.time.filter(Boolean).length}/6 ${V.passou.includes(j.id)?"⏭":""} ${j.on?"":"(caiu)"}<small>${j.time.filter(Boolean).map(p=>esc(p.nome)).join(", ")}</small></div>`).join("");
+  $("lista").innerHTML = V.jogadores.map(j=>`<div class="jog ${V.lider===j.id?"lider":""} ${ehLocal&&ativo===j.id?"ativo":""}" data-id="${j.id}"><b class="${j.time.filter(Boolean).length>=6?"completo":V.passou.includes(j.id)?"passou":""}">${esc(j.nome)}</b> · 💰${j.moedas} · ${j.time.filter(Boolean).length}/6 ${V.passou.includes(j.id)?"⏭":""} ${j.on?"":"(caiu)"}<small>${j.time.filter(Boolean).map(p=>esc(p.nome)).join(", ")}</small></div>`).join("");
 
   const nome = V.atual ? V.atual.nome : null;
   if(nome!==fotoAtual){
@@ -527,7 +669,11 @@ $("reconectar").onclick = () => { tentativas=0; conectar(codSala); };
 $("modo").onchange = () => { if(ehHost && G.fase==="espera"){ G.modo=$("modo").value; enviar(); } };
 $("comecar").onclick = comecar;
 $("mata").onclick = mataMata;
-$("pular").onclick = () => revelar(Infinity);
+$("pular").onclick = () => revelar(Infinity,false);
+$("pularLuta").onclick = pularLuta;
+$("som").onclick = () => { mudo=!mudo; $("som").textContent = mudo?"🔇":"🔊"; };
+document.addEventListener("pointerdown",destravarSom);
+document.addEventListener("keydown",destravarSom);
 $("passar").onclick = () => acao({t:"passar"});
 $("mais1").onclick = () => acao({t:"lance",v:V.lance+1});
 $("mais5").onclick = () => acao({t:"lance",v:V.lance+5});
@@ -547,7 +693,7 @@ setInterval(()=>{
   $("timer").textContent = t;
   $("timer").classList.toggle("fim",t!=="-"&&t<=3);
 },200);
-setInterval(()=>{ if(V && V.fase==="fim") revelar(1); },800);
+setInterval(()=>{ if(V && V.fase==="fim" && Date.now()>=esperaArena) revelar(1,true); },100);
 // sinal de vida: detecta quedas que o navegador não avisa
 setInterval(()=>{
   const agora = Date.now();
