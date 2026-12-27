@@ -5,13 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Leilão de Heróis</title>
 <style>
+/* cores por modo: mix (roxo e rosa), marvel (vermelho), dc (azul) */
+body{--bg:#0f0714;--painel:#2a1236;--borda:#7b3fbf;--botao:#BE4FB9;--destaque:#ff9be3}
+body.marvel{--bg:#080303;--painel:#3a0e07;--borda:#761423;--botao:#761423;--destaque:#ffffff}
+body.dc{--bg:#05070f;--painel:#121838;--borda:#5F6ED8;--botao:#5F6ED8;--destaque:#94C4FF}
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,sans-serif;background:#10131c;color:#eef;padding:12px}
+body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:#fff;padding:12px}
 h1,h2,h3{margin:4px 0 10px}
-.box{background:#1a1f2e;border:1px solid #2c3550;border-radius:12px;padding:12px}
-input,select,button{font:inherit;padding:8px 10px;border-radius:8px;border:1px solid #3a4566;background:#252c42;color:#eef}
-button{cursor:pointer;background:#3457d5;border-color:#4a6cf0}
-button:disabled{opacity:.4;cursor:default}
+h2,h3{text-transform:uppercase;letter-spacing:1px}
+.box{background:linear-gradient(170deg,var(--painel),#0c0a0f);border:2px solid var(--borda);border-radius:12px;padding:12px}
+input,select,button{font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--borda);background:#000;color:#fff}
+button{cursor:pointer;background:var(--botao);border-color:var(--destaque);font-weight:700}
+button:disabled{opacity:.35;cursor:default}
 #lobby{max-width:460px;margin:20px auto;display:flex;flex-direction:column;gap:10px}
 .linha{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .linha>input{flex:1;min-width:0}
@@ -19,23 +24,31 @@ button:disabled{opacity:.4;cursor:default}
 @media(max-width:900px){#jogo{grid-template-columns:1fr}#centro{order:-1}}
 .formacao{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
 .fileira{display:flex;justify-content:center;gap:6px}
-.slot{width:56px;height:70px;border:2px dashed #46527a;border-radius:8px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:10px;cursor:pointer;overflow:hidden;padding:2px;word-break:break-word}
-.slot.cheio{border-style:solid;background:#252c42}
-.slot.sel{border-color:#ffd24a}
-#centro{text-align:center}
+.slot{width:56px;height:70px;border:2px dashed var(--borda);border-radius:8px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:10px;cursor:pointer;overflow:hidden;padding:2px;word-break:break-word}
+.slot.cheio{border-style:solid;background:#000}
+.slot.sel{border-color:var(--destaque);box-shadow:0 0 8px var(--destaque)}
+#centro{text-align:center;min-width:0}
 #timer{font-size:44px;font-weight:800}
-#timer.fim{color:#ff5c5c}
-#foto{width:220px;height:280px;margin:8px auto;border-radius:12px;background:linear-gradient(160deg,#323c60,#151a2b);display:flex;align-items:center;justify-content:center;font-size:64px;font-weight:800;position:relative;overflow:hidden}
+#timer.fim{color:#ffcc33}
+#foto{width:220px;height:280px;margin:8px auto;border-radius:12px;border:3px solid var(--destaque);background:linear-gradient(160deg,var(--botao),#000);display:flex;align-items:center;justify-content:center;font-size:64px;font-weight:800;position:relative;overflow:hidden}
 #foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#valor{font-size:26px;color:#ffd24a;margin:6px}
-.jog{border:1px solid #2c3550;border-radius:8px;padding:6px 8px;margin-bottom:6px;font-size:13px}
-.jog.lider{border-color:#ffd24a}
-.jog.ativo{background:#2d3a66}
-.jog small{color:#aab;display:block}
+#valor{font-size:26px;color:var(--destaque);margin:6px}
+.jog{border:1px solid var(--borda);border-radius:8px;padding:6px 8px;margin-bottom:6px;font-size:13px}
+.jog.lider{border-color:var(--destaque);box-shadow:0 0 6px var(--destaque)}
+.jog.ativo{background:var(--botao)}
+.jog small{color:#ddd;display:block}
 .esconde{display:none!important}
-#log{font-size:13px;color:#aab;margin-top:10px}
-#chave{margin-top:12px}
-.luta{padding:6px 0;border-bottom:1px solid #2c3550}
+#log{font-size:13px;color:#ccc;margin-top:10px}
+#arena{max-height:70vh;overflow:auto;text-align:left}
+#arena h3{margin-top:16px;text-align:center;color:var(--destaque)}
+.ev{padding:5px 8px;border-left:3px solid var(--borda);margin:4px 0;animation:surge .35s}
+.ev.p3,.ev.p4{border-color:#ffcc33;font-weight:700}
+.ev.p5{border-color:#fff;background:var(--botao);font-weight:800}
+.ev.res{text-align:center;border:2px solid var(--destaque);border-radius:8px;font-weight:800}
+.ev table{width:100%;border-collapse:collapse;font-size:13px}
+.ev td,.ev th{padding:3px;text-align:center}
+@keyframes surge{from{opacity:0;transform:translateX(-12px)}}
+#queda{margin-bottom:12px;border-color:#ffcc33}
 </style>
 </head>
 <body>
@@ -43,32 +56,39 @@ button:disabled{opacity:.4;cursor:default}
 <div id="lobby" class="box">
   <h2>Leilão de Heróis</h2>
   <input id="nome" placeholder="Seu nome" maxlength="16">
-  <label>Modo <select id="modo"><option value="mix">DC + Marvel</option><option value="dc">DC</option><option value="marvel">Marvel</option></select></label>
-  <label>Bots <select id="bots"></select></label>
   <button id="criar">Criar sala online</button>
   <div class="linha"><input id="codigo" placeholder="Código da sala" maxlength="5"><button id="entrar">Entrar</button></div>
-  <hr style="width:100%;border-color:#2c3550">
+  <hr style="width:100%;border-color:var(--borda)">
   <label>Modo local (transmissão de tela): quantos jogadores? <select id="qtd"></select></label>
   <button id="local">Jogar local</button>
   <div id="aviso"></div>
 </div>
 
 <div id="sala" class="esconde">
-  <div class="linha box" style="margin-bottom:12px"><span id="info" style="flex:1"></span><button id="comecar">Começar</button><button id="mata">Iniciar mata-mata</button></div>
+  <div id="queda" class="box linha esconde"><span style="flex:1">A conexão com a sala caiu.</span><button id="reconectar">Reconectar</button></div>
+  <div class="linha box" style="margin-bottom:12px"><span id="info" style="flex:1"></span><button id="mata">Iniciar mata-mata</button><button id="voltar">Voltar à sala</button><button id="sair">Sair</button></div>
+  <div id="config" class="linha box" style="margin-bottom:12px">
+    <label>Modo <select id="modo"><option value="mix">DC + Marvel</option><option value="dc">DC</option><option value="marvel">Marvel</option></select></label>
+    <label>Bots <select id="bots"></select></label>
+    <label>Personagens no leilão <select id="limite"><option value="0">Todos</option><option>30</option><option>60</option><option>90</option><option>120</option></select></label>
+    <button id="comecar">Começar partida</button>
+  </div>
   <div id="jogo">
     <div class="box"><h3 id="donoTime">Sua equipe</h3><div id="time"></div>
       <label>Formação (frente-trás)<br><select id="formacao"><option>3-3</option><option>2-4</option><option>4-2</option></select></label>
-      <p style="font-size:12px;color:#aab">Toque em dois espaços para trocar de lugar.<br>4-2 vence 3-3, 3-3 vence 2-4, 2-4 vence 4-2.</p></div>
+      <p style="font-size:12px;color:#ccc">Toque em dois espaços para trocar de lugar. A linha de trás só é atacada quando a da frente cai.<br>4-2 vence 3-3, 3-3 vence 2-4, 2-4 vence 4-2.</p></div>
     <div id="centro" class="box">
-      <div id="timer">-</div>
-      <div id="foto"></div>
-      <h2 id="personagem">Aguardando</h2>
-      <div>Valor inicial: 1 moeda</div>
-      <div id="valor"></div>
-      <div class="linha" style="justify-content:center"><button id="mais1">+1</button><button id="mais5">+5</button><input id="custom" type="number" min="1" max="100" placeholder="Valor" style="width:90px"><button id="darValor">Dar lance</button></div>
-      <div id="quem" style="margin-top:8px;font-size:13px"></div>
-      <div id="log"></div>
-      <div id="chave"></div>
+      <div id="leilao">
+        <div id="contador"></div>
+        <div id="timer">-</div>
+        <div id="foto"></div>
+        <h2 id="personagem">Aguardando</h2>
+        <div id="valor"></div>
+        <div class="linha" style="justify-content:center"><button id="mais1">+1</button><button id="mais5">+5</button><input id="custom" type="number" min="1" max="100" placeholder="Valor" style="width:90px"><button id="darValor">Dar lance</button><button id="passar">Passar ⏭</button></div>
+        <div id="quem" style="margin-top:8px;font-size:13px"></div>
+        <div id="log"></div>
+      </div>
+      <div id="torneio" class="esconde"><button id="pular">Pular animação</button><div id="arena"></div></div>
     </div>
     <div class="box"><h3>Jogadores</h3><div id="lista"></div></div>
   </div>
@@ -77,82 +97,111 @@ button:disabled{opacity:.4;cursor:default}
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>
 // ===== PERSONAGENS =====
-// Cada linha é um nível de força (1 = mais fraco ... 6 = mais forte). Edite à vontade.
+// Cada linha é um nível de força (1 = mais fraco ... 6 = entidades cósmicas). Edite à vontade.
 const PERSONAGENS = {
 marvel: [
-"Yelena Belova,Soldado Invernal,Senhor das Estrelas,Gamora,Rocket,Viúva Negra,Gavião Arqueiro,Justiceiro,Falcão,Mantis,Demolidor,Elektra,Kate Bishop,Máquina de Combate,Homem-Formiga,Vespa,Gata Negra,Shang-Chi,Mercenário,Kraven",
-"Capitão América,Homem-Aranha,Pantera Negra,Wolverine,Deadpool,Groot,Drax,Punho de Ferro,Luke Cage,Ciclope,Fera,Noturno,Gambit,Venom,Duende Verde,Doutor Octopus,Motoqueiro Fantasma,Caveira Vermelha,Colossus,Psylocke",
-"Homem de Ferro,Mulher-Hulk,Visão,Tempestade,Vampira,Homem de Gelo,Coisa,Tocha Humana,Senhor Fantástico,Mulher Invisível,Namor,Carnificina,Emma Frost,Cable,Magia,Nebulosa,Ultron,Kang",
-"Hulk,Thor,Capitã Marvel,Magneto,Doutor Estranho,Feiticeira Escarlate,Professor X,Loki,Hércules,Nova,Raio Negro,Adam Warlock,Surfista Prateado,Jean Grey,Apocalipse,Dormammu,Ronan",
-"Thanos,Doutor Destino,Mephisto,Franklin Richards,Sentinela,Odin,Galactus,Hela,Knull,Legião,Força Fênix",
-"Tribunal Vivo,One Above All,Beyonder,Eternidade,Morte,Infinito"
+"Yelena Belova,Senhor das Estrelas,Gamora,Soldado Invernal,Rocket,Viúva Negra,Gavião Arqueiro,Justiceiro,Falcão,Mantis,Elektra,Kate Bishop,Máquina de Combate,Gata Negra,Mercenário,Kraven,Drax",
+"Demolidor,Shang-Chi,Homem-Formiga,Vespa,Capitão América,Homem-Aranha,Pantera Negra,Wolverine,Deadpool,Groot,Punho de Ferro,Luke Cage,Ciclope,Fera,Noturno,Gambit,Venom,Duende Verde,Doutor Octopus,Caveira Vermelha,Colossus,Psylocke,Nebulosa",
+"Homem de Ferro,Mulher-Hulk,Visão,Tempestade,Vampira,Homem de Gelo,Coisa,Tocha Humana,Senhor Fantástico,Mulher Invisível,Namor,Carnificina,Emma Frost,Cable,Magia,Ultron",
+"Hulk,Thor,Capitã Marvel,Magneto,Doutor Estranho,Feiticeira Escarlate,Professor X,Loki,Hércules,Nova,Raio Negro,Adam Warlock,Jean Grey,Apocalipse,Dormammu,Ronan,Motoqueiro Fantasma,Hela,Kang,Surfista Prateado",
+"Thanos,Doutor Destino,Mephisto,Franklin Richards,Sentinela,Odin,Galactus,Knull,Legião,Força Fênix,Homem Molecular",
+"Tribunal Vivo,One Above All,Beyonder,Eternidade,Morte,Infinito,Oblivion"
 ],
 dc: [
-"Arqueiro Verde,Canário Negro,Asa Noturna,Robin,Batgirl,Caçadora,Arlequina,Pistoleiro,Mulher-Gato,Capuz Vermelho,Questão,Katana,Charada,Pinguim,Coringa,Exterminador,Ricardito,Besouro Azul,Batwoman,Duas-Caras",
-"Batman,Ciborgue,Mutano,Estelar,Gladiador Dourado,Homem-Elástico,Hera Venenosa,Bane,Senhor Frio,Ra's al Ghul,Aquaman,Mulher-Gavião,Gavião Negro,Adaga Sônica,Metamorfo,Crocodilo,Cheetah,Lex Luthor",
-"Flash Reverso,Zatanna,Ravena,Supergirl,Superboy,Lanterna Verde John Stewart,Caçador de Marte,Sinestro,Adão Negro,Brainiac,Nuclear,Átomo,Poderosa,Gorila Grodd,Apocalipse (Doomsday),Lobo",
-"Superman,Mulher-Maravilha,Flash,Lanterna Verde Hal Jordan,Shazam,Senhor Destino,General Zod,Bizarro,Órion,Senhor Milagre,Constantine,Monstro do Pântano,Circe,Etrigan,Capitão Átomo,Grande Barda",
+"Arqueiro Verde,Canário Negro,Robin,Batgirl,Caçadora,Arlequina,Pistoleiro,Mulher-Gato,Questão,Katana,Charada,Pinguim,Coringa,Ricardito,Besouro Azul,Duas-Caras",
+"Asa Noturna,Capuz Vermelho,Batman,Exterminador,Ciborgue,Mutano,Estelar,Gladiador Dourado,Homem-Elástico,Hera Venenosa,Bane,Senhor Frio,Ra's al Ghul,Aquaman,Mulher-Gavião,Gavião Negro,Adaga Sônica,Metamorfo,Crocodilo,Cheetah,Lex Luthor",
+"Zatanna,Ravena,Supergirl,Superboy,Lanterna Verde John Stewart,Sinestro,Brainiac,Nuclear,Átomo,Poderosa,Gorila Grodd,Lobo",
+"Superman,Mulher-Maravilha,Flash,Flash Reverso,Caçador de Marte,Apocalipse (Doomsday),Lanterna Verde Hal Jordan,Shazam,Adão Negro,Senhor Destino,General Zod,Bizarro,Órion,Senhor Milagre,Constantine,Monstro do Pântano,Circe,Etrigan,Capitão Átomo,Grande Barda",
 "Darkseid,Trigon,Doutor Manhattan,Antimonitor,Parallax,Mxyzptlk,Ares,Nekron,Monitor,Fantasma Estranho",
-"A Presença,Espectro,Lúcifer,Perpétua,Sonho dos Perpétuos,Morte dos Perpétuos"
+"A Presença,Espectro,Lúcifer,Perpétua,Sonho dos Perpétuos,Morte dos Perpétuos,Pralaya,Miguel Demiurgos,A Grande Escuridão,Elaine Belloc"
 ]};
 const FORCA = [10,18,30,50,80,130];
 const FORM = ["3-3","2-4","4-2"];
 const VENCE = {"4-2":"3-3","3-3":"2-4","2-4":"4-2"};
+const NOMES_MODO = {mix:"DC + Marvel",dc:"DC",marvel:"Marvel"};
 
-// Imagens: coloque arquivos em uma pasta "img" ao lado desta página.
-// Ex.: "Senhor das Estrelas" -> img/senhor-das-estrelas.jpg
+// Imagens: pasta "img" ao lado da página. Ex.: "Senhor das Estrelas" -> img/senhor-das-estrelas.jpg
 const slug = n => n.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
-
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const rand = a => a[Math.floor(Math.random()*a.length)];
 const embaralhar = a => { for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
 
-let G = null;          // estado completo (só existe em quem criou a sala)
-let V = null;          // o que aparece na tela
-let meuId = 0, ehHost = false, ehLocal = false, ativo = 0, sel = null;
-let peer = null, conHost = null;
-const conexoes = new Map(); // conexão -> id do jogador
+// ===== SESSÃO (tudo é zerado por limparSessao) =====
+let G, V, meuId, ehHost, ehLocal, ativo, sel, peer = null, conHost = null;
+let codSala, latencia, ultimoHost, tentativas, fotoAtual, mostrados;
+let sessao = 0;              // eventos de uma sessão antiga são ignorados
+const conexoes = new Map();  // conexão -> id do jogador
+const visto = new Map();     // conexão -> último sinal de vida
+
+function fecharRede(){
+  sessao++;
+  const velho = peer; peer = null; conHost = null;
+  conexoes.clear(); visto.clear();
+  if(velho) velho.destroy();
+}
+function limparSessao(){
+  fecharRede();
+  G = V = null; meuId = 0; ehHost = ehLocal = false; ativo = 0; sel = null;
+  codSala = ""; latencia = 0; ultimoHost = 0; tentativas = 0; fotoAtual = undefined; mostrados = 0;
+  $("arena").innerHTML = ""; $("custom").value = ""; $("queda").classList.add("esconde");
+  document.body.className = "";
+}
 
 // ===== REGRAS (rodam em quem criou a sala) =====
 function novoJogador(nome,bot,chave){ return {id:G.jogadores.length,nome,bot,chave,moedas:100,time:[null,null,null,null,null,null],form:"3-3",on:true}; }
 const qtdTime = j => j.time.filter(Boolean).length;
 const podeComprar = j => qtdTime(j)<6 && j.moedas>0;
 function colocar(j,p){ j.time[j.time.indexOf(null)] = p; }
-
-function criarJogo(modo){
-  G = {modo,fase:"espera",jogadores:[],fila:[],rejeitados:[],atual:null,lance:0,lider:null,fim:0,log:[],chave:[]};
+function zerarPartida(){
+  Object.assign(G,{fase:"espera",fila:[],reserva:[],rejeitados:[],atual:null,lance:0,lider:null,fim:0,log:[],chave:[],passou:[],num:0,total:0});
 }
+function criarJogo(){ G = {modo:$("modo").value,jogadores:[]}; zerarPartida(); }
+
 function comecar(){
-  if(G.fase!=="espera") return;
+  if(!ehHost || G.fase!=="espera") return;
+  G.jogadores = G.jogadores.filter(j=>!j.bot);
   const nBots = Math.min(+$("bots").value, 10-G.jogadores.length);
   for(let i=1;i<=nBots;i++) G.jogadores.push(novoJogador("Bot "+i,true));
   if(G.jogadores.length<2){ alert("Precisa de pelo menos 2 (jogadores ou bots)."); return; }
   const unis = G.modo==="mix" ? ["dc","marvel"] : [G.modo];
-  G.fila = embaralhar(unis.flatMap(u => PERSONAGENS[u].flatMap((linha,n)=>linha.split(",").map(nome=>({nome,nivel:n})))));
+  const todos = embaralhar(unis.flatMap(u => PERSONAGENS[u].flatMap((linha,n)=>linha.split(",").map(nome=>({nome,nivel:n})))));
+  let lim = +$("limite").value || todos.length;
+  lim = Math.min(todos.length, Math.max(lim, G.jogadores.length*6)); // o mínimo é encher todas as equipes
+  G.fila = todos.slice(0,lim); G.reserva = todos.slice(lim); G.total = lim; G.num = 0;
   G.fase = "leilao";
   proximo();
 }
 function proximo(){
   if(!G.jogadores.some(podeComprar) || !G.fila.length) return encerrarLeilao();
-  G.atual = G.fila.pop(); G.lance = 0; G.lider = null; G.fim = Date.now()+10000;
+  G.atual = G.fila.pop(); G.num++; G.lance = 0; G.lider = null; G.passou = []; G.fim = Date.now()+10000;
   for(const j of G.jogadores.filter(j=>j.bot)){
-    // quanto o bot aceita pagar por este personagem
-    const base = [4,7,12,22,38,55][G.atual.nivel];
-    j.teto = Math.round(base*(0.6+Math.random()*0.8));
-    if(qtdTime(j)>=4 && j.moedas>40) j.teto = Math.round(j.teto*1.5);
-    j.teto = Math.min(j.teto, j.moedas);
-    j.pensa = Date.now()+800+Math.random()*4000;
+    // teto do bot: preço justo pela raridade, sempre guardando 1 moeda por vaga restante
+    const justo = [2,4,7,12,22,32][G.atual.nivel];
+    let teto = Math.round(justo*(0.6+Math.random()*0.6));
+    if(qtdTime(j)>=4 && j.moedas>50) teto = Math.round(teto*1.3); // sobrando dinheiro no final
+    j.teto = Math.max(0, Math.min(teto, j.moedas-(5-qtdTime(j))));
+    j.pensa = Date.now()+800+Math.random()*3500;
   }
   enviar();
 }
+// Fecha na hora se ninguém mais (conectado e com condições) quiser disputar
+function conferirPassou(){
+  const disputa = G.jogadores.some(j=>j.on && j.id!==G.lider && podeComprar(j) && j.moedas>G.lance && !G.passou.includes(j.id));
+  if(disputa) enviar(); else fechar();
+}
+function passar(id){
+  const j = G.jogadores[id];
+  if(G.fase!=="leilao" || !j || G.lider===id || G.passou.includes(id) || !podeComprar(j)) return;
+  G.passou.push(id); conferirPassou();
+}
 function lance(id,valor){
   const j = G.jogadores[id];
-  if(G.fase!=="leilao" || !j || !podeComprar(j) || G.lider===id) return;
+  if(G.fase!=="leilao" || !j || !podeComprar(j) || G.lider===id || G.passou.includes(id)) return;
   if(!Number.isInteger(valor) || valor<=G.lance || valor>j.moedas || Date.now()>=G.fim) return;
   G.lance = valor; G.lider = id;
   if(G.fim-Date.now()<=3000) G.fim += 2000;
-  enviar();
+  conferirPassou();
 }
 function fechar(){
   if(G.lider===null){ G.rejeitados.push(G.atual); G.log.unshift("Ninguém quis "+G.atual.nome); }
@@ -161,14 +210,15 @@ function fechar(){
   proximo();
 }
 function encerrarLeilao(){
-  // completa equipes: primeiro com rejeitados; se acabarem, com quem nunca apareceu
-  embaralhar(G.rejeitados); embaralhar(G.fila);
+  // completa equipes: rejeitados, depois o que sobrou na fila e na reserva
+  embaralhar(G.rejeitados);
+  const extra = embaralhar([...G.fila,...G.reserva]);
   let faltou = true;
   while(faltou){
     faltou = false;
     for(const j of G.jogadores){
       if(qtdTime(j)>=6) continue;
-      const p = G.rejeitados.pop() || G.fila.pop();
+      const p = G.rejeitados.pop() || extra.pop();
       if(!p) continue;
       colocar(j,p); faltou = true;
       G.log.unshift("Sorteio: "+j.nome+" recebeu "+p.nome);
@@ -176,30 +226,88 @@ function encerrarLeilao(){
   }
   G.log.length = Math.min(G.log.length,12);
   for(const j of G.jogadores.filter(j=>j.bot)) j.form = rand(FORM);
-  G.fase = "formacao"; G.atual = null;
+  G.fase = "formacao"; G.atual = null; G.passou = [];
   enviar();
 }
-function poder(a,b){
-  const soma = a.time.filter(Boolean).reduce((s,p)=>s+FORCA[p.nivel],0);
-  return soma*(VENCE[a.form]===b.form?1.1:1)*(0.8+Math.random()*0.4);
+function voltarSala(){
+  if(!ehHost || G.fase==="espera") return;
+  if(G.fase!=="fim" && !confirm("Encerrar a partida atual e voltar à sala?")) return;
+  const antigos = G.jogadores.filter(j=>!j.bot && j.on); // quem caiu sai da sala
+  const novoId = new Map(antigos.map((j,i)=>[j.id,i]));
+  for(const [c,id] of conexoes) novoId.has(id) ? conexoes.set(c,novoId.get(id)) : conexoes.delete(c);
+  G.jogadores = antigos.map((j,i)=>({...j,id:i,moedas:100,time:[null,null,null,null,null,null],form:"3-3"}));
+  zerarPartida(); sel = null; ativo = 0;
+  enviar();
+}
+
+// ===== TORNEIO =====
+function batalha(a,b){
+  const lados = [a,b].map((j,s)=>j.time.map((p,i)=>p && {nome:p.nome,nivel:p.nivel,s,frente:i<+j.form[0],vivo:true,preso:false}).filter(Boolean));
+  const bonus = [VENCE[a.form]===b.form?1.1:1, VENCE[b.form]===a.form?1.1:1];
+  const ev = [], pts = [0,0];
+  let s = Math.random()<.5?0:1;
+  for(let t=0;t<14;t++, s=1-s){
+    const meus = lados[s].filter(u=>u.vivo), deles = lados[1-s].filter(u=>u.vivo);
+    if(!meus.length || !deles.length) break;
+    const x = rand(meus);
+    const frente = deles.filter(u=>u.frente);
+    const y = rand(frente.length?frente:deles);
+    const solta = x.preso ? x.nome+" se solta. " : "";
+    x.preso = false;
+    const fa = Math.pow(FORCA[x.nivel],1.2), fd = Math.pow(FORCA[y.nivel],1.2);
+    const chance = Math.min(.95,Math.max(.08,fa/(fa+fd)*bonus[s]));
+    if(Math.random()>chance){ ev.push({k:"ev",p:0,x:solta+x.nome+" ataca "+y.nome+", "+y.nome+" desvia"}); continue; }
+    const g = chance+(Math.random()-.5)*.6;
+    let p = g<.4?1 : g<.6?2 : g<.8?3 : 4;
+    if(x.nivel===5 && g>=.6) p = 5;                 // só entidades cósmicas destroem
+    if(y.nivel===5 && x.nivel<5) p = Math.min(p,3); // mortal não mata entidade cósmica
+    const verbo = ["","acerta","imobiliza","nocauteia","mata","destrói"][p];
+    if(p===2) y.preso = true;
+    if(p>=3) y.vivo = false;
+    pts[s] += p;
+    ev.push({k:"ev",p,x:solta+x.nome+" "+verbo+" "+y.nome+" (+"+p+" · "+[a,b][s].nome+")"});
+  }
+  // equipe inteira fora perde; senão vale a pontuação
+  const vivos = lados.map(l=>l.filter(u=>u.vivo).reduce((n,u)=>n+FORCA[u.nivel],0));
+  let v, como;
+  if(!vivos[0] || !vivos[1]){ v = vivos[0]?0:1; como = "eliminou a equipe inteira ("+pts[v]+" x "+pts[1-v]+")"; }
+  else if(pts[0]!==pts[1]){ v = pts[0]>pts[1]?0:1; como = "venceu por "+pts[v]+" x "+pts[1-v]+" pontos"; }
+  else { v = vivos[0]!==vivos[1] ? (vivos[0]>vivos[1]?0:1) : rand([0,1]); como = "venceu no desempate ("+pts[0]+" x "+pts[1]+")"; }
+  return {ev, pts, v:[a,b][v], texto:[a,b][v].nome+" "+como};
+}
+function disputar(a,b){
+  const r = batalha(a,b);
+  if(!a.bot || !b.bot) G.chave.push({k:"t",x:a.nome+" ⚔ "+b.nome},...r.ev); // bot x bot mostra só o resultado
+  G.chave.push({k:"res",x:r.texto});
+  return r;
 }
 function mataMata(){
-  if(G.fase!=="formacao") return;
-  let vivos = embaralhar([...G.jogadores]), rodada = 1;
-  while(vivos.length>1){
-    const prox = [];
-    let tam = 1; while(tam<vivos.length) tam*=2;
-    const folgas = tam-vivos.length;
-    G.chave.push({t:"Rodada "+rodada++});
-    vivos.slice(0,folgas).forEach(j=>{prox.push(j);G.chave.push({r:j.nome+" passou direto"});});
-    for(let i=folgas;i<vivos.length;i+=2){
-      const a=vivos[i], b=vivos[i+1], v = poder(a,b)>=poder(b,a)?a:b;
-      prox.push(v);
-      G.chave.push({r:a.nome+" x "+b.nome+" → "+v.nome+" venceu"});
-    }
-    vivos = prox;
+  if(!ehHost || G.fase!=="formacao") return;
+  const todos = embaralhar([...G.jogadores]);
+  let finalistas = todos;
+  if(todos.length>2){
+    const grupos = todos.length>=6 ? [todos.filter((_,i)=>i%2===0), todos.filter((_,i)=>i%2===1)] : [todos];
+    const tabelas = grupos.map((g,n)=>{
+      const nomeG = "Grupo "+"AB"[n];
+      G.chave.push({k:"t",x:"Fase de grupos · "+nomeG+": "+g.map(j=>j.nome).join(", ")});
+      const tab = g.map(j=>({j,v:0,saldo:0,pro:0,sorte:Math.random()}));
+      for(let i=0;i<g.length;i++) for(let k=i+1;k<g.length;k++){
+        const r = disputar(g[i],g[k]);
+        [[i,0],[k,1]].forEach(([t,s])=>{ tab[t].pro+=r.pts[s]; tab[t].saldo+=r.pts[s]-r.pts[1-s]; if(r.v===g[t]) tab[t].v++; });
+      }
+      tab.sort((p,q)=>q.v-p.v || q.saldo-p.saldo || q.pro-p.pro || q.sorte-p.sorte);
+      G.chave.push({k:"tab",x:nomeG,l:tab.map(t=>[t.j.nome,t.v*3,t.v,t.saldo])});
+      return tab.map(t=>t.j);
+    });
+    if(grupos.length===2){
+      const [A,B] = tabelas;
+      G.chave.push({k:"t",x:"Semifinais"});
+      finalistas = [disputar(A[0],B[1]).v, disputar(B[0],A[1]).v];
+    } else finalistas = tabelas[0].slice(0,2);
   }
-  G.chave.push({t:"🏆 Campeão: "+vivos[0].nome});
+  G.chave.push({k:"t",x:"Grande final"});
+  const campeao = disputar(finalistas[0],finalistas[1]).v;
+  G.chave.push({k:"res",x:"🏆 Campeão: "+campeao.nome});
   G.fase = "fim";
   enviar();
 }
@@ -213,111 +321,172 @@ function relogio(){
   const agora = Date.now();
   if(agora>=G.fim) return fechar();
   for(const j of embaralhar(G.jogadores.filter(j=>j.bot))){
-    if(G.lider!==j.id && podeComprar(j) && agora>=j.pensa && G.lance<j.teto){
-      j.pensa = agora+900+Math.random()*2500;
-      lance(j.id, Math.min(j.teto, G.lance+(j.teto-G.lance>12?5:1)));
-      break;
-    }
+    if(G.lider===j.id || G.passou.includes(j.id) || !podeComprar(j) || agora<j.pensa) continue;
+    if(G.lance>=j.teto) return passar(j.id);
+    j.pensa = agora+900+Math.random()*2000;
+    return lance(j.id, Math.min(j.teto, G.lance+(j.teto-G.lance>10?3:1)));
   }
 }
 
 // ===== REDE =====
+// Quem cai continua no torneio com a equipe que tem (e recebe o sorteio se faltar gente),
+// não é esperado no leilão e pode voltar entrando com o mesmo código.
 // A raridade (nivel) NÃO é enviada para os outros jogadores.
 function visao(){
   const limpa = p => p && {nome:p.nome};
-  return {modo:G.modo,fase:G.fase,lance:G.lance,lider:G.lider,log:G.log,chave:G.chave,
+  return {modo:G.modo,fase:G.fase,lance:G.lance,lider:G.lider,log:G.log,chave:G.chave,passou:G.passou,num:G.num,total:G.total,
     atual:limpa(G.atual), resta:Math.max(0,G.fim-Date.now()),
-    jogadores:G.jogadores.map(j=>({id:j.id,nome:j.nome,moedas:j.moedas,form:j.form,on:j.on,time:j.time.map(limpa)}))};
+    jogadores:G.jogadores.map(j=>({id:j.id,nome:j.nome,bot:j.bot,moedas:j.moedas,form:j.form,on:j.on,time:j.time.map(limpa)}))};
 }
 function enviar(){
   const v = visao();
   for(const [c,id] of conexoes) if(c.open) c.send({t:"estado",v,id});
   receber(v);
 }
-function receber(v){ V=v; V.fim=Date.now()+v.resta; desenhar(); }
+// o cronômetro usa só o relógio local: tempo restante menos o atraso da rede
+function receber(v){ V=v; V.fim=Date.now()+v.resta-latencia; desenhar(); }
 function acao(a){
   if(ehHost) executar(ehLocal?ativo:0,a);
   else if(conHost && conHost.open) conHost.send(a);
 }
 function executar(id,a){
   if(a.t==="lance") lance(id,a.v);
+  if(a.t==="passar") passar(id);
   if(a.t==="form") definirFormacao(id,a.v);
   if(a.t==="troca") trocar(id,a.a,a.b);
 }
+function saiu(c){
+  const id = conexoes.get(c);
+  if(id===undefined) return;
+  conexoes.delete(c); visto.delete(c);
+  if([...conexoes.values()].includes(id)) return;
+  G.jogadores[id].on = false;
+  if(G.fase==="leilao") conferirPassou(); else enviar();
+}
 function aoConectar(c){
+  const s = sessao;
   c.on("data",a=>{
-    if(!a || typeof a!=="object") return;
+    if(s!==sessao || !a || typeof a!=="object") return;
+    visto.set(c,Date.now());
+    if(a.t==="ping") return c.send({t:"pong",t0:a.t0});
     if(a.t==="oi"){
       let j = G.jogadores.find(j=>!j.bot && j.chave===a.chave); // voltou depois de cair
       if(!j){
+        if(G.fase==="espera") G.jogadores = G.jogadores.filter(j=>!j.bot);
         if(G.fase!=="espera" || G.jogadores.length>=10){ c.send({t:"recusado"}); return; }
         let nome = String(a.nome).slice(0,16)||"Jogador";
         while(G.jogadores.some(x=>x.nome===nome)) nome+="*";
         j = novoJogador(nome,false,a.chave); G.jogadores.push(j);
       }
+      for(const [velha,id] of conexoes) if(id===j.id && velha!==c){ conexoes.delete(velha); visto.delete(velha); velha.close(); }
       j.on = true; conexoes.set(c,j.id); enviar();
     } else if(conexoes.has(c)) executar(conexoes.get(c),a);
   });
-  c.on("close",()=>{ const id=conexoes.get(c); conexoes.delete(c); if(id!==undefined && ![...conexoes.values()].includes(id)){G.jogadores[id].on=false; enviar();} });
+  c.on("close",()=>{ if(s===sessao) saiu(c); });
 }
 const PREFIXO = "leilao-herois-";
 function criarSala(){
+  limparSessao();
   if(!window.Peer) return aviso("Não carregou a biblioteca online. Verifique a internet ou use o modo local.");
   const cod = Array.from({length:5},()=>rand("ABCDEFGHJKLMNPQRSTUVWXYZ23456789")).join("");
   aviso("Criando sala...");
+  const s = sessao; let abriu = false;
   peer = new Peer(PREFIXO+cod);
   peer.on("open",()=>{
-    ehHost=true; meuId=0; criarJogo($("modo").value);
+    if(s!==sessao || abriu) return;
+    abriu = true; ehHost = true; codSala = cod; criarJogo();
     G.jogadores.push(novoJogador(meuNome(),false,"host"));
-    V=null; $("info").dataset.cod=cod; abrirSala(); enviar();
+    abrirSala(); enviar();
   });
-  peer.on("connection",aoConectar);
-  peer.on("disconnected",()=>peer.destroyed||peer.reconnect());
-  peer.on("error",e=>{ if(!ehHost) aviso("Erro ao criar sala: "+e.type); });
+  peer.on("connection",c=>{ if(s===sessao) aoConectar(c); });
+  peer.on("disconnected",()=>{ if(s===sessao && peer && !peer.destroyed) peer.reconnect(); });
+  peer.on("error",e=>{ if(s===sessao && !abriu) aviso("Erro ao criar sala: "+e.type); });
+}
+function minhaChave(){
+  let chave; try{ chave=sessionStorage.getItem("chave"); }catch(e){}
+  if(!chave){ chave=window.chaveMemoria || Math.random().toString(36).slice(2); window.chaveMemoria=chave; try{sessionStorage.setItem("chave",chave);}catch(e){} }
+  return chave;
+}
+function conectar(cod){
+  fecharRede();
+  const s = sessao;
+  peer = new Peer();
+  const falhou = setTimeout(()=>{ if(s===sessao && !(conHost&&conHost.open&&V)) aviso("Não conectou. Confira o código ou tente outra rede (ex.: sem VPN)."); },12000);
+  peer.on("error",e=>{ if(s!==sessao) return; clearTimeout(falhou); aviso(e.type==="peer-unavailable"?"Sala não encontrada.":"Erro: "+e.type); });
+  peer.on("open",()=>{
+    if(s!==sessao) return;
+    conHost = peer.connect(PREFIXO+cod,{reliable:true});
+    conHost.on("open",()=>{ if(s!==sessao) return; ultimoHost=Date.now(); conHost.send({t:"ping",t0:Date.now()}); conHost.send({t:"oi",nome:meuNome(),chave:minhaChave()}); });
+    conHost.on("data",m=>{
+      if(s!==sessao) return;
+      clearTimeout(falhou); ultimoHost = Date.now();
+      if(m.t==="pong"){ latencia = Math.min(1000,(Date.now()-m.t0)/2); return; }
+      if(m.t==="recusado") return aviso("Sala cheia ou partida já começou.");
+      meuId = m.id; codSala = cod; tentativas = 0;
+      $("queda").classList.add("esconde"); abrirSala(); receber(m.v);
+    });
+    conHost.on("close",()=>{ if(s===sessao) caiu(); });
+  });
+}
+function caiu(){
+  if(!V) return aviso("A conexão caiu. Tente entrar de novo.");
+  const cod = codSala;
+  fecharRede();
+  $("queda").classList.remove("esconde");
+  if(tentativas++<3){ const s=sessao; setTimeout(()=>{ if(s===sessao) conectar(cod); },3000); }
 }
 function entrar(){
   const cod = $("codigo").value.trim().toUpperCase();
+  limparSessao();
   if(cod.length!==5) return aviso("Digite o código de 5 letras.");
   if(!window.Peer) return aviso("Não carregou a biblioteca online.");
-  let chave; try{ chave=sessionStorage.getItem("chave"); }catch(e){}
-  if(!chave){ chave=Math.random().toString(36).slice(2); try{sessionStorage.setItem("chave",chave);}catch(e){} }
   aviso("Conectando...");
-  if(peer) peer.destroy();
-  peer = new Peer();
-  const falhou = setTimeout(()=>aviso("Não conectou. Confira o código ou tente outra rede (ex.: sem VPN)."),12000);
-  peer.on("error",e=>{ clearTimeout(falhou); aviso(e.type==="peer-unavailable"?"Sala não encontrada.":"Erro: "+e.type); });
-  peer.on("open",()=>{
-    conHost = peer.connect(PREFIXO+cod,{reliable:true});
-    conHost.on("open",()=>conHost.send({t:"oi",nome:meuNome(),chave}));
-    conHost.on("data",m=>{
-      clearTimeout(falhou);
-      if(m.t==="recusado") return aviso("Sala cheia ou partida já começou.");
-      meuId=m.id; $("info").dataset.cod=cod; abrirSala(); receber(m.v);
-    });
-    conHost.on("close",()=>alert("A conexão com quem criou a sala caiu."));
-  });
+  conectar(cod);
 }
 function jogarLocal(){
-  ehHost=true; ehLocal=true; ativo=0; criarJogo($("modo").value);
+  limparSessao();
+  ehHost = ehLocal = true; criarJogo();
   for(let i=1;i<=+$("qtd").value;i++){
     const n = prompt("Nome do jogador "+i, "Jogador "+i) || "Jogador "+i;
     G.jogadores.push(novoJogador(n.slice(0,16),false));
   }
   abrirSala(); enviar();
 }
+function sair(){
+  if(!confirm(ehHost&&!ehLocal?"Sair e fechar a sala para todos?":"Sair da sala?")) return;
+  limparSessao(); aviso("");
+  $("sala").classList.add("esconde"); $("lobby").classList.remove("esconde");
+}
 
 // ===== TELA =====
 const meuNome = () => $("nome").value.trim() || "Jogador";
 const aviso = t => $("aviso").textContent = t;
 function abrirSala(){ $("lobby").classList.add("esconde"); $("sala").classList.remove("esconde"); }
-let fotoAtual = null;
+const mostra = (id,sim) => $(id).classList.toggle("esconde",!sim);
+
+function itemTorneio(c){
+  if(c.k==="t") return "<h3>"+esc(c.x)+"</h3>";
+  if(c.k==="tab") return `<div class="ev"><table><tr><th>${esc(c.x)}</th><th>Pts</th><th>Vit.</th><th>Saldo</th></tr>${c.l.map(l=>`<tr>${l.map(v=>"<td>"+esc(v)+"</td>").join("")}</tr>`).join("")}</table></div>`;
+  return `<div class="ev ${c.k==="res"?"res":"p"+Number(c.p)}">${esc(c.x)}</div>`;
+}
+function revelar(quantos){
+  if(!V) return;
+  const fim = Math.min(V.chave.length, mostrados+quantos);
+  if(fim===mostrados) return;
+  while(mostrados<fim) $("arena").insertAdjacentHTML("beforeend",itemTorneio(V.chave[mostrados++]));
+  $("arena").scrollTop = $("arena").scrollHeight;
+  mostra("pular",mostrados<V.chave.length);
+}
 function desenhar(){
   const eu = V.jogadores[ehLocal?ativo:meuId];
-  const nomesModo = {mix:"DC + Marvel",dc:"DC",marvel:"Marvel"};
-  $("info").textContent = ehLocal ? "Modo local · "+nomesModo[V.modo]+" · toque num jogador (ou tecle 1-9, 0) antes do lance"
-    : "Código da sala: "+$("info").dataset.cod+" · "+nomesModo[V.modo];
-  $("comecar").classList.toggle("esconde",!(ehHost&&V.fase==="espera"));
-  $("mata").classList.toggle("esconde",!(ehHost&&V.fase==="formacao"));
+  document.body.className = V.modo;
+  $("info").textContent = ehLocal ? "Modo local · "+NOMES_MODO[V.modo]+" · toque num jogador (ou tecle 1-9, 0) antes do lance"
+    : "Código da sala: "+codSala+" · "+NOMES_MODO[V.modo];
+  mostra("config",ehHost&&V.fase==="espera");
+  mostra("mata",ehHost&&V.fase==="formacao");
+  mostra("voltar",ehHost&&V.fase!=="espera");
+  mostra("leilao",V.fase!=="fim"); mostra("torneio",V.fase==="fim");
+  if(!V.chave.length){ mostrados=0; $("arena").innerHTML=""; }
 
   $("donoTime").textContent = "Equipe de "+eu.nome;
   const frente = +eu.form[0];
@@ -325,7 +494,7 @@ function desenhar(){
   $("time").innerHTML = `<div class="formacao"><small>Frente</small><div class="fileira">${[0,1,2,3,4,5].slice(0,frente).map(slot).join("")}</div><small>Trás</small><div class="fileira">${[0,1,2,3,4,5].slice(frente).map(slot).join("")}</div></div>`;
   $("formacao").value = eu.form;
 
-  $("lista").innerHTML = V.jogadores.map(j=>`<div class="jog ${V.lider===j.id?"lider":""} ${ehLocal&&ativo===j.id?"ativo":""}" data-id="${j.id}"><b>${esc(j.nome)}</b> · 💰${j.moedas} · ${j.time.filter(Boolean).length}/6 ${j.on?"":"(caiu)"}<small>${j.time.filter(Boolean).map(p=>esc(p.nome)).join(", ")}</small></div>`).join("");
+  $("lista").innerHTML = V.jogadores.map(j=>`<div class="jog ${V.lider===j.id?"lider":""} ${ehLocal&&ativo===j.id?"ativo":""}" data-id="${j.id}"><b>${esc(j.nome)}</b> · 💰${j.moedas} · ${j.time.filter(Boolean).length}/6 ${V.passou.includes(j.id)?"⏭":""} ${j.on?"":"(caiu)"}<small>${j.time.filter(Boolean).map(p=>esc(p.nome)).join(", ")}</small></div>`).join("");
 
   const nome = V.atual ? V.atual.nome : null;
   if(nome!==fotoAtual){
@@ -333,25 +502,33 @@ function desenhar(){
     $("foto").textContent = nome ? nome.split(/[ -]/).map(p=>p[0]).slice(0,2).join("").toUpperCase() : "?";
     if(nome){ const img=new Image(); img.alt=nome; img.onerror=()=>img.remove(); img.src="img/"+slug(nome)+".jpg"; $("foto").appendChild(img); }
   }
-  $("personagem").textContent = nome || {espera:"Aguardando começar",formacao:"Ajustem as formações",fim:"Fim de jogo"}[V.fase];
-  $("valor").textContent = V.fase!=="leilao" ? "" : V.lider===null ? "Sem lances" : "💰 "+V.lance+" — "+V.jogadores[V.lider].nome;
+  $("contador").textContent = V.fase==="leilao" ? "Personagem "+V.num+" / "+V.total : "";
+  $("personagem").textContent = nome || (V.fase==="espera"?"Aguardando começar":"Ajustem as formações");
+  $("valor").textContent = V.fase!=="leilao" ? "" : V.lider===null ? "Sem lances (mínimo 1)" : "💰 "+V.lance+" — "+V.jogadores[V.lider].nome;
   $("quem").textContent = ehLocal ? "Lance por: "+eu.nome : "";
-  const pode = V.fase==="leilao" && V.lider!==eu.id && eu.time.filter(Boolean).length<6;
-  $("mais1").disabled = !(pode && V.lance+1<=eu.moedas);
-  $("mais5").disabled = !(pode && V.lance+5<=eu.moedas);
-  $("darValor").disabled = !(pode && V.lance<eu.moedas);
+  const livre = V.fase==="leilao" && V.lider!==eu.id && !V.passou.includes(eu.id) && eu.time.filter(Boolean).length<6 && eu.moedas>0;
+  $("passar").disabled = !livre;
+  $("mais1").disabled = !(livre && V.lance+1<=eu.moedas);
+  $("mais5").disabled = !(livre && V.lance+5<=eu.moedas);
+  $("darValor").disabled = !(livre && V.lance<eu.moedas);
   $("log").innerHTML = V.log.map(esc).join("<br>");
-  $("chave").innerHTML = V.chave.map(c=>c.t?`<h3 style="margin-top:12px">${esc(c.t)}</h3>`:`<div class="luta">${esc(c.r)}</div>`).join("");
 }
 
 for(let i=0;i<=9;i++) $("bots").add(new Option(i,i));
 $("bots").value = 3;
 for(let i=2;i<=10;i++) $("qtd").add(new Option(i,i));
+limparSessao();
 $("criar").onclick = criarSala;
 $("entrar").onclick = entrar;
 $("local").onclick = jogarLocal;
+$("sair").onclick = sair;
+$("voltar").onclick = voltarSala;
+$("reconectar").onclick = () => { tentativas=0; conectar(codSala); };
+$("modo").onchange = () => { if(ehHost && G.fase==="espera"){ G.modo=$("modo").value; enviar(); } };
 $("comecar").onclick = comecar;
 $("mata").onclick = mataMata;
+$("pular").onclick = () => revelar(Infinity);
+$("passar").onclick = () => acao({t:"passar"});
 $("mais1").onclick = () => acao({t:"lance",v:V.lance+1});
 $("mais5").onclick = () => acao({t:"lance",v:V.lance+5});
 $("darValor").onclick = () => { acao({t:"lance",v:Number($("custom").value)}); $("custom").value=""; };
@@ -361,7 +538,7 @@ $("time").onclick = e => {
   const i=+s.dataset.i;
   if(sel===null){ sel=i; desenhar(); } else { const a=sel; sel=null; acao({t:"troca",a,b:i}); desenhar(); }
 };
-function escolher(id){ if(ehLocal && V && V.jogadores[id]){ ativo=id; sel=null; desenhar(); } }
+function escolher(id){ if(ehLocal && V && V.jogadores[id] && !V.jogadores[id].bot){ ativo=id; sel=null; desenhar(); } }
 $("lista").onclick = e => { const d=e.target.closest(".jog"); if(d) escolher(+d.dataset.id); };
 document.addEventListener("keydown",e=>{ if(e.target.tagName!=="INPUT" && /^[0-9]$/.test(e.key)) escolher(e.key==="0"?9:+e.key-1); });
 setInterval(()=>{
@@ -370,7 +547,16 @@ setInterval(()=>{
   $("timer").textContent = t;
   $("timer").classList.toggle("fim",t!=="-"&&t<=3);
 },200);
-window.onbeforeunload = () => V && V.fase!=="fim" ? true : undefined;
+setInterval(()=>{ if(V && V.fase==="fim") revelar(1); },800);
+// sinal de vida: detecta quedas que o navegador não avisa
+setInterval(()=>{
+  const agora = Date.now();
+  if(ehHost){ for(const [c,t] of visto) if(agora-t>20000){ saiu(c); c.close(); } }
+  else if(conHost && conHost.open){
+    if(V && agora-ultimoHost>20000) caiu(); else conHost.send({t:"ping",t0:agora});
+  }
+},4000);
+window.onbeforeunload = () => V && V.fase!=="fim" && V.fase!=="espera" ? true : undefined;
 </script>
 </body>
 </html>
