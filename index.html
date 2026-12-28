@@ -50,6 +50,14 @@ button:disabled{opacity:.35;cursor:default}
 .jog b.passou{color:#ffb347}
 .jog b.completo{color:#5dff8f}
 .fase{text-align:center;font-weight:800;font-size:20px;text-transform:uppercase;border:2px solid var(--destaque);border-radius:8px;padding:8px;background:var(--botao);margin:8px 0}
+.pontos{top:12px;color:#4dff7c;font-size:13px;text-shadow:0 0 3px #000,0 0 3px #000}
+.tab{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:8px}
+.tab th,.tab td{padding:3px 4px;text-align:center;border-bottom:1px solid var(--borda)}
+.tab td.nome{text-align:left}
+.tab small{display:block;color:#bbb}
+.rolar{max-height:420px;overflow:auto}
+.destaques{border:2px solid var(--destaque);border-radius:8px;padding:8px;margin:8px 0;text-align:left;font-size:14px}
+@media(max-width:900px){#jogo.torneando #direita{order:-1}#jogo.torneando #centro{order:-2}}
 #quadro{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--borda);border-radius:10px;overflow:hidden}
 .equipe{min-width:0;display:flex;flex-direction:column}
 .equipe.e0{background:linear-gradient(90deg,#8f1020,#220408)}
@@ -71,7 +79,7 @@ button:disabled{opacity:.35;cursor:default}
 .vida i{position:absolute;left:0;top:0;bottom:0;background:#c62335;transition:width .4s}
 .e1 .vida i{background:#2767d8}
 .vida span{position:relative;padding:2px 3px;overflow-wrap:anywhere;text-shadow:0 0 3px #000}
-.dica{position:relative;opacity:.55;background:transparent;border-radius:20px;padding:6px 10px}
+.dica{position:relative;width:18px;height:18px;padding:0;border-radius:50%;background:#666;border:1px solid #fff;box-shadow:0 0 0 2px #666;color:#fff;font-size:12px;line-height:1;font-weight:900;opacity:.6}
 .dica:hover,.dica:focus{opacity:1}
 .dica span{display:none;position:absolute;bottom:115%;left:50%;transform:translateX(-50%);width:190px;background:#000;border:1px solid var(--destaque);border-radius:8px;padding:8px;font-size:12px;font-weight:400;z-index:5}
 .dica:hover span,.dica:focus span{display:block}
@@ -105,8 +113,9 @@ button:disabled{opacity:.35;cursor:default}
   </div>
   <div id="jogo">
     <div class="box"><h3 id="donoTime">Sua equipe</h3><div id="time"></div>
-      <div class="linha"><label>Formação (frente-trás)<br><select id="formacao"><option>3-3</option><option>2-4</option><option>4-2</option></select></label>
-      <button class="dica" type="button" aria-label="Dica">( ! )<span>A linha de trás só é atacada quando a da frente cai</span></button></div></div>
+      <div style="margin-bottom:4px">Formação</div>
+      <div class="linha"><select id="formacao" aria-label="Formação"><option>3-3</option><option>2-4</option><option>4-2</option></select>
+      <button class="dica" type="button" aria-label="Dica">!<span>A linha de trás é atacada com menos frequência que a da frente</span></button></div></div>
     <div id="centro" class="box">
       <div id="leilao">
         <div id="contador"></div>
@@ -120,10 +129,13 @@ button:disabled{opacity:.35;cursor:default}
       </div>
       <div id="torneio" class="esconde">
         <div id="pulos" class="linha" style="justify-content:center"><button id="pularLuta">Pular luta</button><button id="pular">Pular tudo</button></div>
-        <div id="arena"><div id="faseAtual"></div><div id="luta" class="esconde"><h3 id="duelo"></h3><div id="quadro"></div></div><div id="narracao"></div><div id="hist"></div></div>
+        <div id="arena"><div id="faseAtual"></div><div id="luta" class="esconde"><h3 id="duelo"></h3><div id="quadro"></div></div><div id="narracao"></div><div id="estat"></div><div id="final"></div><div id="hist"></div></div>
       </div>
     </div>
-    <div class="box"><h3>Jogadores</h3><div id="lista"></div></div>
+    <div id="direita">
+      <div id="caixaRank" class="box esconde" style="margin-bottom:12px"><h3>Maiores pontuadores</h3><div id="rank" class="rolar"></div></div>
+      <div class="box"><h3>Jogadores</h3><div id="lista"></div></div>
+    </div>
   </div>
 </div>
 
@@ -206,6 +218,11 @@ function somGolpe(p){
   if(p===3){ ruido(.18,700,.7); nota("sine",120,35,.35,.6); }
   if(p===4){ ruido(.15,1500,.5); nota("sawtooth",440,55,.6,.25); }
   if(p===5){ ruido(1,6000,.7,60); nota("sawtooth",200,25,1,.35); }
+}
+
+function somPonto(){
+  if(mudo || !audio) return;
+  nota("sine",1047,1047,.08,.12,.18); nota("sine",1568,1568,.14,.12,.26);
 }
 
 // ===== SESSÃO (tudo é zerado por limparSessao) =====
@@ -328,7 +345,7 @@ function voltarSala(){
 // Cada personagem tem 100 de vida. Se uma equipe inteira cair, perde; senão vence quem fez mais pontos.
 // Empate: a luta continua e o primeiro a fazer mais 10 pontos vence.
 function batalha(a,b){
-  const lados = [a,b].map((j,s)=>j.time.map((p,i)=>p && {nome:p.nome,nivel:p.nivel,frente:i<+j.form[0],hp:100,preso:false}).filter(Boolean));
+  const lados = [a,b].map((j,s)=>j.time.map((p,i)=>p && {nome:p.nome,nivel:p.nivel,frente:i<+j.form[0],hp:100,preso:false,dono:j.nome,pts:0,elim:0,acertos:0,desvios:0}).filter(Boolean));
   const ficha = lados.map(l=>l.map(u=>({n:u.nome,f:u.frente}))); // sem raridade
   const bonus = [VENCE[a.form]===b.form?1.1:1, VENCE[b.form]===a.form?1.1:1];
   const ev = [], pts = [0,0];
@@ -345,14 +362,15 @@ function batalha(a,b){
     }
     const x = rand(lados[s].filter(u=>u.hp>0));
     const deles = lados[1-s].filter(u=>u.hp>0);
-    const frente = deles.filter(u=>u.frente);
-    const y = rand(frente.length?frente:deles);
+    const frente = deles.filter(u=>u.frente), tras = deles.filter(u=>!u.frente);
+    // com as duas linhas de pé, a de trás é alvo em 1 a cada 5 ataques
+    const y = rand(frente.length && tras.length ? (Math.random()<.2?tras:frente) : deles);
     const solta = x.preso ? x.nome+" se solta. " : "";
     x.preso = false;
     const fa = Math.pow(FORCA[x.nivel],1.2), fd = Math.pow(FORCA[y.nivel],1.2);
     const chance = Math.min(.95,Math.max(.08,fa/(fa+fd)*bonus[s]));
     const base = {k:"ev",s,a:lados[s].indexOf(x),b:lados[1-s].indexOf(y)};
-    if(Math.random()>chance){ ev.push({...base,p:0,hp:y.hp,x:solta+x.nome+" ataca "+y.nome+", "+y.nome+" desvia"}); continue; }
+    if(Math.random()>chance){ y.desvios++; ev.push({...base,p:0,hp:y.hp,x:solta+x.nome+" ataca "+y.nome+", "+y.nome+" desvia"}); continue; }
     let dano = Math.max(8,Math.round(chance*75*(.6+Math.random()*.8)));
     if(x.nivel-y.nivel>=2 && Math.random()<.3) dano = 100; // golpe fulminante
     let p;
@@ -363,7 +381,7 @@ function batalha(a,b){
       y.hp = 0; y.preso = false;
     } else if(Math.random()<.2){ p = 2; y.preso = true; y.hp -= Math.ceil(dano/3); }
     else { p = 1; y.hp -= dano; }
-    pts[s] += p;
+    pts[s] += p; x.pts += p; x.acertos++; if(p>=3) x.elim++;
     const verbo = ["","acerta","imobiliza","nocauteia","mata","destrói"][p];
     ev.push({...base,p,hp:y.hp,x:solta+x.nome+" "+verbo+" "+y.nome+" (+"+p+" · "+[a,b][s].nome+")"});
   }
@@ -371,13 +389,14 @@ function batalha(a,b){
   let v, como;
   if(!vivos[0] || !vivos[1]){ v = vivos[0]?0:1; como = "eliminou a equipe inteira ("+pts[v]+" x "+pts[1-v]+")"; }
   else { v = pts[0]>=pts[1]?0:1; como = "venceu por "+pts[v]+" x "+pts[1-v]+" pontos"+(alvo===null?"":" no desempate"); }
-  return {ev, pts, ficha, v:[a,b][v], texto:[a,b][v].nome+" "+como};
+  const est = lados.flat().map(u=>({n:u.nome,d:u.dono,pts:u.pts,elim:u.elim,acertos:u.acertos,desvios:u.desvios}));
+  return {ev, pts, ficha, est, v:[a,b][v], texto:[a,b][v].nome+" "+como};
 }
 function disputar(a,b,fase){
   const r = batalha(a,b);
   // bot x bot mostra só o resultado
   if(!a.bot || !b.bot) G.chave.push({k:"luta",fase,nomes:[a.nome,b.nome],ficha:r.ficha},...r.ev);
-  G.chave.push({k:"res",fase,x:r.texto});
+  G.chave.push({k:"res",fase,x:r.texto,est:r.est,v:r.v.nome,nomes:[a.nome,b.nome],placar:r.pts,detalhe:!a.bot||!b.bot});
   return r;
 }
 function mataMata(){
@@ -581,9 +600,9 @@ function montarLuta(c){
   }).join("");
   mostra("luta",true);
 }
-function efeito(el,texto){
+function efeito(el,texto,classe=""){
   const e = document.createElement("div");
-  e.className = "efeito"; e.textContent = texto; el.appendChild(e);
+  e.className = "efeito "+classe; e.textContent = texto; el.appendChild(e);
   if(e.animate) e.animate([{marginTop:"0px",opacity:1},{marginTop:"-22px",opacity:0}],{duration:1100,fill:"forwards"});
   setTimeout(()=>e.remove(),1100);
 }
@@ -611,12 +630,54 @@ function golpe(c,animar){
       para.animate(c.p===5 ? [{transform:"scale(1)"},{transform:"scale(2.6) rotate(180deg)",opacity:0},{transform:"scale(1)"}]
         : [{transform:"translateX(0)"},{transform:"translateX(-7px)"},{transform:"translateX(7px)"},{transform:"translateX(0)"}],{duration:c.p===5?700:300});
     }
+    if(c.p>0){ efeito(b,"+"+c.p+(c.p===1?" ponto":" pontos"),"pontos"); somPonto(); }
     aplicar();
   },300);
+}
+let acumulado = new Map(), placarGeral = new Map(), terminou = false;
+function somar(c){
+  for(const u of c.est){
+    const t = acumulado.get(u.n) || {n:u.n,d:u.d,pts:0,elim:0,acertos:0,desvios:0,lutas:0};
+    for(const k of ["pts","elim","acertos","desvios"]) t[k]+=u[k];
+    t.lutas++; acumulado.set(u.n,t);
+  }
+  c.nomes.forEach((nome,i)=>{
+    const t = placarGeral.get(nome) || {nome,pts:0,vit:0,lutas:0};
+    t.pts+=c.placar[i]; t.lutas++; if(c.v===nome) t.vit++; placarGeral.set(nome,t);
+  });
+}
+const ordem = (a,b) => b.pts-a.pts || b.elim-a.elim;
+function tabela(cab,linhas){
+  return `<table class="tab"><tr>${cab.map(c=>"<th>"+c+"</th>").join("")}</tr>${linhas.join("")}</table>`;
+}
+function desenharRank(){
+  const lista = [...acumulado.values()].sort(ordem).slice(0,terminou?undefined:10);
+  $("rank").innerHTML = lista.length ? tabela(["#","Personagem","Pts","Elim."],
+    lista.map((u,i)=>`<tr><td>${i+1}</td><td class="nome">${esc(u.n)}<small>${esc(u.d)}</small></td><td><b>${u.pts}</b></td><td>${u.elim}</td></tr>`)) : "Aguardando a primeira luta.";
+}
+function destaques(c){
+  const melhor = (k,titulo) => {
+    const max = Math.max(...c.est.map(u=>u[k]));
+    if(!max) return "";
+    const nomes = c.est.filter(u=>u[k]===max).map(u=>esc(u.n)+" <small>("+esc(u.d)+")</small>").join(", ");
+    return `<div>${titulo}: <b>${nomes}</b> — ${max}</div>`;
+  };
+  return `<div class="destaques"><b>Estatísticas da luta</b>${melhor("pts","⭐ Mais pontuou")}${melhor("elim","💀 Mais eliminou")}${melhor("acertos","💥 Mais acertou")}${melhor("desvios","💨 Mais desviou")}</div>`;
+}
+function estatisticasFinais(){
+  if(!terminou) return;
+  const eu = V.jogadores[ehLocal?ativo:meuId];
+  const meus = [...acumulado.values()].filter(u=>u.d===eu.nome).sort(ordem);
+  const geral = [...placarGeral.values()].sort((a,b)=>b.pts-a.pts || b.vit-a.vit);
+  $("final").innerHTML = "<h3>Equipe de "+esc(eu.nome)+"</h3>"
+    + tabela(["Personagem","Pts","Elim.","Acertos","Desvios","Lutas"], meus.map(u=>`<tr><td class="nome">${esc(u.n)}</td><td><b>${u.pts}</b></td><td>${u.elim}</td><td>${u.acertos}</td><td>${u.desvios}</td><td>${u.lutas}</td></tr>`))
+    + "<h3>Pontos gerais</h3>"
+    + tabela(["#","Jogador","Pts","Vitórias","Lutas"], geral.map((t,i)=>`<tr><td>${i+1}</td><td class="nome">${esc(t.nome)}</td><td><b>${t.pts}</b></td><td>${t.vit}</td><td>${t.lutas}</td></tr>`));
 }
 const historico = html => { $("hist").insertAdjacentHTML("afterbegin",html); };
 function aplicarEntrada(c,animar){
   if(c.k==="t"){
+    $("estat").innerHTML = "";
     mostra("luta",false);
     $("faseAtual").innerHTML = `<div class="fase">${esc(c.x)}</div>`;
     $("narracao").textContent = c.d||"";
@@ -624,12 +685,15 @@ function aplicarEntrada(c,animar){
   } else if(c.k==="luta"){
     $("faseAtual").innerHTML = `<div class="fase">${esc(c.fase)}</div>`;
     $("narracao").textContent = "Lutem!";
+    $("estat").innerHTML = "";
     montarLuta(c);
   } else if(c.k==="ev"){ golpe(c,animar); $("narracao").textContent = c.x; }
   else if(c.k==="aviso") $("narracao").textContent = c.x;
-  else if(c.k==="res"){ $("narracao").textContent = c.x; historico(`<div class="ev res">${esc(c.x)}</div>`); }
+  else if(c.k==="res"){ $("narracao").textContent = c.x; historico(`<div class="ev res">${esc(c.x)}</div>`);
+    somar(c); desenharRank(); $("estat").innerHTML = c.detalhe ? destaques(c) : ""; }
   else if(c.k==="tab") historico(`<div class="ev"><table><tr><th>${esc(c.x)}</th><th>Pts</th><th>Vit.</th><th>Saldo</th></tr>${c.l.map(l=>`<tr>${l.map(v=>"<td>"+esc(v)+"</td>").join("")}</tr>`).join("")}</table></div>`);
   else if(c.k==="fim"){
+    terminou = true; desenharRank(); estatisticasFinais(); $("estat").innerHTML = "";
     mostra("luta",false);
     $("faseAtual").innerHTML = `<div class="fase">${esc(c.x)}</div>`;
     $("narracao").textContent = "";
@@ -641,7 +705,8 @@ function revelar(quantos,animar){
   while(quantos-->0 && mostrados<V.chave.length){
     const c = V.chave[mostrados++];
     aplicarEntrada(c,animar);
-    esperaArena = Date.now()+({res:2600,t:2200,luta:1500,aviso:2000}[c.k]||1100);
+    // depois de uma luta mostrada, mais tempo para ler as estatísticas
+    esperaArena = Date.now()+(c.k==="res" ? (c.detalhe?8000:2600) : ({t:2200,luta:1500,aviso:2000}[c.k]||1100));
   }
   mostra("pulos",mostrados<V.chave.length);
 }
@@ -649,8 +714,8 @@ function pularLuta(){
   while(V && mostrados<V.chave.length){ const k=V.chave[mostrados].k; revelar(1,false); if(k==="res") break; }
 }
 function limparArena(){
-  mostrados = 0; esperaArena = 0; mostra("luta",false);
-  for(const id of ["faseAtual","narracao","hist","quadro","duelo"]) $(id).innerHTML = "";
+  mostrados = 0; esperaArena = 0; mostra("luta",false); acumulado = new Map(); placarGeral = new Map(); terminou = false; desenharRank();
+  for(const id of ["faseAtual","narracao","hist","quadro","duelo","estat","final"]) $(id).innerHTML = "";
 }
 function desenhar(){
   const eu = V.jogadores[ehLocal?ativo:meuId];
@@ -667,7 +732,9 @@ function desenhar(){
   $("comecar").textContent = faltam ? "Aguardando "+faltam+" ficar pronto" : "Começar partida";
   $("mata").textContent = faltam ? "Aguardando "+faltam+" ficar pronto" : "Iniciar mata-mata";
   mostra("voltar",ehHost&&V.fase!=="espera");
-  mostra("leilao",V.fase!=="fim"); mostra("torneio",V.fase==="fim");
+  mostra("leilao",V.fase!=="fim"); mostra("torneio",V.fase==="fim"); mostra("caixaRank",V.fase==="fim");
+  $("jogo").classList.toggle("torneando",V.fase==="fim");
+  estatisticasFinais();
   if(!V.chave.length && mostrados) limparArena();
   if(V.fase==="leilao" && V.num!==numSom){ numSom = V.num; tocar(); }
   if(V.fase!=="leilao") numSom = 0;
