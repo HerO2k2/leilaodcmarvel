@@ -58,6 +58,34 @@ button:disabled{opacity:.35;cursor:default}
 .rolar{max-height:420px;overflow:auto}
 .destaques{border:2px solid var(--destaque);border-radius:8px;padding:8px;margin:8px 0;text-align:left;font-size:14px}
 @media(max-width:900px){#jogo.torneando #direita{order:-1}#jogo.torneando #centro{order:-2}}
+.coroa{position:absolute;top:-10px;left:50%;transform:translateX(-50%);z-index:2;font-size:15px}
+.efeito.bonus{top:30px;color:#ffd23f;font-size:14px;text-shadow:0 0 3px #000,0 0 3px #000}
+#histBox{margin-top:12px;background:rgba(0,0,0,.4);border-radius:10px;padding:8px}
+#histBox summary{cursor:pointer;font-weight:700}
+#hist h4{margin:10px 0 4px;color:#4fe3ff;font-size:13px;text-transform:uppercase}
+.jogo-res{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;font-size:13px;padding:3px 0}
+.jogo-res span:first-child{text-align:right}
+.jogo-res .venc{color:#5dff8f;font-weight:700}
+.campeao{text-align:center;border-radius:16px;padding:14px;background:linear-gradient(135deg,#ffe27a,#ffab1f);color:#2b1700}
+.campeao .taca{font-size:64px;line-height:1.1}
+.campeao b{display:block;font-size:26px}
+.mvp{margin:8px 0;border-radius:12px;padding:8px;text-align:center;background:linear-gradient(90deg,#0b7285,#1864ab)}
+.podio{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;align-items:end;margin:10px 0}
+.degrau{border-radius:10px 10px 0 0;padding:8px 4px;text-align:center;color:#111;font-size:13px;overflow-wrap:anywhere}
+.degrau i{display:block;font-style:normal;font-size:28px}
+.l1{background:#ffd23f;min-height:120px}.l2{background:#cfd8e3;min-height:100px}.l3{background:#f0a064;min-height:85px}
+.cartoes{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:6px}
+.cartao{background:rgba(0,0,0,.45);border-left:4px solid var(--destaque);border-radius:8px;padding:6px 8px;text-align:left;font-size:13px}
+.chips{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
+.chips em{font-style:normal;border-radius:10px;padding:1px 6px;color:#111;font-weight:700;font-size:12px}
+.c1{background:#ffd23f}.c2{background:#ff7b7b}.c3{background:#ffb347}.c4{background:#4fe3ff}
+#rank tr:nth-child(2){color:#ffd23f}#rank tr:nth-child(3){color:#cfd8e3}#rank tr:nth-child(4){color:#f0a064}
+#festa{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.85);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding:16px}
+#festa .taca{font-size:140px;animation:pula 1s ease-in-out infinite alternate;filter:drop-shadow(0 0 30px #ffd23f)}
+#festa h2{font-size:34px;color:#ffd23f;overflow-wrap:anywhere}
+.confete{position:absolute;top:-20px;width:9px;height:16px;animation:cai linear infinite}
+@keyframes pula{to{transform:translateY(-22px) scale(1.08)}}
+@keyframes cai{to{transform:translateY(105vh) rotate(720deg)}}
 #quadro{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--borda);border-radius:10px;overflow:hidden}
 .equipe{min-width:0;display:flex;flex-direction:column}
 .equipe.e0{background:linear-gradient(90deg,#8f1020,#220408)}
@@ -115,7 +143,10 @@ button:disabled{opacity:.35;cursor:default}
     <div class="box"><h3 id="donoTime">Sua equipe</h3><div id="time"></div>
       <div style="margin-bottom:4px">Formação</div>
       <div class="linha"><select id="formacao" aria-label="Formação"><option>3-3</option><option>2-4</option><option>4-2</option></select>
-      <button class="dica" type="button" aria-label="Dica">!<span>A linha de trás é atacada com menos frequência que a da frente</span></button></div></div>
+      <button class="dica" type="button" aria-label="Dica">!<span>A linha de trás é atacada com menos frequência que a da frente</span></button></div>
+      <div style="margin:10px 0 4px">Capitão 👑</div>
+      <div class="linha"><select id="capitao" aria-label="Capitão" style="max-width:200px"></select>
+      <button class="dica" type="button" aria-label="Dica do capitão">!<span>O capitão dá um bônus à equipe. Se for morto ou destruído, o adversário ganha +2 pontos</span></button></div></div>
     <div id="centro" class="box">
       <div id="leilao">
         <div id="contador"></div>
@@ -129,7 +160,7 @@ button:disabled{opacity:.35;cursor:default}
       </div>
       <div id="torneio" class="esconde">
         <div id="pulos" class="linha" style="justify-content:center"><button id="pularLuta">Pular luta</button><button id="pular">Pular tudo</button></div>
-        <div id="arena"><div id="faseAtual"></div><div id="luta" class="esconde"><h3 id="duelo"></h3><div id="quadro"></div></div><div id="narracao"></div><div id="estat"></div><div id="final"></div><div id="hist"></div></div>
+        <div id="arena"><div id="faseAtual"></div><div id="luta" class="esconde"><h3 id="duelo"></h3><div id="quadro"></div></div><div id="narracao"></div><div id="estat"></div><div id="final"></div><details id="histBox"><summary>📜 Histórico das lutas</summary><div id="hist"></div></details></div>
       </div>
     </div>
     <div id="direita">
@@ -138,6 +169,8 @@ button:disabled{opacity:.35;cursor:default}
     </div>
   </div>
 </div>
+
+<div id="festa" class="esconde"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>
@@ -225,6 +258,25 @@ function somPonto(){
   nota("sine",1047,1047,.08,.12,.18); nota("sine",1568,1568,.14,.12,.26);
 }
 
+function fanfarra(){
+  if(mudo || !audio) return;
+  [[523,0],[659,.15],[784,.3],[1047,.45],[784,.7],[1047,.85]].forEach(([f,t],i)=>nota("triangle",f,f,i===5?.9:.22,.3,t));
+  [262,330,392].forEach(f=>nota("sawtooth",f,f,1.1,.06,.85));
+  ruido(1.8,2500,.15,800); // torcida
+}
+let fimFesta = 0;
+function fecharFesta(){ clearTimeout(fimFesta); $("festa").classList.add("esconde"); $("festa").innerHTML = ""; }
+function festejar(nome){
+  fecharFesta();
+  const cores = ["#ffd23f","#ff5ca8","#4fe3ff","#5dff8f","#ff6b6b","#b084ff"];
+  const confetes = Array.from({length:70},()=>`<i class="confete" style="left:${Math.random()*100}%;background:${rand(cores)};animation-duration:${2+Math.random()*2.5}s;animation-delay:-${Math.random()*3}s"></i>`).join("");
+  $("festa").innerHTML = confetes+`<div class="taca">🏆</div><h2>${esc(nome)}</h2><h3>é o grande campeão!</h3><button>Ver resultados</button>`;
+  $("festa").classList.remove("esconde");
+  $("festa").querySelector("button").onclick = fecharFesta;
+  fimFesta = setTimeout(fecharFesta,9000);
+  fanfarra();
+}
+
 // ===== SESSÃO (tudo é zerado por limparSessao) =====
 let G, V, meuId, ehHost, ehLocal, ativo, sel, peer = null, conHost = null;
 let numSom, codSala, latencia, ultimoHost, tentativas, fotoAtual, mostrados;
@@ -247,7 +299,7 @@ function limparSessao(){
 }
 
 // ===== REGRAS (rodam em quem criou a sala) =====
-function novoJogador(nome,bot,chave){ return {id:G.jogadores.length,nome,bot,chave,moedas:100,time:[null,null,null,null,null,null],form:"3-3",on:true,pronto:false}; }
+function novoJogador(nome,bot,chave){ return {id:G.jogadores.length,nome,bot,chave,moedas:100,time:[null,null,null,null,null,null],form:"3-3",on:true,pronto:false,cap:null}; }
 const faltaPronto = () => G.jogadores.filter(j=>!j.bot && j.on && j.chave!=="host" && j.chave!==undefined && !j.pronto).length;
 const zerarProntos = () => G.jogadores.forEach(j=>j.pronto=false);
 const qtdTime = j => j.time.filter(Boolean).length;
@@ -326,7 +378,12 @@ function encerrarLeilao(){
     }
   }
   G.log.length = Math.min(G.log.length,12);
-  for(const j of G.jogadores.filter(j=>j.bot)) j.form = rand(FORM);
+  for(const j of G.jogadores){
+    const time = j.time.filter(Boolean);
+    // bot escolhe o mais forte; jogador sem escolha recebe um sorteado e pode trocar
+    if(j.bot){ j.form = rand(FORM); j.cap = [...time].sort((p,q)=>q.nivel-p.nivel)[0]?.nome; }
+    else if(!j.cap) j.cap = rand(time)?.nome;
+  }
   G.fase = "formacao"; G.atual = null; G.passou = []; zerarProntos();
   enviar();
 }
@@ -336,7 +393,7 @@ function voltarSala(){
   const antigos = G.jogadores.filter(j=>!j.bot && j.on); // quem caiu sai da sala
   const novoId = new Map(antigos.map((j,i)=>[j.id,i]));
   for(const [c,id] of conexoes) novoId.has(id) ? conexoes.set(c,novoId.get(id)) : conexoes.delete(c);
-  G.jogadores = antigos.map((j,i)=>({...j,id:i,moedas:100,time:[null,null,null,null,null,null],form:"3-3",pronto:false}));
+  G.jogadores = antigos.map((j,i)=>({...j,id:i,moedas:100,time:[null,null,null,null,null,null],form:"3-3",pronto:false,cap:null}));
   zerarPartida(); sel = null; ativo = 0;
   enviar();
 }
@@ -345,8 +402,20 @@ function voltarSala(){
 // Cada personagem tem 100 de vida. Se uma equipe inteira cair, perde; senão vence quem fez mais pontos.
 // Empate: a luta continua e o primeiro a fazer mais 10 pontos vence.
 function batalha(a,b){
-  const lados = [a,b].map((j,s)=>j.time.map((p,i)=>p && {nome:p.nome,nivel:p.nivel,frente:i<+j.form[0],hp:100,preso:false,dono:j.nome,pts:0,elim:0,acertos:0,desvios:0}).filter(Boolean));
-  const ficha = lados.map(l=>l.map(u=>({n:u.nome,f:u.frente}))); // sem raridade
+  const lados = [a,b].map((j,s)=>j.time.map((p,i)=>p && {nome:p.nome,nivel:p.nivel,frente:i<+j.form[0],hp:100,preso:false,dono:j.nome,pts:0,elim:0,acertos:0,desvios:0,cap:p.nome===j.cap}).filter(Boolean));
+  const ficha = lados.map(l=>l.map(u=>({n:u.nome,f:u.frente,c:u.cap}))); // sem raridade
+  // bônus do capitão (nivel 0 a 5 = Nível 1 a 6)
+  const guarda = lados.map(l=>{
+    const c = l.find(u=>u.cap);
+    if(!c) return null;
+    if(c.nivel===0) c.nivel = 2;
+    else if(c.nivel===1) c.nivel = 3;
+    else if(c.nivel===2) l.filter(u=>u.nivel<=2).sort((p,q)=>p.nivel-q.nivel || q.cap-p.cap).slice(0,2).forEach(u=>u.nivel=3);
+    else if(c.nivel===3) c.nivel = 4;
+    else if(c.nivel===4) c.nivel = 5;
+    else return {c,usado:false}; // Nível 6: salva um aliado por batalha
+    return null;
+  });
   const bonus = [VENCE[a.form]===b.form?1.1:1, VENCE[b.form]===a.form?1.1:1];
   const ev = [], pts = [0,0];
   let s = Math.random()<.5?0:1, alvo = null;
@@ -373,17 +442,22 @@ function batalha(a,b){
     if(Math.random()>chance){ y.desvios++; ev.push({...base,p:0,hp:y.hp,x:solta+x.nome+" ataca "+y.nome+", "+y.nome+" desvia"}); continue; }
     let dano = Math.max(8,Math.round(chance*75*(.6+Math.random()*.8)));
     if(x.nivel-y.nivel>=2 && Math.random()<.3) dano = 100; // golpe fulminante
-    let p;
-    if(dano>=y.hp){
+    let p, extra = "", bonusCap = 0;
+    const g = guarda[1-s];
+    if(dano>=y.hp && g && !g.usado && g.c.hp>0 && y!==g.c){
+      g.usado = true; p = 1; y.hp = 1;
+      extra = " 🛡️ O capitão "+g.c.nome+" salva "+y.nome+" com 1 de vida!";
+    } else if(dano>=y.hp){
       p = chance>.7 ? 4 : 3;
       if(x.nivel===5) p = 5;                          // só entidades cósmicas destroem
       if(y.nivel===5 && x.nivel<5) p = 3;             // mortal não mata entidade cósmica
       y.hp = 0; y.preso = false;
     } else if(Math.random()<.2){ p = 2; y.preso = true; y.hp -= Math.ceil(dano/3); }
     else { p = 1; y.hp -= dano; }
+    if(y.cap && p>=4){ bonusCap = 2; pts[s] += 2; extra = " 👑 Capitão eliminado: +2 para "+[a,b][s].nome+"!"; }
     pts[s] += p; x.pts += p; x.acertos++; if(p>=3) x.elim++;
     const verbo = ["","acerta","imobiliza","nocauteia","mata","destrói"][p];
-    ev.push({...base,p,hp:y.hp,x:solta+x.nome+" "+verbo+" "+y.nome+" (+"+p+" · "+[a,b][s].nome+")"});
+    ev.push({...base,p,hp:y.hp,bonus:bonusCap,x:solta+x.nome+" "+verbo+" "+y.nome+" (+"+p+" · "+[a,b][s].nome+")"+extra});
   }
   const vivos = lados.map(l=>l.some(u=>u.hp>0));
   let v, como;
@@ -430,7 +504,7 @@ function mataMata(){
     for(let i=0;i<vivos.length;i+=2) prox.push(disputar(vivos[i],vivos[i+1],fase).v);
     vivos = prox;
   }
-  G.chave.push({k:"fim",x:"🏆 Campeão: "+vivos[0].nome});
+  G.chave.push({k:"fim",v:vivos[0].nome});
   G.fase = "fim";
   enviar();
 }
@@ -459,7 +533,7 @@ function visao(){
   const limpa = p => p && {nome:p.nome};
   return {modo:G.modo,fase:G.fase,lance:G.lance,lider:G.lider,log:G.log,chave:G.chave,passou:G.passou,num:G.num,total:G.total,
     atual:limpa(G.atual), resta:Math.max(0,G.fim-Date.now()),
-    jogadores:G.jogadores.map(j=>({id:j.id,nome:j.nome,bot:j.bot,pronto:j.pronto,convidado:!j.bot&&!!j.chave&&j.chave!=="host",moedas:j.moedas,form:j.form,on:j.on,time:j.time.map(limpa)}))};
+    jogadores:G.jogadores.map(j=>({id:j.id,nome:j.nome,bot:j.bot,pronto:j.pronto,convidado:!j.bot&&!!j.chave&&j.chave!=="host",moedas:j.moedas,form:j.form,cap:j.cap,on:j.on,time:j.time.map(limpa)}))};
 }
 function enviar(){
   const v = visao();
@@ -475,6 +549,7 @@ function acao(a){
 function executar(id,a){
   if(a.t==="lance") lance(id,a.v);
   if(a.t==="passar") passar(id);
+  if(a.t==="cap" && G.fase!=="fim" && G.jogadores[id].time.some(p=>p&&p.nome===a.v)){ G.jogadores[id].cap=a.v; enviar(); }
   if(a.t==="pronto" && (G.fase==="espera"||G.fase==="formacao")){ G.jogadores[id].pronto=!G.jogadores[id].pronto; enviar(); }
   if(a.t==="form") definirFormacao(id,a.v);
   if(a.t==="troca") trocar(id,a.a,a.b);
@@ -572,7 +647,9 @@ function jogarLocal(){
   ehHost = ehLocal = true; criarJogo();
   for(let i=1;i<=+$("qtd").value;i++){
     const n = prompt("Nome do jogador "+i, "Jogador "+i) || "Jogador "+i;
-    G.jogadores.push(novoJogador(n.slice(0,16),false));
+    let nome = n.slice(0,16);
+    while(G.jogadores.some(x=>x.nome===nome)) nome += "*"; // nomes iguais misturariam as estatísticas
+    G.jogadores.push(novoJogador(nome,false));
   }
   abrirSala(); enviar();
 }
@@ -593,8 +670,8 @@ const lutador = (s,i) => $("quadro").querySelector(`[data-l="${s}-${i}"]`);
 function montarLuta(c){
   $("duelo").textContent = c.nomes[0]+" ⚔ "+c.nomes[1];
   $("quadro").innerHTML = c.ficha.map((time,s)=>{
-    const col = frente => `<div class="col">${time.map((u,i)=>u.f===frente?`<div class="lutador" data-l="${s}-${i}"><div class="bola">${esc(u.n)}</div></div>`:"").join("")}</div>`;
-    const barras = time.map((u,i)=>`<div class="vida" data-v="${s}-${i}"><i style="width:100%"></i><span>${esc(u.n)}</span></div>`).join("");
+    const col = frente => `<div class="col">${time.map((u,i)=>u.f===frente?`<div class="lutador" data-l="${s}-${i}"><div class="bola">${esc(u.n)}</div>${u.c?'<b class="coroa">👑</b>':""}</div>`:"").join("")}</div>`;
+    const barras = time.map((u,i)=>`<div class="vida" data-v="${s}-${i}"><i style="width:100%"></i><span>${u.c?"👑 ":""}${esc(u.n)}</span></div>`).join("");
     // a linha de frente fica perto do centro
     return `<div class="equipe e${s}"><div class="lado">${s===0?col(false)+col(true):col(true)+col(false)}</div><div class="vidas">${barras}</div></div>`;
   }).join("");
@@ -631,6 +708,7 @@ function golpe(c,animar){
         : [{transform:"translateX(0)"},{transform:"translateX(-7px)"},{transform:"translateX(7px)"},{transform:"translateX(0)"}],{duration:c.p===5?700:300});
     }
     if(c.p>0){ efeito(b,"+"+c.p+(c.p===1?" ponto":" pontos"),"pontos"); somPonto(); }
+    if(c.bonus) setTimeout(()=>{ efeito(b,"👑 +2 bônus","bonus"); somPonto(); },450);
     aplicar();
   },300);
 }
@@ -651,7 +729,7 @@ function tabela(cab,linhas){
   return `<table class="tab"><tr>${cab.map(c=>"<th>"+c+"</th>").join("")}</tr>${linhas.join("")}</table>`;
 }
 function desenharRank(){
-  const lista = [...acumulado.values()].sort(ordem).slice(0,terminou?undefined:10);
+  const lista = [...acumulado.values()].sort(ordem).slice(0,10);
   $("rank").innerHTML = lista.length ? tabela(["#","Personagem","Pts","Elim."],
     lista.map((u,i)=>`<tr><td>${i+1}</td><td class="nome">${esc(u.n)}<small>${esc(u.d)}</small></td><td><b>${u.pts}</b></td><td>${u.elim}</td></tr>`)) : "Aguardando a primeira luta.";
 }
@@ -665,23 +743,32 @@ function destaques(c){
   return `<div class="destaques"><b>Estatísticas da luta</b>${melhor("pts","⭐ Mais pontuou")}${melhor("elim","💀 Mais eliminou")}${melhor("acertos","💥 Mais acertou")}${melhor("desvios","💨 Mais desviou")}</div>`;
 }
 function estatisticasFinais(){
-  if(!terminou) return;
+  if(!terminou || !V.chave.length) return;
   const eu = V.jogadores[ehLocal?ativo:meuId];
-  const meus = [...acumulado.values()].filter(u=>u.d===eu.nome).sort(ordem);
-  const geral = [...placarGeral.values()].sort((a,b)=>b.pts-a.pts || b.vit-a.vit);
-  $("final").innerHTML = "<h3>Equipe de "+esc(eu.nome)+"</h3>"
-    + tabela(["Personagem","Pts","Elim.","Acertos","Desvios","Lutas"], meus.map(u=>`<tr><td class="nome">${esc(u.n)}</td><td><b>${u.pts}</b></td><td>${u.elim}</td><td>${u.acertos}</td><td>${u.desvios}</td><td>${u.lutas}</td></tr>`))
-    + "<h3>Pontos gerais</h3>"
-    + tabela(["#","Jogador","Pts","Vitórias","Lutas"], geral.map((t,i)=>`<tr><td>${i+1}</td><td class="nome">${esc(t.nome)}</td><td><b>${t.pts}</b></td><td>${t.vit}</td><td>${t.lutas}</td></tr>`));
+  const todos = [...acumulado.values()].sort(ordem);
+  const geral = [...placarGeral.values()].sort((a,b)=>b.vit-a.vit || b.pts-a.pts);
+  const campeao = V.chave[V.chave.length-1].v;
+  // pódio: campeão, o outro finalista e o melhor dos demais
+  const final = [...V.chave].reverse().find(c=>c.k==="res");
+  const vice = final.nomes.find(n=>n!==campeao);
+  const terceiro = geral.find(t=>t.nome!==campeao && t.nome!==vice);
+  const degrau = (n,medalha,nome) => nome?`<div class="degrau l${n}"><i>${medalha}</i><b>${esc(nome)}</b><br>${placarGeral.get(nome).pts} pts</div>`:"<div></div>";
+  const chips = u => `<div class="chips"><em class="c1" title="Pontos">⭐ ${u.pts}</em><em class="c2" title="Eliminações">💀 ${u.elim}</em><em class="c3" title="Acertos">💥 ${u.acertos}</em><em class="c4" title="Desvios">💨 ${u.desvios}</em></div>`;
+  const mvp = todos[0];
+  $("final").innerHTML = `<div class="campeao"><div class="taca">🏆</div><b>${esc(campeao)}</b>Campeão</div>`
+    + (mvp?`<div class="mvp">🌟 Destaque: <b>${esc(mvp.n)}</b> (${esc(mvp.d)}) · ${mvp.pts} pts</div>`:"")
+    + `<div class="podio">${degrau(2,"🥈",vice)}${degrau(1,"🥇",campeao)}${degrau(3,"🥉",terceiro&&terceiro.nome)}</div>`
+    + `<h3>${esc(eu.nome)}: sua equipe</h3><div class="cartoes">${todos.filter(u=>u.d===eu.nome).map(u=>`<div class="cartao"><b>${u.n===eu.cap?"👑 ":""}${esc(u.n)}</b>${chips(u)}</div>`).join("")}</div>`
+    + `<p style="font-size:12px;text-align:center">⭐ pontos · 💀 eliminações · 💥 acertos · 💨 desvios</p>`;
 }
-const historico = html => { $("hist").insertAdjacentHTML("afterbegin",html); };
+const historico = html => { $("hist").insertAdjacentHTML("beforeend",html); };
 function aplicarEntrada(c,animar){
   if(c.k==="t"){
     $("estat").innerHTML = "";
     mostra("luta",false);
     $("faseAtual").innerHTML = `<div class="fase">${esc(c.x)}</div>`;
     $("narracao").textContent = c.d||"";
-    historico("<h3>"+esc(c.x)+"</h3>");
+    historico("<h4>"+esc(c.x)+"</h4>");
   } else if(c.k==="luta"){
     $("faseAtual").innerHTML = `<div class="fase">${esc(c.fase)}</div>`;
     $("narracao").textContent = "Lutem!";
@@ -689,15 +776,15 @@ function aplicarEntrada(c,animar){
     montarLuta(c);
   } else if(c.k==="ev"){ golpe(c,animar); $("narracao").textContent = c.x; }
   else if(c.k==="aviso") $("narracao").textContent = c.x;
-  else if(c.k==="res"){ $("narracao").textContent = c.x; historico(`<div class="ev res">${esc(c.x)}</div>`);
+  else if(c.k==="res"){ $("narracao").textContent = c.x; historico(`<div class="jogo-res">${[0,1].map(i=>`<span class="${c.v===c.nomes[i]?"venc":""}">${esc(c.nomes[i])}</span>`).join(`<b>${c.placar[0]} x ${c.placar[1]}</b>`)}</div>`);
     somar(c); desenharRank(); $("estat").innerHTML = c.detalhe ? destaques(c) : ""; }
-  else if(c.k==="tab") historico(`<div class="ev"><table><tr><th>${esc(c.x)}</th><th>Pts</th><th>Vit.</th><th>Saldo</th></tr>${c.l.map(l=>`<tr>${l.map(v=>"<td>"+esc(v)+"</td>").join("")}</tr>`).join("")}</table></div>`);
+  else if(c.k==="tab") historico(`<div style="font-size:12px;margin:4px 0">${c.l.map((l,n)=>`${n+1}º ${esc(l[0])} <b>${esc(l[1])} pts</b>`).join(" · ")}</div>`);
   else if(c.k==="fim"){
-    terminou = true; desenharRank(); estatisticasFinais(); $("estat").innerHTML = "";
+    terminou = true; desenharRank(); estatisticasFinais();
     mostra("luta",false);
-    $("faseAtual").innerHTML = `<div class="fase">${esc(c.x)}</div>`;
-    $("narracao").textContent = "";
-    historico(`<div class="ev res">${esc(c.x)}</div>`);
+    for(const id of ["faseAtual","narracao","estat"]) $(id).innerHTML = "";
+    $("narracao").classList.add("esconde");
+    festejar(c.v);
   }
 }
 function revelar(quantos,animar){
@@ -714,12 +801,13 @@ function pularLuta(){
   while(V && mostrados<V.chave.length){ const k=V.chave[mostrados].k; revelar(1,false); if(k==="res") break; }
 }
 function limparArena(){
-  mostrados = 0; esperaArena = 0; mostra("luta",false); acumulado = new Map(); placarGeral = new Map(); terminou = false; desenharRank();
+  mostrados = 0; esperaArena = 0; mostra("luta",false); acumulado = new Map(); placarGeral = new Map(); terminou = false; desenharRank(); fecharFesta(); $("narracao").classList.remove("esconde"); $("histBox").open = false;
   for(const id of ["faseAtual","narracao","hist","quadro","duelo","estat","final"]) $(id).innerHTML = "";
 }
 function desenhar(){
   const eu = V.jogadores[ehLocal?ativo:meuId];
   document.body.className = V.modo;
+  if(!V.chave.length && mostrados) limparArena();
   $("info").textContent = ehLocal ? "Modo local · "+NOMES_MODO[V.modo]+" · toque num jogador (ou tecle 1-9, 0) antes do lance"
     : "Código da sala: "+codSala+" · "+NOMES_MODO[V.modo];
   mostra("config",ehHost&&V.fase==="espera");
@@ -735,15 +823,22 @@ function desenhar(){
   mostra("leilao",V.fase!=="fim"); mostra("torneio",V.fase==="fim"); mostra("caixaRank",V.fase==="fim");
   $("jogo").classList.toggle("torneando",V.fase==="fim");
   estatisticasFinais();
-  if(!V.chave.length && mostrados) limparArena();
   if(V.fase==="leilao" && V.num!==numSom){ numSom = V.num; tocar(); }
   if(V.fase!=="leilao") numSom = 0;
 
   $("donoTime").textContent = "Equipe de "+eu.nome;
   const frente = +eu.form[0];
-  const slot = i => `<div class="slot ${eu.time[i]?"cheio":""} ${sel===i?"sel":""}" data-i="${i}">${eu.time[i]?esc(eu.time[i].nome):"vazio"}</div>`;
+  const slot = i => `<div class="slot ${eu.time[i]?"cheio":""} ${sel===i?"sel":""}" data-i="${i}">${eu.time[i]?(eu.time[i].nome===eu.cap?"👑<br>":"")+esc(eu.time[i].nome):"vazio"}</div>`;
   $("time").innerHTML = `<div class="formacao"><small>Frente</small><div class="fileira">${[0,1,2,3,4,5].slice(0,frente).map(slot).join("")}</div><small>Trás</small><div class="fileira">${[0,1,2,3,4,5].slice(frente).map(slot).join("")}</div></div>`;
   $("formacao").value = eu.form;
+  const meus = eu.time.filter(Boolean).map(p=>p.nome), assinatura = JSON.stringify([eu.id,meus]);
+  const cx = $("capitao");
+  if(cx.dataset.de!==assinatura){ // só recria se a equipe mudou, para não fechar a lista aberta
+    cx.dataset.de = assinatura;
+    cx.innerHTML = '<option value="" disabled>Escolher</option>'+meus.map(n=>"<option>"+esc(n)+"</option>").join("");
+  }
+  cx.value = meus.includes(eu.cap) ? eu.cap : "";
+  cx.disabled = !meus.length || V.fase==="fim";
 
   $("lista").innerHTML = V.jogadores.map(j=>`<div class="jog ${V.lider===j.id?"lider":""} ${ehLocal&&ativo===j.id?"ativo":""}" data-id="${j.id}"><b class="${j.time.filter(Boolean).length>=6?"completo":V.passou.includes(j.id)?"passou":""}">${esc(j.nome)}</b> · 💰${j.moedas} · ${j.time.filter(Boolean).length}/6 ${V.passou.includes(j.id)?"⏭":""} ${antes&&j.convidado&&j.pronto?"✔ pronto":""} ${j.on?"":"(caiu)"}<small>${j.time.filter(Boolean).map(p=>esc(p.nome)).join(", ")}</small></div>`).join("");
 
@@ -788,6 +883,7 @@ $("passar").onclick = () => acao({t:"passar"});
 $("mais1").onclick = () => acao({t:"lance",v:V.lance+1});
 $("mais5").onclick = () => acao({t:"lance",v:V.lance+5});
 $("darValor").onclick = () => { acao({t:"lance",v:Number($("custom").value)}); $("custom").value=""; };
+$("capitao").onchange = e => acao({t:"cap",v:e.target.value});
 $("formacao").onchange = e => acao({t:"form",v:e.target.value});
 $("time").onclick = e => {
   const s=e.target.closest(".slot"); if(!s) return;
