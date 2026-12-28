@@ -3,26 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Leilão de Heróis</title>
+<title>Leilão dos Heróis</title>
 <style>
 /* cores por modo: mix (roxo e rosa), marvel (vermelho), dc (azul) */
 body{--bg:#0f0714;--painel:#2a1236;--borda:#7b3fbf;--botao:#BE4FB9;--destaque:#ff9be3}
 body.marvel{--bg:#080303;--painel:#3a0e07;--borda:#761423;--botao:#761423;--destaque:#ffffff}
 body.dc{--bg:#05070f;--painel:#121838;--borda:#5F6ED8;--botao:#5F6ED8;--destaque:#94C4FF}
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:#fff;padding:12px}
+body{margin:0;min-height:100vh;font-family:system-ui,sans-serif;background:var(--bg) fixed;color:#fff;padding:12px}
 h1,h2,h3{margin:4px 0 10px}
 h2,h3{text-transform:uppercase;letter-spacing:1px}
 .box{background:linear-gradient(170deg,var(--painel),#0c0a0f);border:2px solid var(--borda);border-radius:12px;padding:12px}
 input,select,button{font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--borda);background:#000;color:#fff}
 button{cursor:pointer;background:var(--botao);border-color:var(--destaque);font-weight:700}
 button:disabled{opacity:.35;cursor:default}
-#lobby{max-width:460px;margin:20px auto;display:flex;flex-direction:column;gap:10px}
 .linha{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .linha>input{flex:1;min-width:0}
 #jogo{display:grid;grid-template-columns:270px 1fr 300px;gap:12px;align-items:start}
 @media(max-width:900px){#jogo{grid-template-columns:1fr}#centro{order:-1}}
 .formacao{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.slot.errado{border-color:#ffcc33}
+#avisoPos{color:#ffcc33;font-size:12px}
+#vitrine{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center}
+.ficha{background:rgba(0,0,0,.45);border-radius:10px;padding:6px;font-size:12px;min-height:90px;overflow-wrap:anywhere}
+.ficha:empty{visibility:hidden}
+.ficha i{display:block;font-style:normal;font-size:30px}
+.ficha b,.ficha span,.ficha small{display:block}
+.ficha small{opacity:.7;text-transform:uppercase;margin-top:4px}
+.ficha span{font-size:10px;opacity:.8}
+#vitrine #valor{font-size:20px;margin:0}
+#lider{font-weight:700}
+#grupo{font-weight:800;font-style:italic;font-size:13px;margin-bottom:6px}
+@media(max-width:600px){#foto{width:160px;height:210px}
+  #vitrine{grid-template-columns:1fr 1fr}#foto{grid-column:1/-1;grid-row:1;justify-self:center}
+  .ficha{min-height:0;align-self:stretch}.ficha span{display:none}}
+#boxGrupos summary{cursor:pointer;font-weight:700}
+#grupos h4{margin:8px 0 4px}
+.marcas{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:4px}
+#ajustes .marcas label{flex-direction:row;align-items:center;font-size:13px}
 .fileira{display:flex;justify-content:center;gap:6px}
 .slot{width:56px;height:70px;border:2px dashed var(--borda);border-radius:8px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:10px;cursor:pointer;overflow:hidden;padding:2px;word-break:break-word}
 .slot.cheio{border-style:solid;background:#000}
@@ -86,6 +104,48 @@ button:disabled{opacity:.35;cursor:default}
 .confete{position:absolute;top:-20px;width:9px;height:16px;animation:cai linear infinite}
 @keyframes pula{to{transform:translateY(-22px) scale(1.08)}}
 @keyframes cai{to{transform:translateY(105vh) rotate(720deg)}}
+body.variantes{--bg:linear-gradient(90deg,#08143c 0 50%,#3a0812 50%);--painel:#2a1540;--borda:#d9d4ff;--botao:#5b2a86;--destaque:#fff}
+body.variantes .box{background:linear-gradient(90deg,#122f86,#1b1030 50%,#8a1424)}
+#fundo{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+#lobby{max-width:1100px;margin:0 auto;text-align:center}
+#letreiro{font-size:clamp(40px,9vw,92px);margin:4vh 0 0;font-weight:900;text-transform:uppercase;letter-spacing:2px;line-height:1.05;
+  background:linear-gradient(180deg,#fff6c2,#ffd23f 45%,#b77900 75%,#ffe27a);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 4px 0 #5a3900) drop-shadow(0 0 22px rgba(255,200,40,.55));animation:flutua 3.5s ease-in-out infinite}
+@keyframes flutua{50%{transform:translateY(-12px)}}
+@media(prefers-reduced-motion:reduce){#letreiro{animation:none}}
+.sub{letter-spacing:4px;opacity:.85;margin:10px 0 5vh}
+.portas{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:800px){.portas{grid-template-columns:1fr}}
+.porta{display:flex;flex-direction:column;gap:12px;justify-content:flex-start;transition:transform .2s,box-shadow .2s}
+.porta:hover{transform:translateY(-6px)}
+.porta p{margin:0;font-size:13px;opacity:.8}
+.porta.azul{border-color:#5F6ED8;background:linear-gradient(160deg,#17246b,#090b1c)}.porta.azul:hover{box-shadow:0 0 30px #5F6ED8}
+.porta.roxo{border-color:#BE4FB9;background:linear-gradient(160deg,#4a175c,#0f0714)}.porta.roxo:hover{box-shadow:0 0 30px #BE4FB9}
+.porta.rubro{border-color:#c62335;background:linear-gradient(160deg,#6b101f,#140306)}.porta.rubro:hover{box-shadow:0 0 30px #c62335}
+.porta.azul button{background:#3346b0;border-color:#94C4FF}.porta.roxo button{background:#8e2f8a;border-color:#ff9be3}.porta.rubro button{background:#99182b;border-color:#ff8b98}
+#ola{color:#5dff8f;font-size:13px;min-height:16px}
+#aviso{min-height:24px;margin:10px;color:#ffd23f;font-weight:700}
+.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:3vh;font-size:13px}
+.passos div{border:1px dashed rgba(255,255,255,.3);border-radius:12px;padding:12px}
+.passos b{display:block;font-size:34px}
+#salaEspera{display:grid;grid-template-columns:250px 1fr 300px;gap:12px;align-items:start}
+@media(max-width:900px){#salaEspera{grid-template-columns:1fr}}
+#painelCodigo{text-align:center}
+#codigoSala{font-size:24px;letter-spacing:3px}
+#painelCodigo .linha{flex-wrap:nowrap;gap:6px;margin:6px 0 10px}
+#modoEscolhido{font-size:22px;font-weight:800;color:var(--destaque)}
+#ajustes{display:flex;flex-direction:column;gap:12px}
+#ajustes label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px}
+.dupla{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#modos{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+#modos button{font-size:20px;padding:18px 4px;border:2px solid transparent;opacity:.55}
+#modos [data-m=dc]{background:linear-gradient(135deg,#1746b8,#5F6ED8)}
+#modos [data-m=marvel]{background:linear-gradient(135deg,#5B150B,#a31d31)}
+#modos [data-m=mix]{background:linear-gradient(135deg,#6b2a86,#BE4FB9)}
+#modos [data-m=variantes]{background:linear-gradient(90deg,#1746b8 50%,#a31d31 50%)}
+#modos button.ativo{opacity:1;border-color:#ffd23f;box-shadow:0 0 16px #ffd23f}
+#modos button:disabled{cursor:default}#modos button:disabled:not(.ativo){opacity:.3}
+#ajustes #comecar{font-size:24px;padding:18px;background:linear-gradient(180deg,#ffe27a,#e09b00);color:#2b1700;border-color:#fff6c2}
 #quadro{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--borda);border-radius:10px;overflow:hidden}
 .equipe{min-width:0;display:flex;flex-direction:column}
 .equipe.e0{background:linear-gradient(90deg,#8f1020,#220408)}
@@ -125,28 +185,57 @@ button:disabled{opacity:.35;cursor:default}
 </head>
 <body>
 
-<div id="lobby" class="box">
-  <h2>Leilão de Heróis</h2>
-  <input id="nome" placeholder="Seu nome" maxlength="16">
-  <button id="criar">Criar sala online</button>
-  <div class="linha"><input id="codigo" placeholder="Código da sala" maxlength="5"><button id="entrar">Entrar</button></div>
-  <hr style="width:100%;border-color:var(--borda)">
-  <label>Modo local (transmissão de tela): quantos jogadores? <select id="qtd"></select></label>
-  <button id="local">Jogar local</button>
+<canvas id="fundo"></canvas>
+<div id="lobby">
+  <h1 id="letreiro">Leilão dos Heróis</h1>
+  <p class="sub">DC ⚡ Marvel ⚡ Variantes</p>
+  <div class="portas">
+    <div class="box porta azul">
+      <h3>🦸 Seu herói</h3>
+      <div class="linha"><input id="nome" placeholder="Seu nome" maxlength="16"><button id="confirmar">Confirmar</button></div>
+      <div id="ola"></div>
+      <button id="criar">✨ Criar sala online</button>
+    </div>
+    <div class="box porta roxo">
+      <h3>🔑 Entrar numa sala</h3>
+      <div class="linha"><input id="codigo" placeholder="Cole o código" maxlength="5"><button id="entrar">Entrar</button></div>
+      <p>Peça o código para quem criou a sala.</p>
+    </div>
+    <div class="box porta rubro">
+      <h3>📺 Mesma tela</h3>
+      <div class="linha"><button id="local" style="flex:1">Jogar localmente</button><select id="qtd" aria-label="Quantidade de jogadores" title="Quantidade de jogadores"></select></div>
+      <p>Para jogar com transmissão de tela.</p>
+    </div>
+  </div>
   <div id="aviso"></div>
+  <div class="passos"><div><b>💰</b>Dispute cada herói no leilão</div><div><b>🛡️</b>Monte 6 e escolha o capitão</div><div><b>🏆</b>Vença o torneio</div></div>
 </div>
 
 <div id="sala" class="esconde">
   <div id="queda" class="box linha esconde"><span style="flex:1">A conexão com a sala caiu.</span><button id="reconectar">Reconectar</button></div>
-  <div class="linha box" style="margin-bottom:12px"><span id="info" style="flex:1"></span><button id="pronto">Pronto</button><button id="mata">Iniciar mata-mata</button><button id="voltar">Voltar à sala</button><button id="som" title="Som">🔊</button><button id="sair">Sair</button></div>
-  <div id="config" class="linha box" style="margin-bottom:12px">
-    <label>Modo <select id="modo"><option value="mix">DC + Marvel</option><option value="dc">DC</option><option value="marvel">Marvel</option></select></label>
-    <label>Bots <select id="bots"></select></label>
-    <label>Personagens no leilão <select id="limite"><option value="0">Todos</option><option>30</option><option>60</option><option>90</option><option>120</option></select></label>
-    <button id="comecar">Começar partida</button>
+  <div class="linha box" style="margin-bottom:12px"><span id="info" style="flex:1"></span><button id="pronto">Pronto</button><button id="mata">Iniciar mata-mata</button><button id="voltar">Voltar à sala</button><button id="olhoTopo" title="Mostrar ou ocultar o código">👁️</button><button id="som" title="Som">🔊</button><button id="sair">Sair</button></div>
+  <div id="salaEspera" class="esconde">
+    <div class="box" id="painelCodigo">
+      <small>Código da sala</small>
+      <div class="linha" style="justify-content:center"><b id="codigoSala">•••••</b><button id="olho" title="Mostrar ou ocultar o código">👁️</button><button id="copiar" title="Copiar código">📋</button></div>
+      <small>Modo escolhido</small><div id="modoEscolhido"></div>
+    </div>
+    <div class="box" id="ajustes">
+      <div id="modos"><button data-m="dc">DC</button><button data-m="marvel">MARVEL</button><button data-m="mix">MARVEL e DC</button><button data-m="variantes">VARIANTES</button></div>
+      <details id="boxGrupos"><summary>🧩 Grupos de personagens <span id="contagem"></span></summary><div id="grupos"></div></details>
+      <label>Quantidade de personagens<select id="limite"><option value="0">Todos</option><option>30</option><option>48</option><option>60</option><option>90</option><option>120</option></select></label>
+      <label>Quantidade de bots<select id="bots"></select></label>
+      <div class="dupla"><label>Dinheiro inicial<select id="dinheiro"><option>50</option><option selected>100</option><option>150</option><option>200</option><option>300</option></select></label>
+      <label>Timer do leilão<select id="tLeilao"><option value="5">5 s</option><option value="10" selected>10 s</option><option value="15">15 s</option><option value="20">20 s</option></select></label></div>
+      <label>Timer da luta<select id="tLuta"><option value="20" selected>20 s</option><option value="30">30 s</option><option value="45">45 s</option><option value="60">60 s</option></select></label>
+      <button id="comecar">Começar partida</button>
+    </div>
+    <div class="box"><h3 id="tituloLista">Na sala</h3><div id="listaSala"></div></div>
   </div>
   <div id="jogo">
     <div class="box"><h3 id="donoTime">Sua equipe</h3><div id="time"></div>
+      <div id="avisoPos"></div>
+      <details style="font-size:12px;margin-bottom:8px"><summary>Classes e posições</summary><div id="ajudaClasses"></div></details>
       <div style="margin-bottom:4px">Formação</div>
       <div class="linha"><select id="formacao" aria-label="Formação"><option>3-3</option><option>2-4</option><option>4-2</option></select>
       <button class="dica" type="button" aria-label="Dica">!<span>A linha de trás é atacada com menos frequência que a da frente</span></button></div>
@@ -157,9 +246,13 @@ button:disabled{opacity:.35;cursor:default}
       <div id="leilao">
         <div id="contador"></div>
         <div id="timer">-</div>
-        <div id="foto"></div>
+        <div id="vitrine">
+          <div id="trait" class="ficha"></div>
+          <div id="foto"></div>
+          <div class="ficha"><small>Classe</small><div id="classe"></div><small>Valor</small><div id="valor"></div><small>Lance</small><div id="lider"></div></div>
+        </div>
         <h2 id="personagem">Aguardando</h2>
-        <div id="valor"></div>
+        <div id="grupo"></div>
         <div class="linha" style="justify-content:center"><button id="mais1">+1</button><button id="mais5">+5</button><input id="custom" type="number" min="1" max="100" placeholder="Valor" style="width:90px"><button id="darValor">Dar lance</button><button id="passar">Passar ⏭</button></div>
         <div id="quem" style="margin-top:8px;font-size:13px"></div>
         <div id="log"></div>
@@ -198,11 +291,87 @@ dc: [
 "Superman,Mulher-Maravilha,Flash,Flash Reverso,Caçador de Marte,Apocalipse (Doomsday),Lanterna Verde Hal Jordan,Shazam,Adão Negro,Senhor Destino,General Zod,Bizarro,Órion,Senhor Milagre,Constantine,Monstro do Pântano,Circe,Etrigan,Capitão Átomo,Grande Barda",
 "Darkseid,Trigon,Doutor Manhattan,Antimonitor,Parallax,Mxyzptlk,Ares,Nekron,Monitor,Fantasma Estranho",
 "A Presença,Espectro,Lúcifer,Perpétua,Sonho dos Perpétuos,Morte dos Perpétuos,Pralaya,Miguel Demiurgos,A Grande Escuridão,Elaine Belloc"
+],
+// variantes: "nome-do-arquivo=Nome mostrado"
+variantes: [
+"aranha-humana=Aranha Humana,homem-aranha-noir=Homem-Aranha Noir,homem-aranha-superior=Homem-Aranha Superior,capitao-america-hydra=Capitão América da Hidra,homem-de-ferro-extremis=Homem de Ferro Extremis,wolverine-arma-x=Wolverine Arma X,old-man-logan=Velho Logan,superman-red-sun=Superman Entre a Foice e o Martelo",
+"arachknight=Cavaleiro Aranha,batman-grim-knight=Batman Cavaleiro Implacável,batman-que-ri=O Batman que Ri,homem-aranha-simbionte=Homem-Aranha Simbionte,venompool=Venompool,justiceiro-war-machine=Justiceiro Máquina de Combate,lanterna-verde-batman=Batman Lanterna Verde,maestro-hulk=Hulk Maestro,capitao-america-mjolnir=Capitão América com Mjolnir",
+"carnificina-cosmica=Carnificina Cósmica,homem-aranha-capitao-universo=Homem-Aranha Capitão Universo,hulk-world-breaker=Hulk Quebra-Mundos,superman-blue=Superman Azul,superman-reino-do-amanha=Superman do Reino do Amanhã,mulher-maravilha-deusa-da-guerra=Mulher-Maravilha Deusa da Guerra,homem-de-ferro-godkiller=Homem de Ferro Matador de Deuses,wolverine-forca-fenix=Wolverine Força Fênix,hal-jordan-parallax=Hal Jordan Parallax",
+"hal-jordan-white-lantern=Hal Jordan Lanterna Branco,kyle-rayner-lanterna-branca=Kyle Rayner Lanterna Branco,mulher-maravilha-witching-hour=Mulher-Maravilha da Hora das Bruxas,rei-thor-forca-fenix=Rei Thor Força Fênix,thor-galactus=Thor Galactus,thanos-cubo=Thanos com o Cubo Cósmico,corredor-negro=Corredor Negro,superboy-prime=Superboy Primordial,superman-prime-um-milhao=Superman Primordial Um Milhão,loki-deus-das-historias=Loki Deus das Histórias",
+"god-emperor-doom=Destino Deus Imperador,jean-grey-fenix-branca=Jean Grey Fênix Branca,mandrakk=Mandrakk,milkman-superman=Superman Leiteiro,superman-visitante-estranho=Superman Visitante Estranho,superboy-prime-crisis=Superboy Primordial da Crise,thor-rkt=Thor Rei das Runas,ultron-infinito=Ultron Infinito,venom-rei-de-preto=Venom Rei de Preto,cosmic-iron-man=Homem de Ferro Cósmico",
+"hulk-one-bellow-all=Hulk O Abaixo de Todos,superman-cas=Superman da Armadura Cósmica,the-darkest-knight=O Cavaleiro Mais Sombrio,mulher-maravilha-anti-crisis=Mulher-Maravilha Anticrise,thanos-coracao-do-universo=Thanos Coração do Universo"
 ]};
+// Cada personagem: Nome:XY  →  X = classe (B brawler, A assassin, S sorcerer, J jester)
+//                        Y = trait (E esquiva, O oportunista, I imobiliza, N nocaute, M mata, D destrói)
+const GRUPOS = {
+marvel:{
+"Vingadores":"Capitão América:BN,Homem de Ferro:SN,Thor:BN,Hulk:BN,Viúva Negra:AI,Gavião Arqueiro:SO,Kate Bishop:SO,Falcão:JE,Máquina de Combate:SN,Visão:JE,Capitã Marvel:BN,Homem-Formiga:JE,Vespa:AE,Pantera Negra:AM,Mulher-Hulk:BN,Feiticeira Escarlate:SI,Doutor Estranho:SI",
+"X-Men":"Wolverine:BM,Ciclope:SN,Fera:BE,Noturno:AE,Gambit:JO,Colossus:BN,Psylocke:AM,Tempestade:SI,Vampira:BI,Homem de Gelo:SI,Emma Frost:SI,Cable:JO,Magia:SM,Professor X:SI,Jean Grey:SI,Legião:SD",
+"Quarteto Fantástico":"Coisa:BN,Tocha Humana:SM,Senhor Fantástico:JI,Mulher Invisível:SE,Franklin Richards:SD",
+"Guardiões da Galáxia":"Senhor das Estrelas:AO,Gamora:AM,Rocket:SO,Drax:BM,Mantis:SI,Groot:BI,Nebulosa:AM,Nova:JN,Adam Warlock:SN",
+"Aranhaverso":"Homem-Aranha:JI,Gata Negra:AE,Venom:BI,Carnificina:BM",
+"Defensores":"Demolidor:AE,Shang-Chi:BE,Punho de Ferro:BN,Luke Cage:BN,Namor:BN,Surfista Prateado:JN,Raio Negro:SN,Hércules:BN",
+"Anti-heróis":"Justiceiro:JM,Elektra:AM,Deadpool:AM,Yelena Belova:AM,Soldado Invernal:AM,Motoqueiro Fantasma:BM,Sentinela:BM",
+"Vilões":"Mercenário:SM,Kraven:AO,Duende Verde:JO,Doutor Octopus:BI,Caveira Vermelha:JO,Ultron:JM,Magneto:SI,Loki:SE,Apocalipse:BM,Dormammu:SM,Ronan:BN,Hela:JM,Kang:SO,Thanos:BM,Doutor Destino:SI,Mephisto:SI,Knull:BM",
+"Cósmicos":"Odin:BN,Galactus:JD,Força Fênix:JD,Homem Molecular:SD,Tribunal Vivo:JD,One Above All:JD,Beyonder:JD,Eternidade:JD,Morte:JD,Infinito:JD,Oblivion:JD"
+},
+dc:{
+"Liga da Justiça":"Superman:BN,Mulher-Maravilha:BM,Batman:AI,Flash:AE,Aquaman:BN,Caçador de Marte:JE,Ciborgue:SN,Arqueiro Verde:SO,Canário Negro:JI,Mulher-Gavião:BM,Gavião Negro:BM,Shazam:SN,Capitão Átomo:SN,Nuclear:SN,Átomo:AE,Gladiador Dourado:JE,Homem-Elástico:JI,Metamorfo:JI",
+"Jovens Titãs":"Robin:AE,Mutano:JE,Estelar:SN,Ravena:SI,Ricardito:SO,Superboy:BN,Besouro Azul:JN",
+"Bat-Família":"Asa Noturna:AE,Capuz Vermelho:AM,Batgirl:AI,Caçadora:AO,Mulher-Gato:AE,Questão:AO",
+"Lanternas":"Lanterna Verde Hal Jordan:SI,Lanterna Verde John Stewart:SI,Sinestro:SI,Parallax:JD,Nekron:JD",
+"Esquadrão Suicida":"Arlequina:JN,Pistoleiro:SM,Katana:AM,Exterminador:AM,Crocodilo:BM,Adão Negro:SM",
+"Liga Sombria":"Zatanna:SI,Constantine:SE,Senhor Destino:SI,Monstro do Pântano:BI,Etrigan:BM,Fantasma Estranho:JE",
+"Novos Deuses":"Órion:BM,Senhor Milagre:AE,Grande Barda:BN,Darkseid:BD",
+"Vilões":"Charada:SO,Pinguim:SO,Coringa:JM,Duas-Caras:JO,Hera Venenosa:SI,Bane:BN,Senhor Frio:SI,Ra's al Ghul:AM,Espantalho:SI,Cheetah:AM,Lex Luthor:SO,Brainiac:SI,Gorila Grodd:BI,Flash Reverso:AM,Apocalipse (Doomsday):BM,General Zod:BM,Bizarro:BN,Circe:SI,Trigon:SM,Ares:BM",
+"Sem grupo":"Supergirl:BN,Poderosa:BN,Lobo:BM",
+"Cósmicos":"Doutor Manhattan:SD,Antimonitor:JD,Mxyzptlk:SE,Monitor:SN,A Presença:JD,Espectro:JD,Lúcifer:JD,Perpétua:JD,Sonho dos Perpétuos:JI,Morte dos Perpétuos:JD,Pralaya:JD,Miguel Demiurgos:JD,A Grande Escuridão:JD,Elaine Belloc:JD"
+},
+variantes:{
+"Aranhaverso":"Aranha Humana:JI,Homem-Aranha Noir:AE,Homem-Aranha Superior:JI,Cavaleiro Aranha:AE,Homem-Aranha Simbionte:BI,Homem-Aranha Capitão Universo:JN,Venompool:AM,Carnificina Cósmica:BM,Venom Rei de Preto:BM",
+"Vingadores":"Capitão América da Hidra:BN,Capitão América com Mjolnir:BN,Homem de Ferro Extremis:SN,Homem de Ferro Matador de Deuses:SM,Homem de Ferro Cósmico:SD,Justiceiro Máquina de Combate:SM,Hulk Maestro:BN,Hulk Quebra-Mundos:BM,Hulk O Abaixo de Todos:BD,Rei Thor Força Fênix:BN,Thor Galactus:BD,Thor Rei das Runas:BN",
+"X-Men":"Wolverine Arma X:BM,Velho Logan:BM,Wolverine Força Fênix:BM,Jean Grey Fênix Branca:SD",
+"Superman":"Superman Entre a Foice e o Martelo:BN,Superman Azul:SI,Superman do Reino do Amanhã:BN,Superman Primordial Um Milhão:BN,Superman Leiteiro:JI,Superman Visitante Estranho:SN,Superman da Armadura Cósmica:BD,Superboy Primordial:BM,Superboy Primordial da Crise:BM",
+"Bat-Família":"Batman Cavaleiro Implacável:AM,O Batman que Ri:AM,Batman Lanterna Verde:SI,O Cavaleiro Mais Sombrio:JD",
+"Liga da Justiça":"Mulher-Maravilha Deusa da Guerra:BM,Mulher-Maravilha da Hora das Bruxas:SI,Mulher-Maravilha Anticrise:BD,Hal Jordan Parallax:SD,Hal Jordan Lanterna Branco:SI,Kyle Rayner Lanterna Branco:SI,Corredor Negro:AM",
+"Vilões":"Thanos com o Cubo Cósmico:SD,Thanos Coração do Universo:JD,Destino Deus Imperador:SD,Loki Deus das Histórias:SE,Mandrakk:JD,Ultron Infinito:JD"
+}};
+const CLASSES = {B:["🥊","Brawler","Só na frente; ataca a frente"],A:["🗡️","Assassin","Só nas pontas de trás; caça a fileira de trás e os feridos"],S:["🔮","Sorcerer","Só atrás; ataca a frente e às vezes atrás"],J:["🃏","Jester","Qualquer posição"]};
+const TRAITS = {E:["💨","Esquiva mais"],O:["🎯","Oportunista: ataca mais atrás"],I:["⛓️","Imobiliza mais"],N:["💫","Foco em nocautear"],M:["💀","Foco em matar"],D:["☄️","Foco em destruir"]};
+const CORES_GRUPO = {"Vingadores":"#4fa3ff","X-Men":"#ffd23f","Quarteto Fantástico":"#4fe3ff","Guardiões da Galáxia":"#c58bff","Aranhaverso":"#ff6b6b","Defensores":"#ff9f43","Anti-heróis":"#c8c8c8","Vilões":"#7dff6b","Cósmicos":"#ff8fdc","Liga da Justiça":"#6ea8ff","Jovens Titãs":"#b6ff5c","Bat-Família":"#ffe66d","Lanternas":"#38d97a","Esquadrão Suicida":"#ff5ca8","Liga Sombria":"#a78bfa","Novos Deuses":"#ffb4a2","Superman":"#ff8b8b","Sem grupo":"#ffffff"};
+const FICHAS = {};
+for(const u in GRUPOS) for(const grupo in GRUPOS[u]) for(const item of GRUPOS[u][grupo].split(",")){
+  const [nome,x] = item.split(":");
+  FICHAS[u+":"+nome] = {cls:x[0], tr:x[1], grupo, u};
+}
+
+// Posições: os f primeiros espaços são a frente
+const cabe = (cls,i,f) => cls==="B" ? i<f : cls==="S" ? i>=f : cls==="A" ? i===f||i===5 : true;
+const validos = (time,f) => time.filter((p,i)=>p && cabe(p.cls,i,f)).length;
+// testa as 720 ordens: mais gente na posição certa e, no empate, menos mudanças
+function arrumar(j){
+  const f = +j.form[0], orig = j.time;
+  let melhor = orig, nota = -1;
+  (function ordens(resto,feito){
+    if(!resto.length){
+      const n = validos(feito,f)*10 + feito.filter((p,i)=>p===orig[i]).length;
+      if(n>nota){ nota=n; melhor=feito; }
+      return;
+    }
+    resto.forEach((p,i)=>ordens(resto.filter((_,k)=>k!==i),[...feito,p]));
+  })(orig,[]);
+  j.time = melhor;
+}
+// troca manual: não deixa ninguém sair de uma posição permitida para uma proibida
+function podeTrocar(time,f,a,b){
+  const ok = (p,de,para) => !p || cabe(p.cls,para,f) || !cabe(p.cls,de,f);
+  const depois = [...time]; [depois[a],depois[b]] = [depois[b],depois[a]];
+  return ok(time[a],a,b) && ok(time[b],b,a) && validos(depois,f)>=validos(time,f);
+}
 const FORCA = [10,18,30,50,80,130];
 const FORM = ["3-3","2-4","4-2"];
 const VENCE = {"4-2":"3-3","3-3":"2-4","2-4":"4-2"};
-const NOMES_MODO = {mix:"DC + Marvel",dc:"DC",marvel:"Marvel"};
+const NOMES_MODO = {mix:"MARVEL e DC",dc:"DC",marvel:"MARVEL",variantes:"VARIANTES"};
 
 // Imagens: pasta "img" ao lado da página. Ex.: "Senhor das Estrelas" -> img/senhor-das-estrelas.jpg
 const slug = n => n.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
@@ -285,7 +454,7 @@ function festejar(nome){
 
 // ===== SESSÃO (tudo é zerado por limparSessao) =====
 let G, V, meuId, ehHost, ehLocal, ativo, sel, peer = null, conHost = null;
-let numSom, codSala, latencia, ultimoHost, tentativas, fotoAtual, mostrados;
+let verCodigo, numSom, codSala, latencia, ultimoHost, tentativas, fotoAtual, mostrados;
 let sessao = 0;              // eventos de uma sessão antiga são ignorados
 const conexoes = new Map();  // conexão -> id do jogador
 const visto = new Map();     // conexão -> último sinal de vida
@@ -299,48 +468,80 @@ function fecharRede(){
 function limparSessao(){
   fecharRede();
   G = V = null; meuId = 0; ehHost = ehLocal = false; ativo = 0; sel = null;
-  codSala = ""; numSom = 0; latencia = 0; ultimoHost = 0; tentativas = 0; fotoAtual = undefined; mostrados = 0;
+  codSala = ""; verCodigo = false; numSom = 0; latencia = 0; ultimoHost = 0; tentativas = 0; fotoAtual = undefined; mostrados = 0;
   limparArena(); $("custom").value = ""; $("queda").classList.add("esconde");
   document.body.className = "";
 }
 
 // ===== REGRAS (rodam em quem criou a sala) =====
-function novoJogador(nome,bot,chave){ return {id:G.jogadores.length,nome,bot,chave,moedas:100,time:[null,null,null,null,null,null],form:"3-3",on:true,pronto:false,cap:null}; }
+function novoJogador(nome,bot,chave){ return {id:G.jogadores.length,nome,bot,chave,moedas:G.cfg.dinheiro,time:[null,null,null,null,null,null],form:"3-3",on:true,pronto:false,cap:null}; }
 const faltaPronto = () => G.jogadores.filter(j=>!j.bot && j.on && j.chave!=="host" && j.chave!==undefined && !j.pronto).length;
 const zerarProntos = () => G.jogadores.forEach(j=>j.pronto=false);
 const qtdTime = j => j.time.filter(Boolean).length;
 const podeComprar = j => qtdTime(j)<6 && j.moedas>0;
-function colocar(j,p){ j.time[j.time.indexOf(null)] = p; }
+function colocar(j,p){ j.time[j.time.indexOf(null)] = p; arrumar(j); }
 function zerarPartida(){
   Object.assign(G,{fase:"espera",fila:[],reserva:[],rejeitados:[],atual:null,lance:0,lider:null,fim:0,log:[],chave:[],passou:[],num:0,total:0});
 }
-function criarJogo(){ G = {modo:$("modo").value,jogadores:[]}; zerarPartida(); }
+function baralho(modo,fora=[]){
+  const unis = modo==="mix" ? ["dc","marvel"] : [modo];
+  return unis.flatMap(u => PERSONAGENS[u].flatMap((linha,nivel)=>linha.split(",").map(t=>{
+    const [a,b] = t.split("=");
+    const nome = b||a;
+    return {nome, arq:b?a:slug(a), nivel, ...FICHAS[u+":"+nome]};
+  }))).filter(p=>!fora.includes(p.u+":"+p.grupo));
+}
+const maxParticipantes = () => Math.min(10, Math.floor(baralho(G.modo,G.cfg.off).length/6));
+function sortearNomesBots(){
+  G.nomesBots = embaralhar(G.modo==="dc"||G.modo==="marvel" ? [...HEROIS_BOT[G.modo]] : [...HEROIS_BOT.marvel,...HEROIS_BOT.dc]);
+}
+// os bots já aparecem na sala de espera; os humanos ficam sempre no começo da lista
+function sincronizarBots(){
+  G.jogadores = G.jogadores.filter(j=>!j.bot);
+  const n = Math.max(0, Math.min(G.cfg.bots, maxParticipantes()-G.jogadores.length));
+  for(let i=0;i<n;i++) G.jogadores.push(novoJogador("🤖 "+G.nomesBots[i],true));
+  G.jogadores.forEach(j=>j.moedas=G.cfg.dinheiro);
+  enviar();
+}
+function ajustar(chave,valor){
+  if(!ehHost || G.fase!=="espera") return;
+  if(chave==="modo"){ G.modo=valor; sortearNomesBots(); } else G.cfg[chave]=+valor;
+  sincronizarBots();
+}
+function alternarGrupo(chave,ligado){
+  if(!ehHost || G.fase!=="espera") return;
+  G.cfg.off = G.cfg.off.filter(x=>x!==chave);
+  if(!ligado) G.cfg.off.push(chave);
+  sincronizarBots();
+}
+function criarJogo(){
+  G = {modo:"mix",jogadores:[],cfg:{off:[]}};
+  for(const k of ["limite","bots","dinheiro","tLeilao","tLuta"]) G.cfg[k] = +$(k).value;
+  sortearNomesBots(); zerarPartida();
+}
 
 function comecar(){
   if(!ehHost || G.fase!=="espera" || faltaPronto()) return;
-  G.jogadores = G.jogadores.filter(j=>!j.bot);
-  const nBots = Math.min(+$("bots").value, 10-G.jogadores.length);
-  const nomesBots = embaralhar(G.modo==="mix" ? [...HEROIS_BOT.marvel,...HEROIS_BOT.dc] : [...HEROIS_BOT[G.modo]]);
-  for(let i=0;i<nBots;i++) G.jogadores.push(novoJogador("🤖 "+nomesBots[i],true));
   if(G.jogadores.length<2){ alert("Precisa de pelo menos 2 (jogadores ou bots)."); return; }
-  const unis = G.modo==="mix" ? ["dc","marvel"] : [G.modo];
-  const todos = embaralhar(unis.flatMap(u => PERSONAGENS[u].flatMap((linha,n)=>linha.split(",").map(nome=>({nome,nivel:n})))));
-  let lim = +$("limite").value || todos.length;
+  const todos = embaralhar(baralho(G.modo,G.cfg.off));
+  if(G.jogadores.length*6>todos.length){ alert("Há só "+todos.length+" personagens: dá para "+maxParticipantes()+" participantes. Habilite mais grupos ou reduza os participantes."); return; }
+  let lim = G.cfg.limite || todos.length;
   lim = Math.min(todos.length, Math.max(lim, G.jogadores.length*6)); // o mínimo é encher todas as equipes
   G.fila = todos.slice(0,lim); G.reserva = todos.slice(lim); G.total = lim; G.num = 0;
+  G.jogadores.forEach(j=>j.moedas=G.cfg.dinheiro);
   G.fase = "leilao";
   proximo();
 }
 function proximo(){
   if(!G.jogadores.some(podeComprar) || !G.fila.length) return encerrarLeilao();
-  G.atual = G.fila.pop(); G.num++; G.lance = 0; G.lider = null; G.passou = []; G.fim = Date.now()+10000;
+  G.atual = G.fila.pop(); G.num++; G.lance = 0; G.lider = null; G.passou = []; G.fim = Date.now()+G.cfg.tLeilao*1000;
   for(const j of G.jogadores.filter(j=>j.bot)){
     // teto do bot: preço justo pela raridade, sempre guardando 1 moeda por vaga restante
     const justo = [2,4,7,12,22,32][G.atual.nivel];
-    let teto = Math.round(justo*(0.6+Math.random()*0.6));
-    if(qtdTime(j)>=4 && j.moedas>50) teto = Math.round(teto*1.3); // sobrando dinheiro no final
+    let teto = Math.round(justo*G.cfg.dinheiro/100*(0.6+Math.random()*0.6));
+    if(qtdTime(j)>=4 && j.moedas>G.cfg.dinheiro/2) teto = Math.round(teto*1.3); // sobrando dinheiro no final
     j.teto = Math.max(0, Math.min(teto, j.moedas-(5-qtdTime(j))));
-    j.pensa = Date.now()+800+Math.random()*3500;
+    j.pensa = Date.now()+800+Math.random()*Math.min(3500,G.cfg.tLeilao*350);
   }
   enviar();
 }
@@ -387,7 +588,7 @@ function encerrarLeilao(){
   for(const j of G.jogadores){
     const time = j.time.filter(Boolean);
     // bot escolhe o mais forte; jogador sem escolha recebe um sorteado e pode trocar
-    if(j.bot){ j.form = rand(FORM); j.cap = [...time].sort((p,q)=>q.nivel-p.nivel)[0]?.nome; }
+    if(j.bot){ j.form = embaralhar([...FORM]).map(f=>{ const t={form:f,time:[...j.time]}; arrumar(t); return t; }).sort((p,q)=>validos(q.time,+q.form[0])-validos(p.time,+p.form[0]))[0].form; arrumar(j); j.cap = [...time].sort((p,q)=>q.nivel-p.nivel)[0]?.nome; }
     else if(!j.cap) j.cap = rand(time)?.nome;
   }
   G.fase = "formacao"; G.atual = null; G.passou = []; zerarProntos();
@@ -399,17 +600,17 @@ function voltarSala(){
   const antigos = G.jogadores.filter(j=>!j.bot && j.on); // quem caiu sai da sala
   const novoId = new Map(antigos.map((j,i)=>[j.id,i]));
   for(const [c,id] of conexoes) novoId.has(id) ? conexoes.set(c,novoId.get(id)) : conexoes.delete(c);
-  G.jogadores = antigos.map((j,i)=>({...j,id:i,moedas:100,time:[null,null,null,null,null,null],form:"3-3",pronto:false,cap:null}));
+  G.jogadores = antigos.map((j,i)=>({...j,id:i,moedas:G.cfg.dinheiro,time:[null,null,null,null,null,null],form:"3-3",pronto:false,cap:null}));
   zerarPartida(); sel = null; ativo = 0;
-  enviar();
+  sincronizarBots();
 }
 
 // ===== TORNEIO =====
 // Cada personagem tem 100 de vida. Vence quem fizer mais pontos (a luta acaba se uma equipe inteira cair).
 // Empate: a luta continua e o primeiro a fazer mais 10 pontos vence.
 function batalha(a,b){
-  const lados = [a,b].map((j,s)=>j.time.map((p,i)=>p && {nome:p.nome,nivel:p.nivel,frente:i<+j.form[0],hp:100,preso:false,dono:j.nome,pts:0,elim:0,acertos:0,desvios:0,cap:p.nome===j.cap}).filter(Boolean));
-  const ficha = lados.map(l=>l.map(u=>({n:u.nome,f:u.frente,c:u.cap}))); // sem raridade
+  const lados = [a,b].map((j,s)=>j.time.map((p,i)=>p && {nome:p.nome,nivel:p.nivel,frente:i<+j.form[0],hp:100,preso:false,dono:j.nome,pts:0,elim:0,acertos:0,desvios:0,cap:p.nome===j.cap,cls:p.cls,tr:p.tr,fora:!!p.cls&&!cabe(p.cls,i,+j.form[0])}).filter(Boolean));
+  const ficha = lados.map(l=>l.map(u=>({n:u.nome,f:u.frente,c:u.cap,k:u.cls}))); // sem raridade
   // bônus do capitão (nivel 0 a 5 = Nível 1 a 6)
   const guarda = lados.map(l=>{
     const c = l.find(u=>u.cap);
@@ -426,8 +627,9 @@ function batalha(a,b){
   const ev = [], pts = [0,0];
   let s = Math.random()<.5?0:1, alvo = null;
   const acabou = () => lados.some(l=>l.every(u=>u.hp<=0));
+  const turnos = Math.round((G&&G.cfg ? G.cfg.tLuta : 20)/1.1); // cada ação leva ~1,1 s na tela
   for(let t=0; t<600 && !acabou(); t++, s=1-s){
-    if(t>=18){
+    if(t>=turnos){
       if(alvo===null){
         if(pts[0]!==pts[1]) break;
         alvo = pts[0]+10;
@@ -438,15 +640,21 @@ function batalha(a,b){
     const x = rand(lados[s].filter(u=>u.hp>0));
     const deles = lados[1-s].filter(u=>u.hp>0);
     const frente = deles.filter(u=>u.frente), tras = deles.filter(u=>!u.frente);
-    // com as duas linhas de pé, a de trás é alvo em 1 a cada 5 ataques
-    const y = rand(frente.length && tras.length ? (Math.random()<.2?tras:frente) : deles);
+    let y;
+    if(x.cls==="A"){ // assassino: fileira de trás ou quem tem menos vida
+      const feridos = deles.filter(u=>u.hp<100).sort((p,q)=>p.hp-q.hp);
+      y = feridos.length && (!tras.length || Math.random()<.3) ? feridos[0] : rand(tras.length?tras:deles);
+    } else if(x.cls==="B") y = rand(frente.length?frente:deles); // brawler: só a frente
+    else y = rand(frente.length && tras.length ? (Math.random()<(x.tr==="O"?.55:.2)?tras:frente) : deles);
     const solta = x.preso ? x.nome+" se solta. " : "";
     x.preso = false;
     const fa = Math.pow(FORCA[x.nivel],1.2), fd = Math.pow(FORCA[y.nivel],1.2);
-    const chance = Math.min(.95,Math.max(.08,fa/(fa+fd)*bonus[s]));
+    const chance = Math.min(.95,Math.max(.08,fa/(fa+fd)*bonus[s]*(y.tr==="E"?.75:1)*(x.fora?.75:1)));
     const base = {k:"ev",s,a:lados[s].indexOf(x),b:lados[1-s].indexOf(y)};
     if(Math.random()>chance){ y.desvios++; ev.push({...base,p:0,hp:y.hp,pl:[...pts],x:solta+x.nome+" ataca "+y.nome+", "+y.nome+" desvia"}); continue; }
     let dano = Math.max(8,Math.round(chance*75*(.6+Math.random()*.8)));
+    if(x.tr==="N") dano = Math.round(dano*1.2);
+    if(x.tr==="M") dano = Math.round(dano*1.1);
     if(x.nivel-y.nivel>=2 && Math.random()<.3) dano = 100; // golpe fulminante
     let p, extra = "", bonusCap = 0;
     const g = guarda[1-s];
@@ -454,11 +662,10 @@ function batalha(a,b){
       g.usado = true; p = 1; y.hp = 1;
       extra = " 🛡️ O capitão "+g.c.nome+" salva "+y.nome+" com 1 de vida!";
     } else if(dano>=y.hp){
-      p = chance>.7 ? 4 : 3;
-      if(x.nivel===5) p = 5;                          // só entidades cósmicas destroem
+      p = x.tr==="D" ? 5 : x.tr==="M" ? 4 : x.tr==="N" ? 3 : chance>.7 ? 4 : 3; // a trait define o golpe final
       if(y.nivel===5 && x.nivel<5) p = 3;             // mortal não mata entidade cósmica
       y.hp = 0; y.preso = false;
-    } else if(Math.random()<.2){ p = 2; y.preso = true; y.hp -= Math.ceil(dano/3); }
+    } else if(Math.random()<(x.tr==="I"?.5:.2)){ p = 2; y.preso = true; y.hp -= Math.ceil(dano/3); }
     else { p = 1; y.hp -= dano; }
     if(y.cap && p>=4){ bonusCap = 2; pts[s] += 2; extra = " 👑 Capitão eliminado: +2 para "+[a,b][s].nome+"!"; }
     pts[s] += p; x.pts += p; x.acertos++; if(p>=3) x.elim++;
@@ -475,7 +682,7 @@ function batalha(a,b){
 function disputar(a,b,fase){
   const r = batalha(a,b);
   // bot x bot mostra só o resultado
-  if(!a.bot || !b.bot) G.chave.push({k:"luta",fase,nomes:[a.nome,b.nome],ficha:r.ficha},...r.ev);
+  if(!a.bot || !b.bot) G.chave.push({k:"luta",fase,nomes:[a.nome,b.nome],ficha:r.ficha,dur:G.cfg.tLuta},...r.ev);
   G.chave.push({k:"res",fase,x:r.texto,est:r.est,v:r.v.nome,nomes:[a.nome,b.nome],placar:r.pts,detalhe:!a.bot||!b.bot});
   return r;
 }
@@ -540,10 +747,12 @@ function mataMata(){
   G.fase = "fim";
   enviar();
 }
-function definirFormacao(id,f){ if(FORM.includes(f) && G.fase!=="fim"){ G.jogadores[id].form=f; enviar(); } }
+function definirFormacao(id,f){ if(FORM.includes(f) && G.fase!=="fim"){ G.jogadores[id].form=f; arrumar(G.jogadores[id]); enviar(); } }
 function trocar(id,a,b){
   if(![a,b].every(i=>Number.isInteger(i)&&i>=0&&i<6) || G.fase==="fim") return;
-  const t=G.jogadores[id].time; [t[a],t[b]]=[t[b],t[a]]; enviar();
+  const j=G.jogadores[id], t=j.time;
+  if(!podeTrocar(t,+j.form[0],a,b)) return;
+  [t[a],t[b]]=[t[b],t[a]]; enviar();
 }
 function relogio(){
   if(!G || G.fase!=="leilao") return;
@@ -562,8 +771,8 @@ function relogio(){
 // não é esperado no leilão e pode voltar entrando com o mesmo código.
 // A raridade (nivel) NÃO é enviada para os outros jogadores.
 function visao(){
-  const limpa = p => p && {nome:p.nome};
-  return {modo:G.modo,fase:G.fase,lance:G.lance,lider:G.lider,log:G.log,chave:G.chave,passou:G.passou,num:G.num,total:G.total,
+  const limpa = p => p && {nome:p.nome,arq:p.arq,cls:p.cls,tr:p.tr,grupo:p.grupo};
+  return {modo:G.modo,cfg:G.cfg,fase:G.fase,lance:G.lance,lider:G.lider,log:G.log,chave:G.chave,passou:G.passou,num:G.num,total:G.total,
     atual:limpa(G.atual), resta:Math.max(0,G.fim-Date.now()),
     jogadores:G.jogadores.map(j=>({id:j.id,nome:j.nome,bot:j.bot,pronto:j.pronto,convidado:!j.bot&&!!j.chave&&j.chave!=="host",moedas:j.moedas,form:j.form,cap:j.cap,on:j.on,time:j.time.map(limpa)}))};
 }
@@ -608,6 +817,7 @@ function aoConectar(c){
         let nome = String(a.nome).slice(0,16)||"Jogador";
         while(G.jogadores.some(x=>x.nome===nome)) nome+="*";
         j = novoJogador(nome,false,a.chave); G.jogadores.push(j);
+        conexoes.set(c,j.id); sincronizarBots();
       }
       for(const [velha,id] of conexoes) if(id===j.id && velha!==c){ conexoes.delete(velha); visto.delete(velha); velha.close(); }
       j.on = true; conexoes.set(c,j.id); enviar();
@@ -627,7 +837,7 @@ function criarSala(){
     if(s!==sessao || abriu) return;
     abriu = true; ehHost = true; codSala = cod; criarJogo();
     G.jogadores.push(novoJogador(meuNome(),false,"host"));
-    abrirSala(); enviar();
+    abrirSala(); sincronizarBots();
   });
   peer.on("connection",c=>{ if(s===sessao) aoConectar(c); });
   peer.on("disconnected",()=>{ if(s===sessao && peer && !peer.destroyed) peer.reconnect(); });
@@ -683,7 +893,7 @@ function jogarLocal(){
     while(G.jogadores.some(x=>x.nome===nome)) nome += "*"; // nomes iguais misturariam as estatísticas
     G.jogadores.push(novoJogador(nome,false));
   }
-  abrirSala(); enviar();
+  abrirSala(); sincronizarBots();
 }
 function sair(){
   if(!confirm(ehHost&&!ehLocal?"Sair e fechar a sala para todos?":"Sair da sala?")) return;
@@ -699,25 +909,25 @@ const mostra = (id,sim) => $(id).classList.toggle("esconde",!sim);
 
 let esperaArena = 0;
 const lutador = (s,i) => $("quadro").querySelector(`[data-l="${s}-${i}"]`);
-const DURACAO_LUTA = 20000; // tempo normal; empatou, vai para a prorrogação
+const tempo = s => Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
 let cron = null;
 function mostrarCron(){
   if(!cron) return;
   const s = Math.ceil(Math.max(0,cron.fim-(cron.parado||Date.now()))/1000);
-  $("cron").textContent = cron.extra ? "⏱ Prorrogação" : "⏱ 0:"+String(Math.min(20,s)).padStart(2,"0");
+  $("cron").textContent = cron.extra ? "⏱ Prorrogação" : "⏱ "+tempo(Math.min(cron.dur,s));
 }
 const mostrarPlacar = pl => pl.forEach((p,i)=>$("placar").children[i].querySelector("b").textContent = p);
 function montarLuta(c){
   $("duelo").textContent = c.nomes[0]+" ⚔ "+c.nomes[1];
   $("quadro").innerHTML = c.ficha.map((time,s)=>{
-    const col = frente => `<div class="col">${time.map((u,i)=>u.f===frente?`<div class="lutador" data-l="${s}-${i}"><div class="bola">${esc(u.n)}</div>${u.c?'<b class="coroa">👑</b>':""}</div>`:"").join("")}</div>`;
+    const col = frente => `<div class="col">${time.map((u,i)=>u.f===frente?`<div class="lutador" data-l="${s}-${i}"><div class="bola">${u.k?CLASSES[u.k][0]+"<br>":""}${esc(u.n)}</div>${u.c?'<b class="coroa">👑</b>':""}</div>`:"").join("")}</div>`;
     // a linha de frente fica perto do centro
     return `<div class="equipe e${s}"><div class="lado">${s===0?col(false)+col(true):col(true)+col(false)}</div></div>`;
   }).join("");
   $("placar").innerHTML = c.nomes.map((n,s)=>`<div class="e${s}"><span>${esc(n)}</span><b>0</b></div>`).join("");
   $("barras").innerHTML = c.ficha.map((time,s)=>`<div class="equipe e${s}"><div class="vidas">${time.map((u,i)=>`<div class="vida" data-v="${s}-${i}"><i style="width:100%"></i><span>${u.c?"👑 ":""}${esc(u.n)}</span></div>`).join("")}</div></div>`).join("");
-  cron = {fim:Date.now()+1500+DURACAO_LUTA, parado:0, extra:false};
-  $("cron").textContent = "⏱ 0:20";
+  cron = {fim:Date.now()+1500+c.dur*1000, parado:0, extra:false, dur:c.dur};
+  $("cron").textContent = "⏱ "+tempo(c.dur);
   mostra("luta",true);
 }
 function efeito(el,texto,classe=""){
@@ -849,9 +1059,29 @@ function desenhar(){
   const eu = V.jogadores[ehLocal?ativo:meuId];
   document.body.className = V.modo;
   if(!V.chave.length && mostrados) limparArena();
+  const codigo = verCodigo ? codSala : "•••••";
   $("info").textContent = ehLocal ? "Modo local · "+NOMES_MODO[V.modo]+" · toque num jogador (ou tecle 1-9, 0) antes do lance"
-    : "Código da sala: "+codSala+" · "+NOMES_MODO[V.modo];
-  mostra("config",ehHost&&V.fase==="espera");
+    : V.fase==="espera" ? "Sala de espera" : "Sala "+codigo+" · "+NOMES_MODO[V.modo];
+  const espera = V.fase==="espera";
+  mostra("salaEspera",espera); mostra("jogo",!espera);
+  mostra("olhoTopo",!espera&&!ehLocal); mostra("painelCodigo",true);
+  $("codigoSala").textContent = ehLocal ? "LOCAL" : codigo;
+  mostra("olho",!ehLocal); mostra("copiar",!ehLocal);
+  $("modoEscolhido").textContent = NOMES_MODO[V.modo];
+  for(const b of $("modos").children){ b.classList.toggle("ativo",b.dataset.m===V.modo); b.disabled = !ehHost; }
+  for(const k of ["limite","bots","dinheiro","tLeilao","tLuta"]){ $(k).value = V.cfg[k]; $(k).disabled = !ehHost; }
+  $("custom").max = V.cfg.dinheiro;
+  const unis = V.modo==="mix" ? ["marvel","dc"] : [V.modo];
+  const marcados = JSON.stringify([V.modo,V.cfg.off,ehHost]);
+  if($("grupos").dataset.de!==marcados){
+    $("grupos").dataset.de = marcados;
+    $("grupos").innerHTML = unis.map(u=>`<h4>${NOMES_MODO[u]}</h4><div class="marcas">${Object.entries(GRUPOS[u]).map(([g,l])=>`<label style="color:${CORES_GRUPO[g]}"><input type="checkbox" data-g="${esc(u+":"+g)}" ${V.cfg.off.includes(u+":"+g)?"":"checked"} ${ehHost?"":"disabled"}> ${esc(g)} (${l.split(",").length})</label>`).join("")}</div>`).join("");
+    const n = baralho(V.modo,V.cfg.off).length;
+    $("contagem").textContent = "· "+n+" personagens, até "+Math.min(10,Math.floor(n/6))+" participantes";
+  }
+  $("tituloLista").textContent = "Na sala ("+V.jogadores.length+")";
+  $("listaSala").innerHTML = V.jogadores.map(j=>`<div class="jog"><b>${esc(j.nome)}</b> ${j.on?"":"(caiu)"} ${j.convidado?(j.pronto?"✔ pronto":"⏳"):""}</div>`).join("");
+  mostra("comecar",ehHost);
   mostra("mata",ehHost&&V.fase==="formacao");
   const antes = V.fase==="espera"||V.fase==="formacao";
   mostra("pronto",!ehHost&&antes);
@@ -869,7 +1099,10 @@ function desenhar(){
 
   $("donoTime").textContent = "Equipe de "+eu.nome;
   const frente = +eu.form[0];
-  const slot = i => `<div class="slot ${eu.time[i]?"cheio":""} ${sel===i?"sel":""}" data-i="${i}">${eu.time[i]?(eu.time[i].nome===eu.cap?"👑<br>":"")+esc(eu.time[i].nome):"vazio"}</div>`;
+  const slot = i => { const p=eu.time[i];
+    if(!p) return `<div class="slot" data-i="${i}">vazio</div>`;
+    const fora = !cabe(p.cls,i,frente);
+    return `<div class="slot cheio ${sel===i?"sel":""} ${fora?"errado":""}" data-i="${i}" title="${CLASSES[p.cls][1]} · ${TRAITS[p.tr][1]} · ${esc(p.grupo)}${fora?" · fora de posição":""}">${CLASSES[p.cls][0]}${p.nome===eu.cap?"👑":""}${fora?"⚠️":""}<br>${esc(p.nome)}</div>`; };
   $("time").innerHTML = `<div class="formacao"><small>Frente</small><div class="fileira">${[0,1,2,3,4,5].slice(0,frente).map(slot).join("")}</div><small>Trás</small><div class="fileira">${[0,1,2,3,4,5].slice(frente).map(slot).join("")}</div></div>`;
   $("formacao").value = eu.form;
   const meus = eu.time.filter(Boolean).map(p=>p.nome), assinatura = JSON.stringify([eu.id,meus]);
@@ -887,11 +1120,18 @@ function desenhar(){
   if(nome!==fotoAtual){
     fotoAtual = nome;
     $("foto").textContent = nome ? nome.split(/[ -]/).map(p=>p[0]).slice(0,2).join("").toUpperCase() : "?";
-    if(nome){ const img=new Image(); img.alt=nome; img.onerror=()=>img.remove(); img.src="img/"+slug(nome)+".jpg"; $("foto").appendChild(img); }
+    if(nome){ const img=new Image(); img.alt=nome; img.onerror=()=>img.remove(); img.src="img/"+V.atual.arq+".jpg"; $("foto").appendChild(img); }
   }
   $("contador").textContent = V.fase==="leilao" ? "Personagem "+V.num+" / "+V.total : "";
   $("personagem").textContent = nome || (V.fase==="espera"?"Aguardando começar":"Ajustem as formações");
-  $("valor").textContent = V.fase!=="leilao" ? "" : V.lider===null ? "Sem lances (mínimo 1)" : "💰 "+V.lance+" — "+V.jogadores[V.lider].nome;
+  const at = V.atual;
+  $("trait").innerHTML = at ? `<small>Trait</small><i>${TRAITS[at.tr][0]}</i><b>${TRAITS[at.tr][1]}</b>` : "";
+  for(const f of $("vitrine").querySelectorAll(".ficha")) f.style.display = at ? "" : "none";
+  $("classe").innerHTML = at ? `<i>${CLASSES[at.cls][0]}</i><b title="${CLASSES[at.cls][2]}">${CLASSES[at.cls][1]}</b><span>${CLASSES[at.cls][2]}</span>` : "";
+  $("valor").textContent = at ? "💰 "+V.lance : "";
+  $("lider").textContent = !at ? "" : V.lider===null ? "Sem lances (mín. 1)" : V.jogadores[V.lider].nome;
+  $("grupo").textContent = at ? at.grupo : "";
+  $("grupo").style.color = at ? CORES_GRUPO[at.grupo] : "";
   $("quem").textContent = ehLocal ? "Lance por: "+eu.nome : "";
   const livre = V.fase==="leilao" && V.lider!==eu.id && !V.passou.includes(eu.id) && eu.time.filter(Boolean).length<6 && eu.moedas>0;
   $("passar").disabled = !livre;
@@ -911,7 +1151,52 @@ $("local").onclick = jogarLocal;
 $("sair").onclick = sair;
 $("voltar").onclick = voltarSala;
 $("reconectar").onclick = () => { tentativas=0; conectar(codSala); };
-$("modo").onchange = () => { if(ehHost && G.fase==="espera"){ G.modo=$("modo").value; enviar(); } };
+$("grupos").onchange = e => alternarGrupo(e.target.dataset.g,e.target.checked);
+$("ajudaClasses").innerHTML = Object.values(CLASSES).map(c=>`<p>${c[0]} <b>${c[1]}</b>: ${c[2]}. ⚠️ fora de posição luta 25% pior.</p>`).join("");
+$("modos").onclick = e => { const b=e.target.closest("button"); if(b) ajustar("modo",b.dataset.m); };
+for(const k of ["limite","bots","dinheiro","tLeilao","tLuta"]) $(k).onchange = () => ajustar(k,$(k).value);
+$("olho").onclick = $("olhoTopo").onclick = () => { verCodigo=!verCodigo; desenhar(); };
+$("copiar").onclick = () => { const ok=()=>{ $("copiar").textContent="✔"; setTimeout(()=>$("copiar").textContent="📋",1500); };
+  navigator.clipboard ? navigator.clipboard.writeText(codSala).then(ok,()=>prompt("Copie o código:",codSala)) : prompt("Copie o código:",codSala); };
+function confirmarNome(){
+  const n = $("nome").value.trim();
+  $("ola").textContent = n ? "✔ Olá, "+n+"!" : "Digite um nome primeiro.";
+  try{ localStorage.setItem("nome",n); }catch(e){}
+}
+$("confirmar").onclick = confirmarNome;
+try{ $("nome").value = localStorage.getItem("nome")||""; }catch(e){}
+
+// fundo do lobby: faíscas azuis, roxas e vermelhas que seguem o cursor
+(()=>{
+  const tela=$("fundo"), c=tela.getContext("2d"), cores=["95,110,216","190,79,185","198,35,53"];
+  let faiscas=[], mouse=null;
+  const medir=()=>{ tela.width=innerWidth; tela.height=innerHeight; };
+  addEventListener("resize",medir); medir();
+  const nova=(x,y,i,vida)=>({x,y,vx:(Math.random()-.5)*1.6,vy:(Math.random()-.5)*1.6-.3,r:2+Math.random()*4,cor:cores[i],vida});
+  addEventListener("pointermove",e=>{
+    if($("lobby").classList.contains("esconde")) return;
+    mouse={x:e.clientX,y:e.clientY};
+    for(let k=0;k<3;k++) faiscas.push(nova(e.clientX,e.clientY,k,1));
+    if(faiscas.length>260) faiscas.splice(0,faiscas.length-260);
+  });
+  (function quadro(){
+    requestAnimationFrame(quadro);
+    c.clearRect(0,0,tela.width,tela.height);
+    if($("lobby").classList.contains("esconde")) return;
+    if(Math.random()<.25) faiscas.push(nova(Math.random()*tela.width,tela.height*Math.random(),Math.floor(Math.random()*3),.8));
+    if(mouse){ // halo que muda de cor: azul à esquerda, roxo no meio, vermelho à direita
+      const cor=cores[Math.min(2,Math.floor(mouse.x/tela.width*3))];
+      const g=c.createRadialGradient(mouse.x,mouse.y,0,mouse.x,mouse.y,260);
+      g.addColorStop(0,`rgba(${cor},.45)`); g.addColorStop(1,`rgba(${cor},0)`);
+      c.fillStyle=g; c.fillRect(0,0,tela.width,tela.height);
+    }
+    faiscas=faiscas.filter(f=>(f.vida-=.012)>0);
+    for(const f of faiscas){
+      f.x+=f.vx; f.y+=f.vy;
+      c.fillStyle=`rgba(${f.cor},${f.vida})`; c.beginPath(); c.arc(f.x,f.y,f.r*f.vida+1,0,7); c.fill();
+    }
+  })();
+})();
 $("comecar").onclick = comecar;
 $("mata").onclick = mataMata;
 $("pular").onclick = () => revelar(Infinity,false);
@@ -929,7 +1214,14 @@ $("formacao").onchange = e => acao({t:"form",v:e.target.value});
 $("time").onclick = e => {
   const s=e.target.closest(".slot"); if(!s) return;
   const i=+s.dataset.i;
-  if(sel===null){ sel=i; desenhar(); } else { const a=sel; sel=null; acao({t:"troca",a,b:i}); desenhar(); }
+  $("avisoPos").textContent = "";
+  if(sel===null){ sel=i; desenhar(); } else {
+    const a=sel; sel=null;
+    const eu = V.jogadores[ehLocal?ativo:meuId];
+    if(a!==i && !podeTrocar(eu.time,+eu.form[0],a,i)) $("avisoPos").textContent = "Essa classe não pode ficar nessa posição.";
+    else acao({t:"troca",a,b:i});
+    desenhar();
+  }
 };
 function escolher(id){ if(ehLocal && V && V.jogadores[id] && !V.jogadores[id].bot){ ativo=id; sel=null; desenhar(); } }
 $("lista").onclick = e => { const d=e.target.closest(".jog"); if(d) escolher(+d.dataset.id); };
