@@ -50,23 +50,31 @@ button:disabled{opacity:.35;cursor:default}
 .jog b.passou{color:#ffb347}
 .jog b.completo{color:#5dff8f}
 .fase{text-align:center;font-weight:800;font-size:20px;text-transform:uppercase;border:2px solid var(--destaque);border-radius:8px;padding:8px;background:var(--botao);margin:8px 0}
-#quadro{display:grid;grid-template-columns:1fr 1fr;background:#000;border:2px solid var(--borda);border-radius:10px;overflow:hidden}
-.lado{display:flex;gap:2px;padding:6px 2px;min-height:270px}
-.lado+.lado{border-left:2px dashed var(--borda)}
-.col{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-around;align-items:center;gap:4px}
-.lutador{width:100%;text-align:center;font-size:10px;line-height:1.1;position:relative}
-.lutador span{display:block;min-height:22px;overflow-wrap:anywhere}
-.bola{width:34px;height:34px;margin:2px auto 0;border-radius:50%;background:#5F6ED8;border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-size:18px;position:relative}
-.lado+.lado .bola{background:#BE4FB9}
-.lutador.fora{opacity:.35}
-.lutador.fora .bola{background:#555}
+#quadro{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--borda);border-radius:10px;overflow:hidden}
+.equipe{min-width:0;display:flex;flex-direction:column}
+.equipe.e0{background:linear-gradient(90deg,#8f1020,#220408)}
+.equipe.e1{background:linear-gradient(270deg,#1746b8,#040a22)}
+/* cenário visto de lado: fundo em cima, chão embaixo */
+.lado{display:flex;gap:2px;padding:12px 2px;height:330px;background:linear-gradient(transparent 26%,rgba(255,255,255,.35) 26%,rgba(0,0,0,.35) 27%,rgba(0,0,0,.6))}
+.col{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px}
+.lutador{position:relative;width:62px;padding-bottom:5px}
+.lutador::after{content:"";position:absolute;left:8px;right:8px;bottom:0;height:7px;border-radius:50%;background:rgba(0,0,0,.65)}
+.bola{width:62px;height:62px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff6b6b,#9c1023);border:2px solid #fff;display:flex;align-items:center;justify-content:center;text-align:center;font-size:9px;font-weight:700;line-height:1.05;position:relative;z-index:1;padding:3px;overflow-wrap:anywhere}
+.e1 .bola{background:radial-gradient(circle at 35% 30%,#7fb4ff,#1a3fa8)}
+.lutador.fora{opacity:.4}
+.lutador.fora .bola{background:#555;transform:rotate(-75deg) translateY(4px)}
 .lutador.destruido .bola{background:transparent;border-style:dotted}
 .lutador.preso .bola{box-shadow:0 0 0 4px #ffcc33}
-.efeito{position:absolute;left:50%;top:14px;transform:translateX(-50%);font-weight:800;font-size:18px;pointer-events:none;white-space:nowrap;z-index:3}
-#vidas{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;margin-top:8px}
-.vida{position:relative;height:20px;background:#333;border-radius:4px;overflow:hidden;font-size:11px}
-.vida i{position:absolute;left:0;top:0;bottom:0;background:#1e9e45;transition:width .4s}
-.vida span{position:relative;display:block;padding:2px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.efeito{position:absolute;left:50%;top:10px;transform:translateX(-50%);font-weight:800;font-size:26px;pointer-events:none;white-space:nowrap;z-index:3}
+.vidas{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:4px;background:#000;flex:1}
+.vida{position:relative;min-height:26px;background:#333;border-radius:4px;overflow:hidden;font-size:10px;line-height:1.1;display:flex;align-items:center}
+.vida i{position:absolute;left:0;top:0;bottom:0;background:#c62335;transition:width .4s}
+.e1 .vida i{background:#2767d8}
+.vida span{position:relative;padding:2px 3px;overflow-wrap:anywhere;text-shadow:0 0 3px #000}
+.dica{position:relative;opacity:.55;background:transparent;border-radius:20px;padding:6px 10px}
+.dica:hover,.dica:focus{opacity:1}
+.dica span{display:none;position:absolute;bottom:115%;left:50%;transform:translateX(-50%);width:190px;background:#000;border:1px solid var(--destaque);border-radius:8px;padding:8px;font-size:12px;font-weight:400;z-index:5}
+.dica:hover span,.dica:focus span{display:block}
 #narracao{text-align:center;font-weight:700;min-height:44px;margin:8px 0}
 #hist{max-height:35vh;overflow:auto}
 @keyframes surge{from{opacity:0;transform:translateX(-12px)}}
@@ -88,7 +96,7 @@ button:disabled{opacity:.35;cursor:default}
 
 <div id="sala" class="esconde">
   <div id="queda" class="box linha esconde"><span style="flex:1">A conexão com a sala caiu.</span><button id="reconectar">Reconectar</button></div>
-  <div class="linha box" style="margin-bottom:12px"><span id="info" style="flex:1"></span><button id="mata">Iniciar mata-mata</button><button id="voltar">Voltar à sala</button><button id="som" title="Som">🔊</button><button id="sair">Sair</button></div>
+  <div class="linha box" style="margin-bottom:12px"><span id="info" style="flex:1"></span><button id="pronto">Pronto</button><button id="mata">Iniciar mata-mata</button><button id="voltar">Voltar à sala</button><button id="som" title="Som">🔊</button><button id="sair">Sair</button></div>
   <div id="config" class="linha box" style="margin-bottom:12px">
     <label>Modo <select id="modo"><option value="mix">DC + Marvel</option><option value="dc">DC</option><option value="marvel">Marvel</option></select></label>
     <label>Bots <select id="bots"></select></label>
@@ -97,8 +105,8 @@ button:disabled{opacity:.35;cursor:default}
   </div>
   <div id="jogo">
     <div class="box"><h3 id="donoTime">Sua equipe</h3><div id="time"></div>
-      <label>Formação (frente-trás)<br><select id="formacao"><option>3-3</option><option>2-4</option><option>4-2</option></select></label>
-      <p style="font-size:12px;color:#ccc">Toque em dois espaços para trocar de lugar. A linha de trás só é atacada quando a da frente cai.<br>4-2 vence 3-3, 3-3 vence 2-4, 2-4 vence 4-2.</p></div>
+      <div class="linha"><label>Formação (frente-trás)<br><select id="formacao"><option>3-3</option><option>2-4</option><option>4-2</option></select></label>
+      <button class="dica" type="button" aria-label="Dica">( ! )<span>A linha de trás só é atacada quando a da frente cai</span></button></div></div>
     <div id="centro" class="box">
       <div id="leilao">
         <div id="contador"></div>
@@ -112,7 +120,7 @@ button:disabled{opacity:.35;cursor:default}
       </div>
       <div id="torneio" class="esconde">
         <div id="pulos" class="linha" style="justify-content:center"><button id="pularLuta">Pular luta</button><button id="pular">Pular tudo</button></div>
-        <div id="arena"><div id="faseAtual"></div><div id="luta" class="esconde"><h3 id="duelo"></h3><div id="quadro"></div><div id="vidas"></div></div><div id="narracao"></div><div id="hist"></div></div>
+        <div id="arena"><div id="faseAtual"></div><div id="luta" class="esconde"><h3 id="duelo"></h3><div id="quadro"></div></div><div id="narracao"></div><div id="hist"></div></div>
       </div>
     </div>
     <div class="box"><h3>Jogadores</h3><div id="lista"></div></div>
@@ -175,6 +183,31 @@ function tocar(){
   });
 }
 
+function nota(tipo,de,ate,dur,vol,atraso=0){
+  const o=audio.createOscillator(), g=audio.createGain(), t=audio.currentTime+atraso;
+  o.type=tipo; o.frequency.setValueAtTime(de,t); o.frequency.exponentialRampToValueAtTime(ate,t+dur);
+  g.gain.setValueAtTime(vol,t); g.gain.exponentialRampToValueAtTime(.001,t+dur);
+  o.connect(g); g.connect(audio.destination); o.start(t); o.stop(t+dur);
+}
+function ruido(dur,freq,vol,fim=freq){
+  const n=Math.floor(audio.sampleRate*dur), buf=audio.createBuffer(1,n,audio.sampleRate), d=buf.getChannelData(0);
+  for(let i=0;i<n;i++) d[i]=Math.random()*2-1;
+  const fonte=audio.createBufferSource(), f=audio.createBiquadFilter(), g=audio.createGain(), t=audio.currentTime;
+  fonte.buffer=buf; f.type="lowpass"; f.frequency.setValueAtTime(freq,t); f.frequency.exponentialRampToValueAtTime(fim,t+dur);
+  g.gain.setValueAtTime(vol,t); g.gain.exponentialRampToValueAtTime(.001,t+dur);
+  fonte.connect(f); f.connect(g); g.connect(audio.destination); fonte.start(t);
+}
+// 0 esquiva, 1 soco, 2 imobiliza, 3 nocaute, 4 morte, 5 destruição
+function somGolpe(p){
+  if(mudo || !audio) return;
+  if(p===0) ruido(.22,500,.25,5000);
+  if(p===1){ ruido(.1,900,.6); nota("sine",160,60,.12,.5); }
+  if(p===2) [0,.08,.16].forEach(a=>nota("square",1400,900,.05,.12,a));
+  if(p===3){ ruido(.18,700,.7); nota("sine",120,35,.35,.6); }
+  if(p===4){ ruido(.15,1500,.5); nota("sawtooth",440,55,.6,.25); }
+  if(p===5){ ruido(1,6000,.7,60); nota("sawtooth",200,25,1,.35); }
+}
+
 // ===== SESSÃO (tudo é zerado por limparSessao) =====
 let G, V, meuId, ehHost, ehLocal, ativo, sel, peer = null, conHost = null;
 let numSom, codSala, latencia, ultimoHost, tentativas, fotoAtual, mostrados;
@@ -197,7 +230,9 @@ function limparSessao(){
 }
 
 // ===== REGRAS (rodam em quem criou a sala) =====
-function novoJogador(nome,bot,chave){ return {id:G.jogadores.length,nome,bot,chave,moedas:100,time:[null,null,null,null,null,null],form:"3-3",on:true}; }
+function novoJogador(nome,bot,chave){ return {id:G.jogadores.length,nome,bot,chave,moedas:100,time:[null,null,null,null,null,null],form:"3-3",on:true,pronto:false}; }
+const faltaPronto = () => G.jogadores.filter(j=>!j.bot && j.on && j.chave!=="host" && j.chave!==undefined && !j.pronto).length;
+const zerarProntos = () => G.jogadores.forEach(j=>j.pronto=false);
 const qtdTime = j => j.time.filter(Boolean).length;
 const podeComprar = j => qtdTime(j)<6 && j.moedas>0;
 function colocar(j,p){ j.time[j.time.indexOf(null)] = p; }
@@ -207,7 +242,7 @@ function zerarPartida(){
 function criarJogo(){ G = {modo:$("modo").value,jogadores:[]}; zerarPartida(); }
 
 function comecar(){
-  if(!ehHost || G.fase!=="espera") return;
+  if(!ehHost || G.fase!=="espera" || faltaPronto()) return;
   G.jogadores = G.jogadores.filter(j=>!j.bot);
   const nBots = Math.min(+$("bots").value, 10-G.jogadores.length);
   const nomesBots = embaralhar(G.modo==="mix" ? [...HEROIS_BOT.marvel,...HEROIS_BOT.dc] : [...HEROIS_BOT[G.modo]]);
@@ -275,7 +310,7 @@ function encerrarLeilao(){
   }
   G.log.length = Math.min(G.log.length,12);
   for(const j of G.jogadores.filter(j=>j.bot)) j.form = rand(FORM);
-  G.fase = "formacao"; G.atual = null; G.passou = [];
+  G.fase = "formacao"; G.atual = null; G.passou = []; zerarProntos();
   enviar();
 }
 function voltarSala(){
@@ -284,7 +319,7 @@ function voltarSala(){
   const antigos = G.jogadores.filter(j=>!j.bot && j.on); // quem caiu sai da sala
   const novoId = new Map(antigos.map((j,i)=>[j.id,i]));
   for(const [c,id] of conexoes) novoId.has(id) ? conexoes.set(c,novoId.get(id)) : conexoes.delete(c);
-  G.jogadores = antigos.map((j,i)=>({...j,id:i,moedas:100,time:[null,null,null,null,null,null],form:"3-3"}));
+  G.jogadores = antigos.map((j,i)=>({...j,id:i,moedas:100,time:[null,null,null,null,null,null],form:"3-3",pronto:false}));
   zerarPartida(); sel = null; ativo = 0;
   enviar();
 }
@@ -346,7 +381,7 @@ function disputar(a,b,fase){
   return r;
 }
 function mataMata(){
-  if(!ehHost || G.fase!=="formacao") return;
+  if(!ehHost || G.fase!=="formacao" || faltaPronto()) return;
   const todos = embaralhar([...G.jogadores]);
   let vivos = todos;
   if(todos.length>2){
@@ -405,7 +440,7 @@ function visao(){
   const limpa = p => p && {nome:p.nome};
   return {modo:G.modo,fase:G.fase,lance:G.lance,lider:G.lider,log:G.log,chave:G.chave,passou:G.passou,num:G.num,total:G.total,
     atual:limpa(G.atual), resta:Math.max(0,G.fim-Date.now()),
-    jogadores:G.jogadores.map(j=>({id:j.id,nome:j.nome,bot:j.bot,moedas:j.moedas,form:j.form,on:j.on,time:j.time.map(limpa)}))};
+    jogadores:G.jogadores.map(j=>({id:j.id,nome:j.nome,bot:j.bot,pronto:j.pronto,convidado:!j.bot&&!!j.chave&&j.chave!=="host",moedas:j.moedas,form:j.form,on:j.on,time:j.time.map(limpa)}))};
 }
 function enviar(){
   const v = visao();
@@ -421,6 +456,7 @@ function acao(a){
 function executar(id,a){
   if(a.t==="lance") lance(id,a.v);
   if(a.t==="passar") passar(id);
+  if(a.t==="pronto" && (G.fase==="espera"||G.fase==="formacao")){ G.jogadores[id].pronto=!G.jogadores[id].pronto; enviar(); }
   if(a.t==="form") definirFormacao(id,a.v);
   if(a.t==="troca") trocar(id,a.a,a.b);
 }
@@ -538,12 +574,11 @@ const lutador = (s,i) => $("quadro").querySelector(`[data-l="${s}-${i}"]`);
 function montarLuta(c){
   $("duelo").textContent = c.nomes[0]+" ⚔ "+c.nomes[1];
   $("quadro").innerHTML = c.ficha.map((time,s)=>{
-    const col = frente => `<div class="col">${time.map((u,i)=>u.f===frente?`<div class="lutador" data-l="${s}-${i}"><span>${esc(u.n)}</span><div class="bola"></div></div>`:"").join("")}</div>`;
+    const col = frente => `<div class="col">${time.map((u,i)=>u.f===frente?`<div class="lutador" data-l="${s}-${i}"><div class="bola">${esc(u.n)}</div></div>`:"").join("")}</div>`;
+    const barras = time.map((u,i)=>`<div class="vida" data-v="${s}-${i}"><i style="width:100%"></i><span>${esc(u.n)}</span></div>`).join("");
     // a linha de frente fica perto do centro
-    return `<div class="lado">${s===0?col(false)+col(true):col(true)+col(false)}</div>`;
+    return `<div class="equipe e${s}"><div class="lado">${s===0?col(false)+col(true):col(true)+col(false)}</div><div class="vidas">${barras}</div></div>`;
   }).join("");
-  const barra = (s,i) => { const u=c.ficha[s][i]; return u?`<div class="vida" data-v="${s}-${i}"><i style="width:100%"></i><span>[100/100] ${esc(u.n)}</span></div>`:"<div></div>"; };
-  $("vidas").innerHTML = [0,1,2,3,4,5].map(i=>barra(0,i)+barra(1,i)).join("");
   mostra("luta",true);
 }
 function efeito(el,texto){
@@ -556,12 +591,11 @@ function golpe(c,animar){
   const a = lutador(c.s,c.a), b = lutador(1-c.s,c.b);
   if(!a || !b) return;
   a.classList.remove("preso");
-  const barra = $("vidas").querySelector(`[data-v="${1-c.s}-${c.b}"]`);
+  const barra = $("quadro").querySelector(`[data-v="${1-c.s}-${c.b}"]`);
   barra.querySelector("i").style.width = c.hp+"%";
-  barra.querySelector("span").textContent = "["+c.hp+"/100] "+b.querySelector("span").textContent;
   const aplicar = () => {
     if(c.p===2) b.classList.add("preso");
-    if(c.p>=3){ b.classList.add("fora"); b.classList.remove("preso"); b.querySelector(".bola").textContent = ["💫","💀",""][c.p-3]; }
+    if(c.p>=3){ b.classList.add("fora"); b.classList.remove("preso"); }
     if(c.p===5) b.classList.add("destruido");
   };
   if(!animar || !a.animate) return aplicar();
@@ -570,6 +604,7 @@ function golpe(c,animar){
   de.style.zIndex = 2;
   de.animate([{transform:"none"},{transform:`translate(${(r2.left-r1.left)*.8}px,${(r2.top-r1.top)*.8}px)`},{transform:"none"}],{duration:600,easing:"ease-in-out"});
   setTimeout(()=>{
+    somGolpe(c.p);
     if(c.p===0){ para.animate([{transform:"none"},{transform:"translateY(-18px)"},{transform:"none"}],{duration:400}); efeito(b,"💨"); }
     else {
       efeito(b,["","💥","⛓️","💫","💀","☄️"][c.p]);
@@ -615,7 +650,7 @@ function pularLuta(){
 }
 function limparArena(){
   mostrados = 0; esperaArena = 0; mostra("luta",false);
-  for(const id of ["faseAtual","narracao","hist","quadro","vidas","duelo"]) $(id).innerHTML = "";
+  for(const id of ["faseAtual","narracao","hist","quadro","duelo"]) $(id).innerHTML = "";
 }
 function desenhar(){
   const eu = V.jogadores[ehLocal?ativo:meuId];
@@ -624,6 +659,13 @@ function desenhar(){
     : "Código da sala: "+codSala+" · "+NOMES_MODO[V.modo];
   mostra("config",ehHost&&V.fase==="espera");
   mostra("mata",ehHost&&V.fase==="formacao");
+  const antes = V.fase==="espera"||V.fase==="formacao";
+  mostra("pronto",!ehHost&&antes);
+  $("pronto").textContent = eu.pronto ? "✔ Pronto (cancelar)" : "Pronto";
+  const faltam = V.jogadores.filter(j=>j.convidado&&j.on&&!j.pronto).length;
+  $("comecar").disabled = $("mata").disabled = faltam>0;
+  $("comecar").textContent = faltam ? "Aguardando "+faltam+" ficar pronto" : "Começar partida";
+  $("mata").textContent = faltam ? "Aguardando "+faltam+" ficar pronto" : "Iniciar mata-mata";
   mostra("voltar",ehHost&&V.fase!=="espera");
   mostra("leilao",V.fase!=="fim"); mostra("torneio",V.fase==="fim");
   if(!V.chave.length && mostrados) limparArena();
@@ -636,7 +678,7 @@ function desenhar(){
   $("time").innerHTML = `<div class="formacao"><small>Frente</small><div class="fileira">${[0,1,2,3,4,5].slice(0,frente).map(slot).join("")}</div><small>Trás</small><div class="fileira">${[0,1,2,3,4,5].slice(frente).map(slot).join("")}</div></div>`;
   $("formacao").value = eu.form;
 
-  $("lista").innerHTML = V.jogadores.map(j=>`<div class="jog ${V.lider===j.id?"lider":""} ${ehLocal&&ativo===j.id?"ativo":""}" data-id="${j.id}"><b class="${j.time.filter(Boolean).length>=6?"completo":V.passou.includes(j.id)?"passou":""}">${esc(j.nome)}</b> · 💰${j.moedas} · ${j.time.filter(Boolean).length}/6 ${V.passou.includes(j.id)?"⏭":""} ${j.on?"":"(caiu)"}<small>${j.time.filter(Boolean).map(p=>esc(p.nome)).join(", ")}</small></div>`).join("");
+  $("lista").innerHTML = V.jogadores.map(j=>`<div class="jog ${V.lider===j.id?"lider":""} ${ehLocal&&ativo===j.id?"ativo":""}" data-id="${j.id}"><b class="${j.time.filter(Boolean).length>=6?"completo":V.passou.includes(j.id)?"passou":""}">${esc(j.nome)}</b> · 💰${j.moedas} · ${j.time.filter(Boolean).length}/6 ${V.passou.includes(j.id)?"⏭":""} ${antes&&j.convidado&&j.pronto?"✔ pronto":""} ${j.on?"":"(caiu)"}<small>${j.time.filter(Boolean).map(p=>esc(p.nome)).join(", ")}</small></div>`).join("");
 
   const nome = V.atual ? V.atual.nome : null;
   if(nome!==fotoAtual){
@@ -674,6 +716,7 @@ $("pularLuta").onclick = pularLuta;
 $("som").onclick = () => { mudo=!mudo; $("som").textContent = mudo?"🔇":"🔊"; };
 document.addEventListener("pointerdown",destravarSom);
 document.addEventListener("keydown",destravarSom);
+$("pronto").onclick = () => acao({t:"pronto"});
 $("passar").onclick = () => acao({t:"passar"});
 $("mais1").onclick = () => acao({t:"lance",v:V.lance+1});
 $("mais5").onclick = () => acao({t:"lance",v:V.lance+5});
