@@ -182,7 +182,7 @@ body.variantes .box{background:linear-gradient(90deg,#122f86,#1b1030 50%,#8a1424
 @keyframes surge{from{opacity:0;transform:translateX(-12px)}}
 #queda{margin-bottom:12px;border-color:#ffcc33}
 /* valor do lance */
-#vitrine{grid-template-columns:minmax(0,1fr) auto minmax(0,1.3fr)}
+#vitrine{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
 #vitrine #valor{font-size:clamp(34px,5vw,64px);font-weight:900;line-height:1.1;white-space:nowrap}
 #lider{font-size:clamp(17px,2vw,28px);font-weight:800}
 #valor.meu,#lider.meu{color:#ffd23f;text-shadow:0 0 12px rgba(255,210,63,.6)}
@@ -728,7 +728,7 @@ function mapasDoModo(modo,cfg){
   const l = unis.flatMap(u=>Object.keys(GRUPOS[u]));
   if(cfg.var && modo!=="variantes") l.push("Variantes");
   l.push(...cfg.extra);
-  return [...new Set(l)].filter(g=>g!=="Sem grupo");
+  return l.filter((g,i)=>g!=="Sem grupo" && l.findIndex(x=>tituloMapa(x)===tituloMapa(g))===i);
 }
 function escolherMapa(a,b){
   const t = [a,b].map(j=>({j,...mapaDoTime(j.time)}));
@@ -1069,24 +1069,36 @@ function mostrarCron(){
   $("cron").textContent = cron.extra ? "⏱ Prorrogação" : "⏱ "+tempo(Math.min(cron.dur,s));
 }
 const mostrarPlacar = pl => pl.forEach((p,i)=>$("placar").children[i].querySelector("b").textContent = p);
-// imagem do mapa em img/maps/ (jpg, png, jpeg ou webp); se não existir, fica o desenho vermelho x azul
-const NOME_MAPA = {"Bat-Família":"batcaverna","Liga da Justiça":"torre-liga-da-justica","Vingadores":"torre-vingadores","X-Men":"xmen","Variantes+":"variantes-mais"};
+// nome mostrado de cada mapa (grupos com o mesmo nome usam o mesmo mapa)
+const REINO = "O Reino Além da Realidade";
+const TITULO_MAPA = {"X-Men":"Mansão Xavier","Vingadores":"Torre dos Vingadores","Liga da Justiça":"Torre de Vigilância","Vilões":"Esconderijo dos Vilões",
+  "Bat-Família":"Batcaverna","Jovens Titãs":"Torre dos Titãs","Quarteto Fantástico":"Edifício Baxter","Guardiões da Galáxia":"Luganenhum",
+  "Aranhaverso":"Telhados de Nova York","Lanternas":"Planeta Oa","Novos Deuses":"Apokolips","Cósmicos":REINO,"Variantes+":REINO,"Variantes":REINO,
+  "Liga Sombria":"Dimensão Mística","Spawn":"Ruas do Inferno","Invencível":"Viltrum em Ruínas","The Boys":"Torre da Vought",
+  "Defensores":"Hell's Kitchen","Anti-heróis":"Zona de Guerra Urbana","Superman":"Fortaleza da Solidão"};
+const tituloMapa = g => TITULO_MAPA[g]||g;
+// imagem em img/maps/: vale o nome do mapa (ex.: mansao-xavier) ou o nome do grupo, em jpg, png, jpeg ou webp
+const ARQ_ANTIGO = {"Bat-Família":["batcaverna"],"Liga da Justiça":["torre-liga-da-justica"],"Vingadores":["torre-vingadores"],"X-Men":["xmen"],
+  "Cósmicos":["cosmicos","variantes","variantes-mais"],"Variantes":["variantes","cosmicos","variantes-mais"],"Variantes+":["variantes-mais","cosmicos","variantes"]};
 const EXT_MAPA = ["jpg","png","jpeg","webp"];
-const arqMapa = (g,e=0) => "img/maps/"+(NOME_MAPA[g]||slug(g))+"."+EXT_MAPA[e];
-function outraExt(img){
-  const e = +img.dataset.e+1;
-  if(e<EXT_MAPA.length){ img.dataset.e = e; img.src = arqMapa(img.dataset.g,e); } else img.remove();
+function arquivosMapa(g){
+  const nomes = [...new Set([slug(tituloMapa(g).replace("'","")), ...(ARQ_ANTIGO[g]||[slug(g)])])];
+  return nomes.flatMap(n=>EXT_MAPA.map(e=>"img/maps/"+n+"."+e));
+}
+function outroArquivo(img){
+  const l = arquivosMapa(img.dataset.g), e = +img.dataset.e+1;
+  if(e<l.length){ img.dataset.e = e; img.src = l[e]; } else img.remove();
 }
 let vezMapa = 0;
 function limparMapa(){ vezMapa++; $("quadro").classList.remove("commapa"); $("quadro").style.backgroundImage = ""; $("mapaNome").textContent = ""; }
 function aplicarMapa(m){
   limparMapa();
   const vez = vezMapa, img = new Image();
-  $("mapaNome").textContent = "🗺️ Mapa: "+m.g+" ("+m.por+")";
-  let e = 0;
-  img.onload = () => { if(vez!==vezMapa) return; $("quadro").style.backgroundImage = `url("${arqMapa(m.g,e)}")`; $("quadro").classList.add("commapa"); };
-  img.onerror = () => { if(++e<EXT_MAPA.length) img.src = arqMapa(m.g,e); };
-  img.src = arqMapa(m.g);
+  $("mapaNome").textContent = "🗺️ Mapa: "+tituloMapa(m.g)+" ("+m.por+")";
+  const arqs = arquivosMapa(m.g); let e = 0;
+  img.onload = () => { if(vez!==vezMapa) return; $("quadro").style.backgroundImage = `url("${arqs[e]}")`; $("quadro").classList.add("commapa"); };
+  img.onerror = () => { if(++e<arqs.length) img.src = arqs[e]; };
+  img.src = arqs[0];
 }
 function desenharMapas(eu){
   mostra("caixaMapa",V.fase==="formacao");
@@ -1096,11 +1108,11 @@ function desenharMapas(eu){
   if($("mapas").dataset.de===marca) return;
   $("mapas").dataset.de = marca;
   const sel = travado ? meu.grupos[0] : eu.mapa;
-  const imagem = g => `<img src="${arqMapa(g)}" data-g="${esc(g)}" data-e="0" alt="" onerror="outraExt(this)">`;
-  $("avisoMapa").textContent = travado ? "Sua sinergia de grupo define o mapa: "+meu.grupos.join(" ou ")+(meu.nivel===2?" (6 iguais, prioridade máxima)":"")
+  const imagem = g => `<img src="${arquivosMapa(g)[0]}" data-g="${esc(g)}" data-e="0" alt="" onerror="outroArquivo(this)">`;
+  $("avisoMapa").textContent = travado ? "Sua sinergia de grupo define o mapa: "+[...new Set(meu.grupos.map(tituloMapa))].join(" ou ")+(meu.nivel===2?" (6 iguais, prioridade máxima)":"")
     : "Vale contra bots e adversários sem sinergia de grupo. Quem tem 3 ou mais do mesmo grupo tem prioridade.";
-  $("previaMapa").innerHTML = (sel?imagem(sel):"")+`<span>${sel?esc(sel):"🎲 Aleatório"}</span>`;
-  $("mapas").innerHTML = [null,...lista].map(g=>`<button type="button" class="mapa ${sel===g?"ativo":""}" data-m="${g===null?"":esc(g)}" ${travado?"disabled":""}><span class="foto">${g?imagem(g):""}</span>${g?esc(g):"🎲 Aleatório"}</button>`).join("");
+  $("previaMapa").innerHTML = (sel?imagem(sel):"")+`<span>${sel?esc(tituloMapa(sel)):"🎲 Aleatório"}</span>`;
+  $("mapas").innerHTML = [null,...lista].map(g=>`<button type="button" class="mapa ${(sel&&g?tituloMapa(sel)===tituloMapa(g):sel===g)?"ativo":""}" data-m="${g===null?"":esc(g)}" ${travado?"disabled":""}><span class="foto">${g?imagem(g):""}</span>${g?esc(tituloMapa(g)):"🎲 Aleatório"}</button>`).join("");
 }
 
 // ===== COMPARTILHAR O CAMPEÃO =====
@@ -1399,7 +1411,7 @@ function desenhar(){
   cx.disabled = !meus.length || V.fase==="fim";
 
   const sin = textoSinergia(eu.time), grupo = mapaDoTime(eu.time);
-  $("sinergia").textContent = [sin?"✨ "+sin:"", grupo.nivel?"🗺️ Mapa: "+grupo.grupos.join(" / "):""].filter(Boolean).join(" | ");
+  $("sinergia").textContent = [sin?"✨ "+sin:"", grupo.nivel?"🗺️ Mapa: "+[...new Set(grupo.grupos.map(tituloMapa))].join(" / "):""].filter(Boolean).join(" | ");
   desenharMapas(eu);
 
   $("lista").innerHTML = V.jogadores.map(j=>`<div class="jog ${V.fase==="leilao"&&(j.time.filter(Boolean).length>=6||V.passou.includes(j.id))?"apagado":""} ${V.lider===j.id?"lider":""} ${ehLocal&&ativo===j.id?"ativo":""}" data-id="${j.id}"><b class="${j.time.filter(Boolean).length>=6?"completo":V.passou.includes(j.id)?"passou":""}">${esc(j.nome)}</b> · 💰${j.moedas} · ${j.time.filter(Boolean).length}/6 ${V.passou.includes(j.id)?"⏭":""} ${antes&&j.convidado&&j.pronto?"✔ pronto":""} ${j.on?"":"(caiu)"}<small>${j.time.filter(Boolean).map(p=>esc(p.nome)).join(", ")}</small></div>`).join("");
@@ -1419,7 +1431,7 @@ function desenhar(){
   $("valor").textContent = at ? "💰 "+V.lance : "";
   const dono = V.lider===null ? null : V.jogadores[V.lider];
   const meuLance = !!dono && (ehLocal ? !dono.bot : dono.id===meuId);
-  $("lider").textContent = !at ? "" : dono ? dono.nome : "Sem lances (mín. 1)";
+  $("lider").textContent = !at ? "" : dono ? dono.nome : "Sem lances";
   for(const id of ["valor","lider"]) $(id).classList.toggle("meu",meuLance);
   $("meuLance").textContent = at && meuLance ? dono.nome+" fez um lance de "+V.lance+(V.lance===1?" moeda":" moedas") : "";
   $("grupo").textContent = at ? at.grupo : "";
@@ -1448,7 +1460,7 @@ $("sair").onclick = sair;
 $("voltar").onclick = voltarSala;
 $("reconectar").onclick = () => { tentativas=0; conectar(codSala); };
 $("grupos").onchange = e => alternarGrupo(e.target.dataset.g,e.target.checked);
-$("ajudaClasses").innerHTML = Object.values(CLASSES).map(c=>`<p>${c[0]} <b>${c[1]}</b>: ${c[2]}. ⚠️ Você não pode comprar mais do que a formação comporta.</p>`).join("");
+$("ajudaClasses").innerHTML = Object.values(CLASSES).map(c=>`<p>${c[0]} <b>${c[1]}</b>: ${c[2]}.</p>`).join("");
 $("modos").onclick = e => { const b=e.target.closest("button"); if(b) ajustar("modo",b.dataset.m); };
 for(const k of ["limite","bots","dinheiro","tLeilao","tLuta"]) $(k).onchange = () => ajustar(k,$(k).value);
 $("olho").onclick = $("olhoTopo").onclick = () => { verCodigo=!verCodigo; desenhar(); };
