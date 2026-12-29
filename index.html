@@ -162,7 +162,7 @@ body.variantes .box{background:linear-gradient(90deg,#122f86,#1b1030 50%,#8a1424
 .lutador.destruido .bola{background:transparent;border-style:dotted}
 .lutador.preso .bola{box-shadow:0 0 0 4px #ffcc33}
 .efeito{position:absolute;left:50%;top:10px;transform:translateX(-50%);font-weight:800;font-size:26px;pointer-events:none;white-space:nowrap;z-index:3}
-.vidas{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:4px;background:#000;flex:1}
+.vidas{display:grid;grid-template-columns:1fr;align-content:start;gap:3px;padding:4px;background:#000;flex:1}
 .vida{position:relative;min-height:26px;background:#333;border-radius:4px;overflow:hidden;font-size:10px;line-height:1.1;display:flex;align-items:center}
 .vida i{position:absolute;left:0;top:0;bottom:0;background:#c62335;transition:width .4s}
 .e1 .vida i{background:#2767d8}
@@ -230,6 +230,38 @@ body.variantes .box{background:linear-gradient(90deg,#122f86,#1b1030 50%,#8a1424
 #compartilhar{text-align:center;margin:12px 0}
 #compartilhar img{display:block;width:100%;max-width:640px;margin:8px auto;border-radius:10px;border:2px solid var(--borda)}
 #compartilhar textarea{width:100%;max-width:640px;height:220px;box-sizing:border-box}
+/* chave do torneio */
+.vida em{position:relative;margin-left:auto;flex:none;display:flex;gap:6px;padding:0 4px;font-style:normal;font-size:13px;text-shadow:0 0 3px #000;white-space:nowrap}
+.vida em b{display:flex;align-items:center}
+.vida em s{text-decoration:none;margin-right:-.75em;filter:brightness(.5);opacity:.6}
+.vida em small{font-size:10px}
+.vida span{min-width:0}
+#jogo.torneando{grid-template-columns:320px minmax(0,1fr) 300px;grid-template-rows:auto 1fr}
+#jogo.torneando #caixaEquipe{grid-column:1;grid-row:1}
+#jogo.torneando #caixaChave{grid-column:1;grid-row:2;align-self:start;position:sticky;top:8px;max-height:96vh;overflow:auto}
+#jogo.torneando #centro{grid-column:2;grid-row:1/3}
+#jogo.torneando #direita{grid-column:3;grid-row:1/3}
+@media(max-width:900px){#jogo.torneando{grid-template-columns:1fr;grid-template-rows:none}
+  #jogo.torneando #caixaEquipe,#jogo.torneando #caixaChave,#jogo.torneando #centro,#jogo.torneando #direita{grid-column:1;grid-row:auto}
+  #jogo.torneando #caixaChave{position:static;max-height:none;order:-1}}
+#chave details{margin-bottom:6px}
+#chave summary{cursor:pointer;font-weight:800;padding:3px 0}
+#chave .gj{display:flex;justify-content:space-between;gap:6px;font-size:13px;padding:2px 6px;border-radius:5px;background:rgba(0,0,0,.35);margin-bottom:2px}
+#chave .gj span,#chave .jm span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#chave .gj.passou{background:rgba(40,160,80,.55)}
+#chave .gj.caiu{opacity:.45;text-decoration:line-through}
+#chave .meu{color:#ffd23f;font-weight:800}
+#arvore{display:flex;gap:10px;margin-bottom:8px}
+.rodada{flex:1;min-width:0;display:flex;flex-direction:column}
+.rodada h4{margin:0 0 4px;font-size:11px;text-align:center;text-transform:uppercase;color:var(--destaque)}
+.jogos{flex:1;display:flex;flex-direction:column;justify-content:space-around;gap:6px}
+.jm{position:relative;border:1px solid var(--borda);border-radius:6px;background:rgba(0,0,0,.45);font-size:11px}
+.rodada+.rodada .jm::before{content:"";position:absolute;left:-11px;top:50%;width:10px;border-top:2px solid var(--borda)}
+.rodada:not(:last-child) .jm::after{content:"";position:absolute;right:-6px;top:50%;width:5px;border-top:2px solid var(--borda)}
+.jm div{display:flex;justify-content:space-between;gap:3px;padding:3px 4px}
+.jm div+div{border-top:1px solid rgba(255,255,255,.2)}
+.jm .venceu{background:rgba(40,160,80,.55);font-weight:800}
+.jm .perdeu{opacity:.5}
 </style>
 </head>
 <body>
@@ -293,6 +325,7 @@ body.variantes .box{background:linear-gradient(90deg,#122f86,#1b1030 50%,#8a1424
       <div class="linha"><select id="capitao" aria-label="Capitão" style="max-width:200px"></select>
       <button class="dica" type="button" aria-label="Dica do capitão">!<span>O capitão dá um bônus à equipe. Se for morto ou destruído, o adversário ganha +2 pontos</span></button></div></div>
     <div id="caixaMapa" class="box esconde"><h3>Escolha seu mapa 🗺️</h3><div id="avisoMapa" style="font-size:13px"></div><div id="previaMapa"></div><div id="mapas"></div></div>
+    <div id="caixaChave" class="box esconde"><h3>Chave do torneio</h3><div id="chave"></div></div>
     <div id="centro" class="box">
       <div id="leilao">
         <div id="contador"></div>
@@ -332,18 +365,18 @@ body.variantes .box{background:linear-gradient(90deg,#122f86,#1b1030 50%,#8a1424
 // Cada linha é um nível de força (1 = mais fraco ... 6 = entidades cósmicas). Edite à vontade.
 const PERSONAGENS = {
 marvel: [
-"Yelena Belova,Senhor das Estrelas,Gamora,Soldado Invernal,Rocket,Viúva Negra,Gavião Arqueiro,Justiceiro,Falcão,Mantis,Elektra,Kate Bishop,Máquina de Combate,Gata Negra,Mercenário,Kraven,Drax,jeff-shark=Jeff Tubarão",
-"Demolidor,Shang-Chi,Homem-Formiga,Vespa,Capitão América,Homem-Aranha,Pantera Negra,Wolverine,Deadpool,Groot,Punho de Ferro,Luke Cage,Ciclope,Fera,Noturno,Gambit,Venom,Duende Verde,Doutor Octopus,Caveira Vermelha,Colossus,Psylocke,Nebulosa,cavaleiro-da-lua=Cavaleiro da Lua,blade=Blade,devil-dino=Dino Demônio,miles-morales=Miles Morales,morbius=Morbius,mercurio=Mercúrio,jubileu=Jubileu,mistica=Mística,manto-e-adaga=Manto e Adaga",
-"Homem de Ferro,Mulher-Hulk,Visão,Tempestade,Vampira,Homem de Gelo,Coisa,Tocha Humana,Senhor Fantástico,Mulher Invisível,Namor,Carnificina,Emma Frost,Cable,Magia,Ultron,dracula=Drácula,agatha-agnes=Agatha Harkness,wiccano=Wiccano,valquiria=Valquíria",
-"Hulk,Thor,Capitã Marvel,Magneto,Doutor Estranho,Feiticeira Escarlate,Professor X,Loki,Hércules,Nova,Raio Negro,Adam Warlock,Jean Grey,Apocalipse,Dormammu,Ronan,Motoqueiro Fantasma,Hela,Kang,Surfista Prateado,hulk-vermelho=Hulk Vermelho,gorr=Gorr,angela=Angela",
-"Thanos,Doutor Destino,Mephisto,Franklin Richards,Sentinela,Odin,Galactus,Knull,Legião,Força Fênix,Homem Molecular,surtur=Surtur",
+"Yelena Belova,Senhor das Estrelas,Gamora,Soldado Invernal,Rocket,Viúva Negra,Gavião Arqueiro,Justiceiro,Falcão,Mantis,Elektra,Kate Bishop,Máquina de Combate,Gata Negra,Mercenário,Kraven,Drax,jeff-shark=Jeff Tubarão,garota-lua=Garota-Lua",
+"Demolidor,Shang-Chi,Homem-Formiga,Vespa,Capitão América,Homem-Aranha,Pantera Negra,Wolverine,Deadpool,Groot,Punho de Ferro,Luke Cage,Ciclope,Fera,Noturno,Gambit,Venom,Duende Verde,Doutor Octopus,Caveira Vermelha,Colossus,Psylocke,Nebulosa,cavaleiro-da-lua=Cavaleiro da Lua,blade=Blade,devil-dino=Dino Demônio,miles-morales=Miles Morales,morbius=Morbius,mercurio=Mercúrio,jubileu=Jubileu,mistica=Mística,manto-e-adaga=Manto e Adaga,garota-esquilo=Garota-Esquilo,anjo=Anjo,rei-do-crime=Rei do Crime,mulher-aranha=Mulher-Aranha,elsa-bloodstone=Elsa Bloodstone",
+"Homem de Ferro,Mulher-Hulk,Visão,Tempestade,Vampira,Homem de Gelo,Coisa,Tocha Humana,Senhor Fantástico,Mulher Invisível,Namor,Carnificina,Emma Frost,Cable,Magia,Ultron,dracula=Drácula,agatha-agnes=Agatha Harkness,wiccano=Wiccano,valquiria=Valquíria,heimdall=Heimdall,super-skrull=Super-Skrull",
+"Hulk,Thor,Capitã Marvel,Magneto,Doutor Estranho,Feiticeira Escarlate,Professor X,Loki,Hércules,Nova,Raio Negro,Adam Warlock,Jean Grey,Apocalipse,Dormammu,Ronan,Motoqueiro Fantasma,Hela,Kang,Surfista Prateado,hulk-vermelho=Hulk Vermelho,gorr=Gorr,angela=Angela,juggernaut=Juggernaut,foton=Fóton,blue-marvel=Blue Marvel,bill-raio-beta=Bill Raio Beta",
+"Thanos,Doutor Destino,Mephisto,Franklin Richards,Sentinela,Odin,Galactus,Knull,Legião,Força Fênix,Homem Molecular,surtur=Surtur,annihilus=Annihilus",
 "Tribunal Vivo,One Above All,Beyonder,Eternidade,Morte,Infinito,Oblivion"
 ],
 dc: [
 "Arqueiro Verde,Canário Negro,Robin,Batgirl,Caçadora,Arlequina,Pistoleiro,Mulher-Gato,Questão,Katana,Charada,Pinguim,Coringa,Ricardito,Besouro Azul,Duas-Caras",
-"Asa Noturna,Capuz Vermelho,Batman,Exterminador,Ciborgue,Mutano,Estelar,Gladiador Dourado,Homem-Elástico,Hera Venenosa,Bane,Senhor Frio,Ra's al Ghul,Aquaman,Mulher-Gavião,Gavião Negro,Espantalho,Metamorfo,Crocodilo,Cheetah,Lex Luthor,terra=Terra,super-choque=Super Choque,homem-morcego=Morcego Humano,cara-de-barro=Cara de Barro,arraia-negra=Arraia Negra",
-"Zatanna,Ravena,Supergirl,Superboy,Lanterna Verde John Stewart,Sinestro,Brainiac,Nuclear,Átomo,Poderosa,Gorila Grodd,Lobo,mera=Mera",
-"Superman,Mulher-Maravilha,Flash,Flash Reverso,Caçador de Marte,Apocalipse (Doomsday),Lanterna Verde Hal Jordan,Shazam,Adão Negro,Senhor Destino,General Zod,Órion,Senhor Milagre,Constantine,Monstro do Pântano,Circe,Etrigan,Capitão Átomo,Grande Barda",
+"Asa Noturna,Capuz Vermelho,Batman,Exterminador,Ciborgue,Mutano,Estelar,Gladiador Dourado,Homem-Elástico,Hera Venenosa,Bane,Senhor Frio,Ra's al Ghul,Aquaman,Mulher-Gavião,Gavião Negro,Espantalho,Metamorfo,Crocodilo,Cheetah,Lex Luthor,terra=Terra,super-choque=Super Choque,homem-morcego=Morcego Humano,cara-de-barro=Cara de Barro,arraia-negra=Arraia Negra,capitao-bumerangue=Capitão Bumerangue,homem-brinquedo=Homem-Brinquedo,batwoman=Batwoman,capitao-frio=Capitão Frio",
+"Zatanna,Ravena,Supergirl,Superboy,Lanterna Verde John Stewart,Sinestro,Brainiac,Nuclear,Átomo,Poderosa,Gorila Grodd,Lobo,mera=Mera,tubarao-rei=Tubarão-Rei,raio-negro-dc=Raio Negro (DC),vixen=Vixen,tornado-vermelho=Tornado Vermelho,solomon-grundy=Solomon Grundy",
+"Superman,Mulher-Maravilha,Flash,Flash Reverso,Caçador de Marte,Apocalipse (Doomsday),Lanterna Verde Hal Jordan,Shazam,Adão Negro,Senhor Destino,General Zod,Órion,Senhor Milagre,Constantine,Monstro do Pântano,Circe,Etrigan,Capitão Átomo,Grande Barda,despero=Despero,eclipso=Eclipso,larfleeze=Larfleeze",
 "Darkseid,Trigon,Doutor Manhattan,Antimonitor,Parallax,Mxyzptlk,Ares,Nekron,Monitor,Fantasma Estranho,morte-velocista=Flash Negro",
 "A Presença,Espectro,Lúcifer,Perpétua,Sonho dos Perpétuos,Morte dos Perpétuos,Pralaya,Miguel Demiurgos,A Grande Escuridão,Elaine Belloc"
 ],
@@ -359,43 +392,44 @@ variantes: [
 // Outros Universos (liga na sala, subgrupo por subgrupo)
 outros: [
 "",
-"billy-butcher=Billy Butcher,soldier-boy=Soldier Boy",
-"atom-eve=Atom Eve,oliver-grayson=Oliver Grayson,homelander=Homelander,black-noir=Black Noir,mulher-spawn=Mulher-Spawn,gunslinger-spawn=Gunslinger Spawn,plague-spawn=Plague Spawn",
-"spawn=Spawn,omni-man=Omni-Man,conquista=Conquista,corredor-espacial=Corredor Espacial,tech-jacket=Tech Jacket,allen-the-alien=Allen the Alien,anissa=Anissa,monolith-spawn=Monolith Spawn,mark-sinistro=Mark Sinistro,mark-moicano=Mark Moicano,mark-viltrumita=Mark Viltrumita,omni-mark=Omni-Mark",
-"thragg=Thragg,battle-beast=Battle Beast,mark-imperador=Mark Imperador,maskara=Máskara,maskara-coringa=Máskara Coringa,omega-spawn=Omega Spawn,atom-eve-sem-limitador=Atom Eve sem Limitador",
+"billy-butcher=Billy Butcher,soldier-boy=Soldier Boy,a-train=A-Train,luz-estrela=Luz-Estrela,kimiko=Kimiko",
+"atom-eve=Atom Eve,oliver-grayson=Oliver Grayson,homelander=Homelander,black-noir=Black Noir,mulher-spawn=Mulher-Spawn,gunslinger-spawn=Gunslinger Spawn,plague-spawn=Plague Spawn,rainha-maeve=Rainha Maeve,hellboy=Hellboy,liz-sherman=Liz Sherman",
+"spawn=Spawn,omni-man=Omni-Man,conquista=Conquista,corredor-espacial=Corredor Espacial,tech-jacket=Tech Jacket,allen-the-alien=Allen the Alien,anissa=Anissa,monolith-spawn=Monolith Spawn,mark-sinistro=Mark Sinistro,mark-moicano=Mark Moicano,mark-viltrumita=Mark Viltrumita,omni-mark=Omni-Mark,violator=Violator,redeemer=Redeemer,rasputin=Rasputin",
+"thragg=Thragg,battle-beast=Battle Beast,mark-imperador=Mark Imperador,maskara=Máskara,maskara-coringa=Máskara Coringa,omega-spawn=Omega Spawn,atom-eve-sem-limitador=Atom Eve sem Limitador,malebolgia=Malebolgia",
 "divine-spawn=Divine Spawn"
 ]};
 // Cada personagem: Nome:XY  →  X = classe (B brawler, A assassin, S sorcerer, J jester)
 //                        Y = trait (E esquiva, O oportunista, I imobiliza, N nocaute, M mata, D destrói)
 const GRUPOS = {
 marvel:{
-"Sem grupo":"Jeff Tubarão:JE,Dino Demônio:BM",
-"Vingadores":"Capitão América:BN,Homem de Ferro:SN,Thor:BN,Hulk:BN,Viúva Negra:AI,Gavião Arqueiro:SO,Kate Bishop:SO,Falcão:JE,Máquina de Combate:SN,Visão:JE,Capitã Marvel:BN,Homem-Formiga:JE,Vespa:AE,Pantera Negra:AM,Mulher-Hulk:BN,Feiticeira Escarlate:SI,Doutor Estranho:SI,Mercúrio:AE,Wiccano:SN,Hulk Vermelho:BN",
-"X-Men":"Wolverine:BM,Ciclope:SN,Fera:BE,Noturno:AE,Gambit:JO,Colossus:BN,Psylocke:AM,Tempestade:SI,Vampira:BI,Homem de Gelo:SI,Emma Frost:SI,Cable:JO,Magia:SM,Professor X:SI,Jean Grey:SI,Legião:SD,Jubileu:SI",
+"Sem grupo":"Jeff Tubarão:JE,Dino Demônio:BM,Garota-Lua:JO,Heimdall:BN",
+"Vingadores":"Capitão América:BN,Homem de Ferro:SN,Thor:BN,Hulk:BN,Viúva Negra:AI,Gavião Arqueiro:SO,Kate Bishop:SO,Falcão:JE,Máquina de Combate:SN,Visão:JE,Capitã Marvel:BN,Homem-Formiga:JE,Vespa:AE,Pantera Negra:AM,Mulher-Hulk:BN,Feiticeira Escarlate:SI,Doutor Estranho:SI,Mercúrio:AE,Wiccano:SN,Hulk Vermelho:BN,Garota-Esquilo:JO,Fóton:SM,Blue Marvel:BN,Bill Raio Beta:BM",
+"X-Men":"Wolverine:BM,Ciclope:SN,Fera:BE,Noturno:AE,Gambit:JO,Colossus:BN,Psylocke:AM,Tempestade:SI,Vampira:BI,Homem de Gelo:SI,Emma Frost:SI,Cable:JO,Magia:SM,Professor X:SI,Jean Grey:SI,Legião:SD,Jubileu:SI,Anjo:JE",
 "Quarteto Fantástico":"Coisa:BN,Tocha Humana:SM,Senhor Fantástico:JI,Mulher Invisível:SE,Franklin Richards:SD",
 "Guardiões da Galáxia":"Senhor das Estrelas:AO,Gamora:AM,Rocket:SO,Drax:BM,Mantis:SI,Groot:BI,Nebulosa:AM,Nova:JN,Adam Warlock:SN,Angela:BM",
-"Aranhaverso":"Homem-Aranha:JI,Gata Negra:AE,Venom:BI,Carnificina:BM,Miles Morales:AI",
+"Aranhaverso":"Homem-Aranha:JI,Gata Negra:AE,Venom:BI,Carnificina:BM,Miles Morales:AI,Mulher-Aranha:JI",
 "Defensores":"Demolidor:AE,Shang-Chi:BE,Punho de Ferro:BN,Luke Cage:BN,Namor:BN,Surfista Prateado:JN,Raio Negro:SN,Hércules:BN,Manto e Adaga:JI,Valquíria:BM",
-"Anti-heróis":"Justiceiro:JM,Elektra:AM,Deadpool:AM,Yelena Belova:AM,Soldado Invernal:AM,Motoqueiro Fantasma:BM,Sentinela:BM,Cavaleiro da Lua:AM,Blade:AM,Morbius:BM",
-"Vilões":"Mercenário:SM,Kraven:AO,Duende Verde:JO,Doutor Octopus:BI,Caveira Vermelha:JO,Ultron:JM,Magneto:SI,Loki:SE,Apocalipse:BM,Dormammu:SM,Ronan:BN,Hela:JM,Kang:SO,Thanos:BM,Doutor Destino:SI,Mephisto:SI,Knull:BM,Mística:JO,Drácula:BM,Agatha Harkness:SI,Gorr:AM,Surtur:BD",
+"Anti-heróis":"Justiceiro:JM,Elektra:AM,Deadpool:AM,Yelena Belova:AM,Soldado Invernal:AM,Motoqueiro Fantasma:BM,Sentinela:BM,Cavaleiro da Lua:AM,Blade:AM,Morbius:BM,Elsa Bloodstone:JO",
+"Vilões":"Mercenário:SM,Kraven:AO,Duende Verde:JO,Doutor Octopus:BI,Caveira Vermelha:JO,Ultron:JM,Magneto:SI,Loki:SE,Apocalipse:BM,Dormammu:SM,Ronan:BN,Hela:JM,Kang:SO,Thanos:BM,Doutor Destino:SI,Mephisto:SI,Knull:BM,Mística:JO,Drácula:BM,Agatha Harkness:SI,Gorr:AM,Surtur:BD,Rei do Crime:BN,Super-Skrull:JN,Juggernaut:BN,Annihilus:JM",
 "Cósmicos":"Odin:BN,Galactus:JD,Força Fênix:JD,Homem Molecular:SD,Tribunal Vivo:JD,One Above All:JD,Beyonder:JD,Eternidade:JD,Morte:JD,Infinito:JD,Oblivion:JD"
 },
 dc:{
-"Liga da Justiça":"Superman:BN,Mulher-Maravilha:BM,Batman:AI,Flash:AE,Aquaman:BN,Caçador de Marte:JE,Ciborgue:SN,Arqueiro Verde:SO,Canário Negro:JI,Mulher-Gavião:BM,Gavião Negro:BM,Shazam:SN,Capitão Átomo:SN,Nuclear:SN,Átomo:AE,Gladiador Dourado:JE,Homem-Elástico:JI,Metamorfo:JI,Mera:SI",
+"Liga da Justiça":"Superman:BN,Mulher-Maravilha:BM,Batman:AI,Flash:AE,Aquaman:BN,Caçador de Marte:JE,Ciborgue:SN,Arqueiro Verde:SO,Canário Negro:JI,Mulher-Gavião:BM,Gavião Negro:BM,Shazam:SN,Capitão Átomo:SN,Nuclear:SN,Átomo:AE,Gladiador Dourado:JE,Homem-Elástico:JI,Metamorfo:JI,Mera:SI,Raio Negro (DC):SN,Vixen:JE,Tornado Vermelho:SI",
 "Jovens Titãs":"Robin:AE,Mutano:JE,Estelar:SN,Ravena:SI,Ricardito:SO,Superboy:BN,Besouro Azul:JN,Terra:SN,Super Choque:SI",
-"Bat-Família":"Asa Noturna:AE,Capuz Vermelho:AM,Batgirl:AI,Caçadora:AO,Mulher-Gato:AE,Questão:AO",
-"Lanternas":"Lanterna Verde Hal Jordan:SI,Lanterna Verde John Stewart:SI,Sinestro:SI,Parallax:JD,Nekron:JD",
-"Esquadrão Suicida":"Arlequina:JN,Pistoleiro:SM,Katana:AM,Exterminador:AM,Crocodilo:BM,Adão Negro:SM",
+"Bat-Família":"Asa Noturna:AE,Capuz Vermelho:AM,Batgirl:AI,Caçadora:AO,Mulher-Gato:AE,Questão:AO,Batwoman:BE",
+"Lanternas":"Lanterna Verde Hal Jordan:SI,Lanterna Verde John Stewart:SI,Sinestro:SI,Parallax:JD,Nekron:JD,Larfleeze:SD",
+"Esquadrão Suicida":"Arlequina:JN,Pistoleiro:SM,Katana:AM,Exterminador:AM,Crocodilo:BM,Adão Negro:SM,Capitão Bumerangue:JO,Tubarão-Rei:BM",
 "Liga Sombria":"Zatanna:SI,Constantine:SE,Senhor Destino:SI,Monstro do Pântano:BI,Etrigan:BM,Fantasma Estranho:JE",
 "Novos Deuses":"Órion:BM,Senhor Milagre:AE,Grande Barda:BN,Darkseid:BD",
-"Vilões":"Charada:SO,Pinguim:SO,Coringa:JM,Duas-Caras:JO,Hera Venenosa:SI,Bane:BN,Senhor Frio:SI,Ra's al Ghul:AM,Espantalho:SI,Cheetah:AM,Lex Luthor:SO,Brainiac:SI,Gorila Grodd:BI,Flash Reverso:AM,Apocalipse (Doomsday):BM,General Zod:BM,Circe:SI,Trigon:SM,Ares:BM,Morcego Humano:AO,Cara de Barro:JI,Arraia Negra:JM",
+"Vilões":"Charada:SO,Pinguim:SO,Coringa:JM,Duas-Caras:JO,Hera Venenosa:SI,Bane:BN,Senhor Frio:SI,Ra's al Ghul:AM,Espantalho:SI,Cheetah:AM,Lex Luthor:SO,Brainiac:SI,Gorila Grodd:BI,Flash Reverso:AM,Apocalipse (Doomsday):BM,General Zod:BM,Circe:SI,Trigon:SM,Ares:BM,Morcego Humano:AO,Cara de Barro:JI,Arraia Negra:JM,Homem-Brinquedo:JI,Capitão Frio:SI,Solomon Grundy:BN,Despero:SD,Eclipso:SM",
 "Sem grupo":"Supergirl:BN,Poderosa:BN,Lobo:BM",
 "Cósmicos":"Doutor Manhattan:SD,Antimonitor:JD,Mxyzptlk:SE,Monitor:SN,A Presença:JD,Espectro:JD,Lúcifer:JD,Perpétua:JD,Sonho dos Perpétuos:JI,Morte dos Perpétuos:JD,Pralaya:JD,Miguel Demiurgos:JD,A Grande Escuridão:JD,Elaine Belloc:JD,Flash Negro:AM"
 },
 outros:{
-"Spawn":"Spawn:SI",
+"Hellboy":"Hellboy:BM,Liz Sherman:SD,Rasputin:SI",
+"Spawn":"Spawn:SI,Violator:JM,Redeemer:BD,Malebolgia:SD",
 "Invencível":"Atom Eve:SI,Oliver Grayson:JO,Omni-Man:BM,Conquista:BD,Corredor Espacial:JO,Tech Jacket:SN,Allen the Alien:BN,Anissa:BN,Thragg:BD,Battle Beast:BM,Mark Imperador:JD",
-"The Boys":"Billy Butcher:BM,Soldier Boy:BN,Homelander:JM,Black Noir:AM",
+"The Boys":"Billy Butcher:BM,Soldier Boy:BN,Homelander:JM,Black Noir:AM,A-Train:JE,Luz-Estrela:SN,Kimiko:AM,Rainha Maeve:BN",
 "Máskara":"Máskara:JE",
 "Variantes+":"Mulher-Spawn:AE,Gunslinger Spawn:JO,Plague Spawn:SI,Monolith Spawn:BD,Mark Sinistro:AM,Mark Moicano:BN,Mark Viltrumita:BM,Omni-Mark:JM,Máskara Coringa:JE,Omega Spawn:SD,Atom Eve sem Limitador:SD,Divine Spawn:SD"
 },
@@ -410,7 +444,7 @@ variantes:{
 }};
 const CLASSES = {B:["🥊","Brawler","Só na frente; ataca a frente"],A:["🗡️","Assassin","Só nas pontas de trás; caça a fileira de trás e os feridos"],S:["🔮","Sorcerer","Só atrás; ataca a frente e às vezes atrás"],J:["🃏","Jester","Qualquer posição"]};
 const TRAITS = {E:["💨","Esquivo","Desvia mais"],O:["🎯","Oportunista","Ataca mais a fileira de trás"],I:["⛓️","Imobilizador","Imobiliza mais"],N:["💫","Nocauteador","Foco em nocautear"],M:["💀","Executor","Foco em matar"],D:["☄️","Destruidor","Foco em destruir"]};
-const CORES_GRUPO = {"Vingadores":"#4fa3ff","X-Men":"#ffd23f","Quarteto Fantástico":"#4fe3ff","Guardiões da Galáxia":"#c58bff","Aranhaverso":"#ff6b6b","Defensores":"#ff9f43","Anti-heróis":"#c8c8c8","Vilões":"#7dff6b","Cósmicos":"#ff8fdc","Liga da Justiça":"#6ea8ff","Jovens Titãs":"#b6ff5c","Bat-Família":"#ffe66d","Lanternas":"#38d97a","Esquadrão Suicida":"#ff5ca8","Liga Sombria":"#a78bfa","Novos Deuses":"#ffb4a2","Superman":"#ff8b8b","Sem grupo":"#ffffff","Variantes":"#ffa8ff","Spawn":"#ff5b4d","Invencível":"#ffe14d","The Boys":"#9fd0ff","Máskara":"#5cff7a","Variantes+":"#ff9de2"};
+const CORES_GRUPO = {"Vingadores":"#4fa3ff","X-Men":"#ffd23f","Quarteto Fantástico":"#4fe3ff","Guardiões da Galáxia":"#c58bff","Aranhaverso":"#ff6b6b","Defensores":"#ff9f43","Anti-heróis":"#c8c8c8","Vilões":"#7dff6b","Cósmicos":"#ff8fdc","Liga da Justiça":"#6ea8ff","Jovens Titãs":"#b6ff5c","Bat-Família":"#ffe66d","Lanternas":"#38d97a","Esquadrão Suicida":"#ff5ca8","Liga Sombria":"#a78bfa","Novos Deuses":"#ffb4a2","Superman":"#ff8b8b","Sem grupo":"#ffffff","Variantes":"#ffa8ff","Spawn":"#ff5b4d","Invencível":"#ffe14d","The Boys":"#9fd0ff","Máskara":"#5cff7a","Variantes+":"#ff9de2","Hellboy":"#ff8a3d"};
 const FICHAS = {};
 for(const u in GRUPOS) for(const grupo in GRUPOS[u]) for(const item of GRUPOS[u][grupo].split(",")){
   const [nome,x] = item.split(":");
@@ -844,6 +878,7 @@ function mataMata(){
     const grupos = Array.from({length:nG},()=>[]);
     [...vivos.filter(j=>!j.bot), ...vivos.filter(j=>j.bot)].forEach((j,i)=>grupos[i%nG].push(j));
     const melhor = (p,q) => q.v-p.v || q.saldo-p.saldo || q.pro-p.pro || q.sorte-p.sorte;
+    G.chave.push({k:"grupos",l:grupos.map(g=>g.map(j=>j.nome))});
     const tabelas = grupos.map((g,x)=>{
       const nomeG = "Grupo "+"ABCDEFGH"[x], fase = "Fase de grupos · "+nomeG;
       G.chave.push({k:"t",x:fase,d:g.map(j=>j.nome).join(", ")});
@@ -871,8 +906,10 @@ function mataMata(){
       for(let g=0;g<nG;g+=2) vivos.push(um(g+1),dois(g));
     }
   }
+  const rodada = (fase,l) => { const jogos = []; for(let i=0;i<l.length;i+=2) jogos.push([l[i]&&l[i].nome, l[i+1]&&l[i+1].nome]); G.chave.push({k:"rodada",fase,jogos}); };
   while(vivos.length>2){
     const fase = {16:"Oitavas de final",8:"Quartas de final",4:"Semifinal"}[vivos.length];
+    rodada(fase,vivos);
     G.chave.push({k:"t",x:fase});
     const prox = [], perdedores = [];
     for(let i=0;i<vivos.length;i+=2){
@@ -882,11 +919,13 @@ function mataMata(){
       prox.push(v); perdedores.push(v===a?b:a);
     }
     if(vivos.length===4){
+      rodada("Disputa do 3º lugar",perdedores);
       G.chave.push({k:"t",x:"Disputa do 3º lugar"});
       terceiro = disputar(perdedores[0],perdedores[1],"Disputa do 3º lugar").v;
     }
     vivos = prox;
   }
+  rodada("Grande final",vivos);
   G.chave.push({k:"t",x:"Grande final"});
   const campeao = disputar(vivos[0],vivos[1],"Grande final").v;
   const vice = campeao===vivos[0] ? vivos[1] : vivos[0];
@@ -1217,7 +1256,7 @@ function montarLuta(c){
   }).join("");
   $("placar").innerHTML = c.nomes.map((n,s)=>`<div class="e${s}"><span>${esc(n)}</span><b>0</b>${c.sin[s]?"<small>✨ "+esc(c.sin[s])+"</small>":""}</div>`).join("");
   aplicarMapa(c.mapa);
-  $("barras").innerHTML = c.ficha.map((time,s)=>`<div class="equipe e${s}"><div class="vidas">${time.map((u,i)=>`<div class="vida" data-v="${s}-${i}"><i style="width:100%"></i><span>${u.c?"👑 ":""}${esc(u.n)}</span></div>`).join("")}</div></div>`).join("");
+  $("barras").innerHTML = c.ficha.map((time,s)=>`<div class="equipe e${s}"><div class="vidas">${time.map((u,i)=>`<div class="vida" data-v="${s}-${i}"><i style="width:100%"></i><span>${u.c?"👑 ":""}${esc(u.n)}</span><em></em></div>`).join("")}</div></div>`).join("");
   cron = {fim:Date.now()+1500+c.dur*1000, parado:0, extra:false, dur:c.dur};
   $("cron").textContent = "⏱ "+tempo(c.dur);
   mostra("luta",true);
@@ -1228,11 +1267,25 @@ function efeito(el,texto,classe=""){
   if(e.animate) e.animate([{marginTop:"0px",opacity:1},{marginTop:"-22px",opacity:0}],{duration:1100,fill:"forwards"});
   setTimeout(()=>e.remove(),1100);
 }
+// 💀 mortes e destruições, 💥 acertos, 💫 nocautes, 💨 esquivas (zera a cada luta)
+function marcar(chave,tipo){
+  const barra = $("luta").querySelector(`[data-v="${chave}"]`);
+  if(!barra) return;
+  barra.dataset[tipo] = +(barra.dataset[tipo]||0)+1;
+  barra.querySelector("em").innerHTML = [["morte","💀"],["acerto","💥"],["nocaute","💫"],["esquiva","💨"]].filter(([t])=>barra.dataset[t])
+    .map(([t,e])=>{ const n = +barra.dataset[t]; return `<b>${n>1?`<s>${e}</s>`:""}${e}<small>x${n}</small></b>`; }).join("");
+}
 function golpe(c,animar){
   const a = lutador(c.s,c.a), b = lutador(1-c.s,c.b);
   if(!a || !b) return;
   a.classList.remove("preso");
   mostrarPlacar(c.pl);
+  if(c.p===0) marcar(`${1-c.s}-${c.b}`,"esquiva");
+  else {
+    marcar(`${c.s}-${c.a}`,"acerto");
+    if(c.p===3) marcar(`${c.s}-${c.a}`,"nocaute");
+    if(c.p>=4) marcar(`${c.s}-${c.a}`,"morte");
+  }
   const barra = $("luta").querySelector(`[data-v="${1-c.s}-${c.b}"]`);
   barra.querySelector("i").style.width = c.hp+"%";
   const aplicar = () => {
@@ -1330,21 +1383,70 @@ function aplicarEntrada(c,animar){
     festejar(c.v);
   }
 }
+const fechados = new Set(); // blocos da chave que o jogador minimizou
+let autoFechou = false;
+function desenharChave(){
+  const vistos = V.chave.slice(0,mostrados), eu = V.jogadores[ehLocal?ativo:meuId];
+  const nomeHtml = n => `<span class="${eu&&n===eu.nome?"meu":""}" title="${esc(n)}">${esc(n)}</span>`;
+  const bloco = (id,titulo,corpo) => `<details data-id="${id}" ${fechados.has(id)?"":"open"}><summary>${titulo}</summary>${corpo}</details>`;
+  const res = vistos.filter(c=>c.k==="res");
+  const rodadas = vistos.filter(c=>c.k==="rodada");
+  const resultado = (fase,a,b) => res.find(c=>c.fase===fase && c.nomes.includes(a) && c.nomes.includes(b));
+  const cartao = (fase,[a,b]) => {
+    const c = a&&b ? resultado(fase,a,b) : null;
+    const lado = (n,passa) => {
+      if(!n) return `<div class="perdeu"><span>${passa?"passa direto":"?"}</span></div>`;
+      const i = c ? c.nomes.indexOf(n) : -1;
+      return `<div class="${c?(c.v===n?"venceu":"perdeu"):""}">${nomeHtml(n)}${c?`<b>${c.placar[i]}</b>`:""}</div>`;
+    };
+    return `<div class="jm">${lado(a)}${lado(b,!!a)}</div>`;
+  };
+  let html = "";
+  const inicio = V.chave.find(c=>c.k==="grupos");
+  if(inicio){
+    const grupos = inicio.l.map((nomes,x)=>{
+      const letra = "ABCDEFGH"[x], fase = "Fase de grupos · Grupo "+letra;
+      const fim = vistos.find(c=>c.k==="tab" && c.x==="Grupo "+letra);
+      let linhas;
+      if(fim) linhas = fim.l.map((l,i)=>`<div class="gj ${i<2?"passou":"caiu"}">${nomeHtml(l[0])}<b>${l[1]} pts</b></div>`);
+      else {
+        const pts = n => 3*res.filter(c=>c.fase===fase && c.v===n).length;
+        linhas = nomes.map(n=>`<div class="gj">${nomeHtml(n)}<b>${pts(n)} pts</b></div>`);
+      }
+      return bloco("g"+letra,"Grupo "+letra,linhas.join(""));
+    }).join("");
+    // quando o mata-mata começa, a fase de grupos se recolhe sozinha (dá para abrir de novo)
+    if(rodadas.length && !autoFechou){ autoFechou = true; fechados.add("grupos"); }
+    html += bloco("grupos","Fase de grupos",grupos);
+  }
+  if(rodadas.length){
+    const principais = V.chave.filter(c=>c.k==="rodada" && c.fase!=="Disputa do 3º lugar");
+    const colunas = principais.map(r=>{
+      const visto = rodadas.includes(r);
+      return `<div class="rodada"><h4>${{"Oitavas de final":"Oitavas","Quartas de final":"Quartas","Semifinal":"Semi","Grande final":"Final"}[r.fase]}</h4><div class="jogos">${r.jogos.map(j=>cartao(r.fase,visto?j:[null,null])).join("")}</div></div>`;
+    }).join("");
+    const bronze = rodadas.find(r=>r.fase==="Disputa do 3º lugar");
+    html = html + `<div id="arvore">${colunas}</div>` + (bronze?`<div class="rodada"><h4>Disputa do 3º lugar</h4>${cartao(bronze.fase,bronze.jogos[0])}</div>`:"");
+  }
+  const caixa = $("chave");
+  if(caixa.dataset.de!==html){ caixa.dataset.de = html; caixa.innerHTML = html || "Sorteando…"; }
+}
 function revelar(quantos,animar){
   if(!V) return;
   while(quantos-->0 && mostrados<V.chave.length){
     const c = V.chave[mostrados++];
     aplicarEntrada(c,animar);
     // depois de uma luta mostrada, mais tempo para ler as estatísticas
-    esperaArena = Date.now()+(c.k==="res" ? (c.detalhe?8000:2600) : ({t:2200,luta:1500,aviso:2000}[c.k]||1100));
+    esperaArena = Date.now()+(c.k==="res" ? (c.detalhe?8000:2600) : ({t:2200,luta:1500,aviso:2000,grupos:100,rodada:100}[c.k]||1100));
   }
   mostra("pulos",mostrados<V.chave.length);
+  desenharChave();
 }
 function pularLuta(){
   while(V && mostrados<V.chave.length){ const k=V.chave[mostrados].k; revelar(1,false); if(k==="res") break; }
 }
 function limparArena(){
-  mostrados = 0; esperaArena = 0; cron = null; mostra("luta",false); acumulado = new Map(); placarGeral = new Map(); terminou = false; desenharRank(); fecharFesta(); limparMapa(); limparCompartilhar(); $("narracao").classList.remove("esconde"); $("histBox").open = false;
+  mostrados = 0; esperaArena = 0; cron = null; mostra("luta",false); acumulado = new Map(); placarGeral = new Map(); terminou = false; fechados.clear(); autoFechou = false; $("chave").innerHTML = ""; delete $("chave").dataset.de; desenharRank(); fecharFesta(); limparMapa(); limparCompartilhar(); $("narracao").classList.remove("esconde"); $("histBox").open = false;
   for(const id of ["faseAtual","narracao","hist","quadro","placar","barras","cron","duelo","estat","final"]) $(id).innerHTML = "";
 }
 function desenhar(){
@@ -1386,7 +1488,8 @@ function desenhar(){
   $("mata").textContent = faltam ? "Aguardando "+faltam+" ficar pronto" : "Iniciar mata-mata";
   mostra("voltar",ehHost&&V.fase!=="espera");
   $("jogo").classList.toggle("formando",V.fase==="formacao");
-  mostra("leilao",V.fase!=="fim"); mostra("torneio",V.fase==="fim"); mostra("caixaRank",V.fase==="fim");
+  mostra("leilao",V.fase!=="fim"); mostra("torneio",V.fase==="fim"); mostra("caixaRank",V.fase==="fim"); mostra("caixaChave",V.fase==="fim");
+  if(V.fase==="fim") desenharChave();
   $("jogo").classList.toggle("torneando",V.fase==="fim");
   estatisticasFinais();
   if(V.fase==="leilao" && V.num!==numSom){ numSom = V.num; tocar(); }
@@ -1427,7 +1530,7 @@ function desenhar(){
   const at = V.atual;
   $("trait").innerHTML = at ? `<small>Trait</small><i>${TRAITS[at.tr][0]}</i><b>${TRAITS[at.tr][1]}</b><span>${TRAITS[at.tr][2]}</span>` : "";
   for(const f of $("vitrine").querySelectorAll(".ficha")) f.style.display = at ? "" : "none";
-  $("classe").innerHTML = at ? `<i>${CLASSES[at.cls][0]}</i><b title="${CLASSES[at.cls][2]}">${CLASSES[at.cls][1]}</b><span>${CLASSES[at.cls][2]}</span>` : "";
+  $("classe").innerHTML = at ? `<i>${CLASSES[at.cls][0]}</i><b title="${CLASSES[at.cls][2]}">${CLASSES[at.cls][1]}</b>` : "";
   $("valor").textContent = at ? "💰 "+V.lance : "";
   const dono = V.lider===null ? null : V.jogadores[V.lider];
   const meuLance = !!dono && (ehLocal ? !dono.bot : dono.id===meuId);
@@ -1521,6 +1624,11 @@ $("capitao").onchange = e => acao({t:"cap",v:e.target.value});
 $("formacao").onchange = e => acao({t:"form",v:e.target.value});
 $("mapas").onclick = e => { const b = e.target.closest(".mapa"); if(b && !b.disabled) acao({t:"mapa",v:b.dataset.m||null}); };
 ligarCompartilhar();
+// lembra o que foi minimizado na chave
+$("chave").addEventListener("click",e=>{
+  const t = e.target.closest("summary"); if(!t) return;
+  const d = t.parentElement; d.open ? fechados.add(d.dataset.id) : fechados.delete(d.dataset.id);
+});
 $("time").onclick = e => {
   const s=e.target.closest(".slot"); if(!s) return;
   const i=+s.dataset.i;
