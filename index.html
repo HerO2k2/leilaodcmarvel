@@ -177,7 +177,7 @@ body.variantes .box{background:linear-gradient(90deg,#122f86,#1b1030 50%,#8a1424
 #jogo.formando .slot small{display:block;margin-top:6px;opacity:.75;font-size:.75em}
 #jogo.formando .fileira{gap:12px}
 #jogo.formando #caixaEquipe .linha{justify-content:center}
-#jogo.formando #contador,#jogo.formando #timer,#jogo.formando #vitrine,#jogo.formando #personagem,#jogo.formando #grupo,#jogo.formando #quem,#jogo.formando #leilao>.linha{display:none}
+#jogo.formando #contador,#jogo.formando #timer,#jogo.formando #vitrine,#jogo.formando #personagem,#jogo.formando #grupo,#jogo.formando #minhasMoedas,#jogo.formando #quem,#jogo.formando #leilao>.linha{display:none}
 @media(max-width:900px){#jogo.formando{grid-template-columns:1fr}#jogo.formando #caixaEquipe,#jogo.formando #centro,#jogo.formando #direita{grid-column:1;grid-row:auto}}
 @media(max-width:600px){#vitrine{grid-template-columns:1fr 1fr}}
 /* sinergia e mapas */
@@ -406,6 +406,36 @@ input,select,#sala input:not([type=checkbox]),#sala select,.face input,.face sel
 .dica span,#aviso:not(:empty){background:#000;color:#fff;border-color:var(--linha)}
 #niveis label{border-color:var(--linha)}
 #compartilhar textarea{background:#000;color:#fff;border-color:var(--linha)}
+#equipeLinha{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px}
+#equipeLinha .formacao{align-items:center}
+#anel svg{display:block;width:84px;height:84px;margin-bottom:8px}
+#jogo.formando #anel svg{width:130px;height:130px}
+#anel .aro{fill:#111113;stroke:var(--linha);stroke-width:4}
+#anel .apagada{fill:#222226;stroke:#4a4a50;stroke-width:2}
+.vaga{display:flex;flex-direction:column;align-items:center;width:56px}
+.grp{font-size:9px;line-height:1.1;font-weight:800;margin-top:6px;text-align:center}
+#jogo.formando .vaga{width:clamp(74px,11vw,140px)}
+#jogo.formando .grp{font-size:clamp(11px,1.2vw,15px)}
+#sinergia{color:#fff}
+em.bvida,em.bdano{font-style:normal;font-weight:800}
+em.bvida{color:#4ade80}em.bdano{color:#ff9f1c}
+#ajuda{font-size:12px;margin-bottom:8px;text-align:left}
+#ajuda summary{text-align:center}
+#ajuda h4{margin:10px 0 4px;font-family:var(--hq);font-weight:400;font-size:17px;letter-spacing:1px;color:#ffd23f}
+#ajuda ul{list-style:none;margin:0;padding:0}
+#ajuda li{display:flex;flex-direction:column;padding:4px 0;border-bottom:1px solid var(--linha);font-weight:800}
+#ajuda li span{font-weight:400;opacity:.9}
+#ajuda .sin li{flex-direction:row;justify-content:space-between;gap:8px}
+#ajuda .sin li span{text-align:right;opacity:1}
+#minhasMoedas{display:none}
+@media(max-width:900px){#minhasMoedas:not(:empty){display:inline-block;margin:0 0 8px;padding:4px 14px;background:#111113;border:3px solid #ffd23f;border-radius:6px;font-weight:700}
+  #minhasMoedas b{font-family:var(--hq);font-weight:400;font-size:24px;letter-spacing:1px;color:#ffd23f}}
+/* celular: o octógono fica quadrado (sem esticar) e as setas passam por cima das bordas */
+@media(max-width:600px){#joia{position:relative;gap:0}
+  #pedra{width:min(400px,calc(100vw - 32px));min-height:0;aspect-ratio:1}
+  #joia .seta{position:absolute;top:50%;margin-top:-18px;z-index:3;width:36px;height:36px;font-size:18px}
+  #joiaAntes{left:-2px}#joiaDepois{right:-2px}
+  .face{width:66%;gap:8px}.face h3{font-size:21px}.face input,.face select{font-size:16px}.face button{font-size:16px}#lobby .face #ola:empty{display:none}}
 </style>
 </head>
 <body>
@@ -436,12 +466,10 @@ input,select,#sala input:not([type=checkbox]),#sala select,.face input,.face sel
       <section class="face esconde">
         <h3>🔑 Entrar numa sala</h3>
         <input id="codigo" placeholder="Cole o código" maxlength="5"><button id="entrar">Entrar</button>
-        <p>Peça o código para quem criou a sala.</p>
       </section>
       <section class="face esconde">
         <h3>📺 Mesma tela</h3>
         <select id="qtd" aria-label="Quantidade de jogadores" title="Quantidade de jogadores"></select><button id="local">Jogar localmente</button>
-        <p>Para jogar com transmissão de tela.</p>
       </section>
     </div>
     <button type="button" class="seta" id="joiaDepois" aria-label="Próxima joia">❯</button>
@@ -475,17 +503,17 @@ input,select,#sala input:not([type=checkbox]),#sala select,.face input,.face sel
     <div class="box"><h3 id="tituloLista">Na sala</h3><div id="listaSala"></div></div>
   </div>
   <div id="jogo">
-    <div class="box" id="caixaEquipe"><h2 id="tituloForm">Ajustem as formações</h2><h3 id="donoTime">Sua equipe</h3><div id="time"></div>
+    <div class="box" id="caixaEquipe"><h2 id="tituloForm">Ajustem as formações</h2><h3 id="donoTime">Sua equipe</h3><div id="equipeLinha"><div id="time"></div><div id="anel"></div></div>
       <div id="avisoPos"></div>
       <div id="sinergia"></div>
-      <details style="font-size:12px;margin-bottom:8px"><summary>Classes, posições e sinergias</summary><div id="ajudaClasses"></div><div>✨ Sinergias por grupo: 3 ou mais do mesmo: +5% de vida para eles. 6 iguais: +10% de vida e +5% de dano. 3 + 3: +10% de vida. 4 + 2: +5% de dano. 5 + 1: +5% de vida e de dano. Todos diferentes: +7% de vida e +3% de dano.<br>🗺️ O mapa é escolhido pelos jogadores; entre dois jogadores, um dos dois é sorteado.</div></details>
+      <details id="ajuda"><summary>Classes, traits e sinergias</summary><h4>Classes</h4><ul class=""><li>🥊 Brawler<span>Frente. <em class="bvida">+10% de vida</em>, resiste a Sorcerer</span></li><li>🗡️ Assassin<span>Pontas. Ataca atrás e acerta quem tem Esquivo</span></li><li>🔮 Sorcerer<span>Atrás. <em class="bdano">Mais dano</em> em vida cheia ou imobilizado</span></li><li>🃏 Jester<span>Qualquer lugar. Copia a classe da posição</span></li></ul><h4>Golpe final</h4><ul class=""><li>💫 Nocauteador<span>3 pts · <em class="bdano">+20% de dano</em></span></li><li>💀 Executor<span>4 pts · <em class="bdano">+10% de dano</em></span></li><li>☄️ Destruidor<span>5 pts</span></li></ul><h4>Traits</h4><ul class=""><li>⛓️ Imobilizador<span>Imobiliza muito mais</span></li><li>💨 Esquivo<span>Desvia 60% das vezes</span></li><li>🎯 Oportunista<span>Mira em alvos vulneráveis</span></li><li>🔥 Vingativo<span>Revida e nunca erra</span></li><li>🐺 Lobo Solitário<span>Iguala o nível da equipe. Último de pé: <em class="bvida">cura 25%</em> e <em class="bdano">+15% de dano</em></span></li></ul><h4>✨ Sinergias</h4><ul class="sin"><li>3 do mesmo grupo<span><em class="bvida">+5% vida</em></span></li><li>3 + 3<span><em class="bvida">+10% vida</em></span></li><li>4 + 2<span><em class="bdano">+5% dano</em> · <em class="bvida">+5% vida nos 4</em></span></li><li>5 + 1<span><em class="bvida">+5% vida</em> · <em class="bdano">+5% dano</em></span></li><li>6 iguais<span><em class="bvida">+10% vida</em> · <em class="bdano">+5% dano</em></span></li><li>Todos diferentes<span><em class="bvida">+7% vida</em> · <em class="bdano">+3% dano</em></span></li></ul></details>
       <div style="margin-bottom:4px">Formação</div>
       <div class="linha"><select id="formacao" aria-label="Formação"><option>3-3</option><option>2-4</option><option>4-2</option></select>
       <button class="dica" type="button" aria-label="Dica">!<span>A linha de trás é atacada com menos frequência que a da frente</span></button></div>
       <div style="margin:10px 0 4px">Capitão 👑</div>
       <div class="linha"><select id="capitao" aria-label="Capitão" style="max-width:200px"></select>
-      <button class="dica" type="button" aria-label="Dica do capitão">!<span>O capitão dá um bônus à equipe. Se for morto ou destruído, o adversário ganha +2 pontos</span></button></div></div>
-    <div id="caixaMapa" class="box esconde"><h3>Escolha seu mapa 🗺️</h3><div id="avisoMapa" style="font-size:13px"></div><div id="previaMapa"></div><div id="mapas"></div></div>
+      <button class="dica" type="button" aria-label="Dica do capitão">!<span>O capitão dá um bônus à equipe. Se for eliminado, o adversário ganha +2 pontos</span></button></div></div>
+    <div id="caixaMapa" class="box esconde"><h3>Escolha seu mapa 🗺️</h3><div id="previaMapa"></div><div id="mapas"></div></div>
     <div id="caixaChave" class="box esconde"><h3>Chave do torneio</h3><div id="chave"></div></div>
     <div id="centro" class="box">
       <div id="leilao">
@@ -500,7 +528,8 @@ input,select,#sala input:not([type=checkbox]),#sala select,.face input,.face sel
         <div id="meuLance"></div>
         <div id="grupo"></div>
         <div id="bloqueio" class="esconde"></div>
-        <div class="linha" style="justify-content:center"><button id="mais1">+1</button><button id="mais5">+5</button><input id="custom" type="number" min="1" max="100" placeholder="Valor" style="width:90px"><button id="darValor">Dar lance</button><button id="passar">Passar ⏭</button></div>
+        <div id="minhasMoedas"></div>
+        <div class="linha" style="justify-content:center"><button id="mais1">+1</button><button id="mais5">+5</button><input id="custom" type="number" min="1" max="100" placeholder="Valor" style="width:96px;padding-left:6px;padding-right:6px;text-align:center"><button id="darValor">Dar lance</button><button id="passar">Passar ⏭</button></div>
         <div id="quem" style="margin-top:8px;font-size:13px"></div>
         <div id="log"></div>
       </div>
@@ -1020,6 +1049,20 @@ function sinergias(time){
   return {de,texto};
 }
 const textoSinergia = time => sinergias(time).texto;
+// vida em verde, dano em laranja
+const colorir = t => esc(t).replace(/\+\d+% vida/g,'<em class="bvida">$&</em>').replace(/\+\d+% (de )?dano/g,'<em class="bdano">$&</em>');
+const corGrupo = g => g==="Sem grupo" ? "#fff" : CORES_GRUPO[g] || "#fff";
+// círculo com 6 luzes: cada personagem acende uma com a cor do grupo (iguais ficam juntas)
+function anelGrupos(time){
+  const grupos = time.filter(Boolean).map(p=>p.grupo), n = contar(time,"grupo");
+  grupos.sort((a,b)=>n[b]-n[a] || a.localeCompare(b));
+  const luzes = [0,1,2,3,4,5].map(i=>{
+    const a = (i*60-90)*Math.PI/180, x = (50+31*Math.cos(a)).toFixed(1), y = (50+31*Math.sin(a)).toFixed(1), g = grupos[i];
+    return g ? `<circle cx="${x}" cy="${y}" r="12" fill="${corGrupo(g)}" style="filter:drop-shadow(0 0 4px ${corGrupo(g)})"><title>${esc(g)}</title></circle>`
+      : `<circle cx="${x}" cy="${y}" r="12" class="apagada"/>`;
+  }).join("");
+  return `<svg viewBox="0 0 100 100" role="img" aria-label="Grupos da equipe: ${esc(grupos.join(", ")||"nenhum")}"><circle class="aro" cx="50" cy="50" r="47"/>${luzes}</svg>`;
+}
 function mapasDoModo(modo,cfg){
   const unis = modo==="mix" ? ["marvel","dc"] : [modo];
   const l = unis.flatMap(u=>Object.keys(GRUPOS[u]));
@@ -1525,7 +1568,6 @@ function desenharMapas(eu){
   $("mapas").dataset.de = marca;
   const sel = eu.mapa;
   const imagem = g => `<img src="${arquivoMapa(g)}" alt="" onerror="this.remove()">`;
-  $("avisoMapa").textContent = "Contra um bot vale o seu mapa. Contra outro jogador, o jogo sorteia entre os dois escolhidos.";
   $("previaMapa").innerHTML = (sel?imagem(sel):"")+`<span>${sel?esc(tituloMapa(sel)):"🎲 Aleatório"}</span>`;
   $("mapas").innerHTML = [null,...lista].map(g=>`<button type="button" class="mapa ${(sel&&g?tituloMapa(sel)===tituloMapa(g):sel===g)?"ativo":""}" data-m="${g===null?"":esc(g)}"><span class="foto">${g?imagem(g):""}</span>${g?esc(tituloMapa(g)):"🎲 Aleatório"}</button>`).join("");
 }
@@ -1678,7 +1720,7 @@ function montarLuta(c){
     // a linha de frente fica perto do centro
     return `<div class="equipe e${s}"><div class="lado">${s===0?col(false)+col(true):col(true)+col(false)}</div></div>`;
   }).join("");
-  $("placar").innerHTML = c.nomes.map((n,s)=>`<div class="e${s}"><span>${esc(n)}</span><b>0</b>${c.sin[s]?"<small>✨ "+esc(c.sin[s])+"</small>":""}</div>`).join("");
+  $("placar").innerHTML = c.nomes.map((n,s)=>`<div class="e${s}"><span>${esc(n)}</span><b>0</b>${c.sin[s]?"<small>✨ "+colorir(c.sin[s])+"</small>":""}</div>`).join("");
   aplicarMapa(c.mapa);
   $("barras").innerHTML = c.ficha.map((time,s)=>`<div class="equipe e${s}"><div class="vidas">${time.map((u,i)=>`<div class="vida" data-v="${s}-${i}"><i style="width:100%"></i><span>${u.c?"👑 ":""}${esc(u.n)}</span><em></em></div>`).join("")}</div></div>`).join("");
   cron = {fim:Date.now()+1500+c.dur*1000, parado:0, extra:false, dur:c.dur};
@@ -1957,9 +1999,9 @@ function desenhar(){
   $("donoTime").textContent = "Equipe de "+eu.nome;
   const frente = +eu.form[0];
   const slot = i => { const p=eu.time[i];
-    if(!p) return `<div class="slot" data-i="${i}">vazio</div>`;
+    if(!p) return `<div class="vaga"><div class="slot" data-i="${i}">vazio</div></div>`;
     const fora = !cabe(p.cls,i,frente);
-    return `<div class="slot cheio ${sel===i?"sel":""} ${fora?"errado":""}" data-i="${i}" title="${CLASSES[p.cls][1]} · ${TRAITS[p.tr][1]} · ${TRAITS[p.sub][1]} · ${esc(p.grupo)}${fora?" · fora de posição":""}">${CLASSES[p.cls][0]}${p.nome===eu.cap?"👑":""}${fora?"⚠️":""}<br>${esc(p.nome)}<small>${CLASSES[p.cls][1]}<br>${TRAITS[p.tr][0]} ${TRAITS[p.tr][1]}<br>${TRAITS[p.sub][0]} ${TRAITS[p.sub][1]}</small></div>`; };
+    return `<div class="vaga"><div class="slot cheio ${sel===i?"sel":""} ${fora?"errado":""}" data-i="${i}" title="${CLASSES[p.cls][1]} · ${TRAITS[p.tr][1]} · ${TRAITS[p.sub][1]} · ${esc(p.grupo)}${fora?" · fora de posição":""}">${CLASSES[p.cls][0]}${p.nome===eu.cap?"👑":""}${fora?"⚠️":""}<br>${esc(p.nome)}<small>${CLASSES[p.cls][1]}<br>${TRAITS[p.tr][0]} ${TRAITS[p.tr][1]}<br>${TRAITS[p.sub][0]} ${TRAITS[p.sub][1]}</small></div><span class="grp" style="color:${corGrupo(p.grupo)}">${esc(p.grupo)}</span></div>`; };
   $("time").innerHTML = `<div class="formacao"><small>Frente</small><div class="fileira">${[0,1,2,3,4,5].slice(0,frente).map(slot).join("")}</div><small>Trás</small><div class="fileira">${[0,1,2,3,4,5].slice(frente).map(slot).join("")}</div></div>`;
   $("formacao").value = eu.form;
   for(const o of $("formacao").options) o.disabled = o.value!==eu.form && !serve(eu.time,+o.value[0]);
@@ -1973,7 +2015,8 @@ function desenhar(){
   cx.disabled = !meus.length || V.fase==="fim";
 
   const sin = textoSinergia(eu.time);
-  $("sinergia").textContent = sin ? "✨ "+sin : "";
+  $("sinergia").innerHTML = sin ? "✨ "+colorir(sin) : "";
+  $("anel").innerHTML = anelGrupos(eu.time);
   desenharMapas(eu);
 
   $("lista").innerHTML = V.jogadores.map(j=>`<div class="jog ${V.fase==="leilao"&&(j.time.filter(Boolean).length>=6||V.passou.includes(j.id))?"apagado":""} ${V.lider===j.id?"lider":""} ${ehLocal&&ativo===j.id?"ativo":""}" data-id="${j.id}"><b class="${j.time.filter(Boolean).length>=6?"completo":V.passou.includes(j.id)?"passou":""}">${esc(j.nome)}</b> · 💰${j.moedas} · ${j.time.filter(Boolean).length}/6 ${V.passou.includes(j.id)?"⏭":""} ${antes&&!ehLocal&&!j.bot&&j.pronto?"✔ pronto":""} ${j.on?"":"(caiu)"}<small>${j.time.filter(Boolean).map(p=>esc(p.nome)).join(", ")}</small></div>`).join("");
@@ -2002,6 +2045,7 @@ function desenhar(){
   $("grupo").textContent = at ? at.grupo : "";
   $("grupo").style.color = at ? CORES_GRUPO[at.grupo] : "";
   $("quem").textContent = ehLocal ? "Lance por: "+eu.nome : "";
+  $("minhasMoedas").innerHTML = V.fase==="leilao" ? `${ehLocal?esc(eu.nome)+":":"Suas moedas:"} <b>💰 ${eu.moedas}</b> · ${eu.time.filter(Boolean).length}/6` : "";
   const cheia = eu.time.filter(Boolean).length>=6;
   const bloqueado = V.fase==="leilao" && V.atual && !cheia && !aceita(eu,V.atual);
   const livre = V.fase==="leilao" && V.lider!==eu.id && !V.passou.includes(eu.id) && !cheia && !bloqueado && eu.moedas>0;
@@ -2058,7 +2102,6 @@ $("reconectar").onclick = () => { tentativas=0; conectar(codSala); };
 $("niveis").onchange = e => alternarNivel(+e.target.value,e.target.checked);
 $("grupos").onchange = e => alternarGrupo(e.target.dataset.g,e.target.checked);
 $("grupos").onclick = e => { const b = e.target.closest("button[data-todos]"); if(b) ativarTodos(b.dataset.todos,!!b.dataset.liga); };
-$("ajudaClasses").innerHTML = [...Object.values(CLASSES),...Object.values(TRAITS)].map(c=>`<p>${c[0]} <b>${c[1]}</b>: ${c[2]}.</p>`).join("");
 $("modos").onclick = e => {
   const b=e.target.closest("button"); if(!b) return;
   ajustar("modo",b.dataset.m);
