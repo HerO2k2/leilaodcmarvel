@@ -436,6 +436,39 @@ em.bvida{color:#4ade80}em.bdano{color:#ff9f1c}
   #joia .seta{position:absolute;top:50%;margin-top:-18px;z-index:3;width:36px;height:36px;font-size:18px}
   #joiaAntes{left:-2px}#joiaDepois{right:-2px}
   .face{width:66%;gap:8px}.face h3{font-size:21px}.face input,.face select{font-size:16px}.face button{font-size:16px}#lobby .face #ola:empty{display:none}}
+/* vagas da formação em cinza, para separar do fundo preto */
+.slot,.slot.cheio,#jogo.formando .slot{background:var(--rolagem)}
+#jogo.formando .slot small{opacity:1}
+/* círculos da arena: achatam e esticam, cada um no seu tempo */
+#quadro .lutador .bola{transform-origin:50% 100%;animation:mole var(--t,1.5s) ease-in-out var(--d,0s) infinite}
+#quadro .lutador.fora .bola{animation:none;transform-origin:50% 50%}
+#quadro .lutador.preso .bola{animation:none}
+@keyframes mole{0%,100%{scale:1.07 .93}50%{scale:.95 1.06}}
+/* cenas dos mapas */
+#quadro{isolation:isolate}
+#quadro .cena{position:absolute;inset:0;overflow:hidden;z-index:-1;pointer-events:none}
+.palco{position:absolute;left:50%;top:50%;translate:-50% -50%;container-type:size}
+.palco i{position:absolute;display:block}
+.palco .vivo{inset:0;background-size:100% 100%}
+.vivo.respira{animation:respira 2.6s ease-in-out infinite}
+@keyframes respira{0%,100%{scale:1 1}50%{scale:1.018 1.045}}
+.vivo.voa{animation:voa 1.1s ease-in-out infinite}
+@keyframes voa{0%,100%{scale:1 1;translate:0 0}50%{scale:1.04 1.18;translate:0 -.7%}}
+.vivo.gira{animation:gira 7s linear infinite}
+@keyframes gira{to{rotate:360deg}}
+.luz{aspect-ratio:1;border-radius:50%;translate:-50% -50%;mix-blend-mode:screen;background:radial-gradient(circle,var(--cor),transparent 68%)}
+.luz.fogo{animation:fogo .8s ease-in-out infinite alternate}
+@keyframes fogo{from{opacity:.15;scale:.85}to{opacity:.55;scale:1.12}}
+.luz.pulsa{animation:pulsa 2.4s ease-in-out infinite}
+@keyframes pulsa{0%,100%{opacity:.08}50%{opacity:.5}}
+.luz.raio{opacity:0;animation:raio 5s linear infinite}
+@keyframes raio{0%,86%,91%,96%,100%{opacity:0}88%{opacity:.8}93%{opacity:.55}}
+.brasa{width:.55cqw;aspect-ratio:1;border-radius:50%;background:var(--cor);box-shadow:0 0 .6cqw var(--cor);animation:sobe 2s ease-out infinite}
+@keyframes sobe{0%{translate:0 0;opacity:0}15%{opacity:1}100%{translate:var(--dx) -8cqw;opacity:0}}
+.fumaca{width:6cqw;aspect-ratio:1;border-radius:50%;translate:-50% -50%;background:radial-gradient(circle,rgba(225,215,215,.75),transparent 70%);animation:fumaca 6.6s linear infinite}
+@keyframes fumaca{0%{transform:translate(0,0) scale(.3);opacity:0}20%{opacity:.8}100%{transform:translate(var(--dx),-9cqw) scale(1.6);opacity:0}}
+.risco-luz{width:7cqw;height:.28cqw;margin-top:-.14cqw;transform-origin:0 50%;border-radius:1cqw;background:linear-gradient(90deg,transparent,var(--cor));mix-blend-mode:screen;animation:dispara 1s ease-in infinite}
+@keyframes dispara{0%{transform:rotate(var(--a)) translateX(3cqw) scaleX(.2);opacity:0}25%{opacity:1}100%{transform:rotate(var(--a)) translateX(52cqw) scaleX(1.6);opacity:0}}
 </style>
 </head>
 <body>
@@ -1549,7 +1582,51 @@ const tituloMapa = g => TITULO_MAPA[g]||g;
 // imagem em img/maps/ com o nome do mapa (ex.: mansao-xavier.jpg)
 const arquivoMapa = g => "img/maps/"+slug(tituloMapa(g).replace("'",""))+".jpg";
 let vezMapa = 0;
-function limparMapa(){ vezMapa++; $("quadro").classList.remove("commapa"); $("quadro").style.backgroundImage = ""; $("mapaNome").textContent = ""; }
+function limparMapa(){ vezMapa++; $("quadro").classList.remove("commapa"); $("quadro").style.backgroundImage = ""; $("mapaNome").textContent = ""; $("quadro").querySelector(".cena")?.remove(); }
+// animações por cima da imagem; posições em % do mapa (16:9)
+//   vivos: recorte da própria imagem que se mexe [x, y, raio x, raio y, tipo]
+//   luzes: brilho piscando [x, y, tamanho, cor, tipo]   brasas/fumaca: partículas [x, y]
+const CENAS = {
+  "latveria":{
+    vivos:[[50,38.8,5.6,11.5,"respira"]],
+    luzes:[[7.9,73,11,"#46ff7a"],[91.7,73,11,"#46ff7a"],[38.7,43,7,"#46ff7a"],[61.3,43,7,"#46ff7a"],
+      [72,38,8,"#46ff7a","pulsa"],[77.3,38,8,"#46ff7a","pulsa"],[24.2,40,9,"#46ff7a","pulsa"],
+      [33.5,19,14,"#bfe0ff","raio"],[62.5,21,14,"#bfe0ff","raio"]],
+    brasas:[[7.9,72,"#7dff9c"],[91.7,72,"#7dff9c"],[38.7,42,"#7dff9c"],[61.3,42,"#7dff9c"]]},
+  "terra-selvagem":{
+    vivos:[[34.6,35.2,8,9,"respira"],[65,31.5,5.6,10.5,"respira"],[40.6,9.8,4.8,5.6,"voa"],[65,11.6,2.4,3.2,"voa"]],
+    luzes:[[4.8,72,10,"#ffa527"],[10.7,73,7,"#ffa527"],[34,43,8,"#ffa527"],[66.2,43,8,"#ffa527"],[89.2,75,7,"#ffa527"],[95.4,72,10,"#ffa527"]],
+    brasas:[[4.8,71,"#ffc14d"],[34,42,"#ffc14d"],[66.2,42,"#ffc14d"],[95.4,71,"#ffc14d"]],
+    fumaca:[[58,8]]},
+  "forca-de-aceleracao":{
+    vivos:[[50.8,29.6,7,12.4,"gira"]],
+    luzes:[[50,69,30,"#ffd23f","pulsa"],[50.8,29.6,18,"#ffffff","pulsa"],[9,30,28,"#4fb8ff","raio"],[89,32,28,"#ff5a36","raio"],[27,80,22,"#6fd0ff","raio"],[76,80,22,"#ff8a3d","raio"]],
+    riscos:[50.8,29.6]}
+};
+const sorteio = (a,b) => (a+Math.random()*(b-a)).toFixed(2);
+function criarCena(nome,src){
+  const c = CENAS[nome], q = $("quadro");
+  if(!c || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const cena = document.createElement("div"), palco = document.createElement("div");
+  cena.className = "cena"; cena.setAttribute("aria-hidden","true"); palco.className = "palco";
+  const item = (classe,css) => `<i class="${classe}" style="${css}"></i>`;
+  let html = c.vivos.map(([x,y,rx,ry,tipo])=>{
+    const mascara = `radial-gradient(${rx}% ${ry}% at ${x}% ${y}%,#000 68%,transparent 100%)`;
+    return item("vivo "+tipo,`background-image:url('${src}');-webkit-mask-image:${mascara};mask-image:${mascara};transform-origin:${x}% ${tipo==="respira"?y+ry*.8:y}%;animation-delay:-${sorteio(0,3)}s`);
+  }).join("");
+  html += c.luzes.map(([x,y,t,cor,tipo])=>item("luz "+(tipo||"fogo"),`left:${x}%;top:${y}%;width:${t}%;--cor:${cor};animation-delay:-${sorteio(0,6)}s${tipo?"":`;animation-duration:${sorteio(.5,1.1)}s`}`)).join("");
+  for(const [x,y,cor] of c.brasas||[]) for(let k=0;k<6;k++)
+    html += item("brasa",`left:${x}%;top:${y}%;--cor:${cor};--dx:${sorteio(-2.5,2.5)}cqw;animation-duration:${sorteio(1.2,2.8)}s;animation-delay:-${sorteio(0,3)}s`);
+  for(const [x,y] of c.fumaca||[]) for(let k=0;k<6;k++)
+    html += item("fumaca",`left:${x}%;top:${y}%;--dx:${sorteio(1,6)}cqw;animation-delay:-${k*1.1}s`);
+  if(c.riscos) for(let k=0;k<44;k++)
+    html += item("risco-luz",`left:${c.riscos[0]}%;top:${c.riscos[1]}%;--a:${sorteio(0,360)}deg;--cor:${["#8fd8ff","#ffffff","#ffd23f","#ff7a59"][k%4]};animation-duration:${sorteio(.6,1.6)}s;animation-delay:-${sorteio(0,2)}s`);
+  palco.innerHTML = html; cena.appendChild(palco); q.prepend(cena);
+  // o palco cobre o quadro do mesmo jeito que a imagem de fundo (cover)
+  const ajustar = () => { const k = Math.max(cena.clientWidth/16,cena.clientHeight/9); palco.style.width = 16*k+"px"; palco.style.height = 9*k+"px"; };
+  ajustar();
+  if(window.ResizeObserver) new ResizeObserver(ajustar).observe(cena);
+}
 function aplicarMapa(m){
   limparMapa();
   const vez = vezMapa;
@@ -1557,6 +1634,7 @@ function aplicarMapa(m){
   acharImagem("m:"+m.g,[arquivoMapa(m.g)]).then(src=>{
     if(!src || vez!==vezMapa) return;
     $("quadro").style.backgroundImage = `url("${src}")`; $("quadro").classList.add("commapa");
+    criarCena(slug(tituloMapa(m.g).replace("'","")),src);
   });
 }
 function desenharMapas(eu){
@@ -1716,7 +1794,7 @@ function montarLuta(c){
     const col = frente => `<div class="col">${time.map((u,i)=>[u,i]).filter(([u])=>u.f===frente).map(([u,i],k,fila)=>{
       // cada fileira desce em diagonal, acompanhando a perspectiva do piso (x, y = onde ficam os pés, em %)
       const y = 71+(k-(fila.length-1)/2)*10.7, x = (frente?35.5:14.5)+(71-y)*.375;
-      return `<div class="lutador" style="left:${s?100-x:x}%;top:${y}%" data-l="${s}-${i}"><div class="bola">${u.k?CLASSES[u.k][0]+"<br>":""}${esc(u.n)}${u.t?`<span class="tr">${TRAITS[u.t][0]}${TRAITS[u.u][0]}</span>`:""}</div>${u.c?'<b class="coroa">👑</b>':""}</div>`;}).join("")}</div>`;
+      return `<div class="lutador" style="left:${s?100-x:x}%;top:${y}%;--t:${(1.1+Math.random()*.9).toFixed(2)}s;--d:-${(Math.random()*3).toFixed(2)}s" data-l="${s}-${i}"><div class="bola">${u.k?CLASSES[u.k][0]+"<br>":""}${esc(u.n)}${u.t?`<span class="tr">${TRAITS[u.t][0]}${TRAITS[u.u][0]}</span>`:""}</div>${u.c?'<b class="coroa">👑</b>':""}</div>`;}).join("")}</div>`;
     // a linha de frente fica perto do centro
     return `<div class="equipe e${s}"><div class="lado">${s===0?col(false)+col(true):col(true)+col(false)}</div></div>`;
   }).join("");
