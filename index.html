@@ -272,17 +272,6 @@ body.variantes .box{background:linear-gradient(90deg,#122f86,#1b1030 50%,#8a1424
 #pontosJoia button.ativo{opacity:1;outline:3px solid #fff}
 @media(max-width:500px){#joia{gap:6px}.seta{width:36px;height:36px;font-size:18px}#pedra{width:calc(100vw - 134px)}.face{width:76%}
   .face input,.face select{font-size:17px}.face button{font-size:19px}.face h3{font-size:26px}}
-/* personagens nos cantos da sala */
-.enfeite{position:fixed;bottom:0;z-index:-1;pointer-events:none;display:flex;align-items:flex-end;justify-content:center;height:62vh;overflow:hidden}
-.enfeite.esq{left:8px;width:270px}.enfeite.dir{right:8px;width:310px}
-.enfeite div{width:100%;height:100%;display:flex;align-items:flex-end;justify-content:center;animation:sobe .85s cubic-bezier(.2,.8,.25,1) both}
-.enfeite img{max-width:100%;max-height:100%;-webkit-mask-image:linear-gradient(transparent,#000 12%),linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(transparent,#000 12%),linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-composite:intersect}
-.enfeite img.virar{transform:scaleX(-1)}
-@keyframes sobe{from{transform:translateY(100%);opacity:0}}
-@media(max-width:900px){.enfeite{display:none}}
-#telaToda{position:fixed;inset:0;z-index:-1;pointer-events:none;background-size:cover;background-position:center;animation:surgeTela .8s both}
-@keyframes surgeTela{from{opacity:0}}
-@media(prefers-reduced-motion:reduce){#pedra,.enfeite div,#telaToda{animation:none!important}}
 /* quadro de combate na proporção dos mapas (1672x941) */
 #quadro .equipe{display:flex;flex-direction:column}
 #quadro .lado{flex:1}
@@ -311,6 +300,66 @@ body.variantes .box{background:linear-gradient(90deg,#122f86,#1b1030 50%,#8a1424
 #lobby #ola:not(:empty){color:#fff;font-family:var(--hq);font-size:19px;letter-spacing:1px;text-shadow:2px 2px 0 #000}
 #aviso:not(:empty){display:inline-block;background:#fff;color:#000;border:4px solid #000;box-shadow:5px 5px 0 #000;padding:6px 14px;font-family:var(--hq);font-size:20px;font-weight:400;letter-spacing:1px}
 .todos{font-size:12px;padding:3px 9px;margin-left:6px;text-transform:none;letter-spacing:0}
+/* ===== tema HQ no jogo inteiro: cores chapadas, retículas, contorno preto e sombra dura ===== */
+body{--c1:#5b2482;--c2:#b9358f;font-family:system-ui,sans-serif;background:var(--c1)}
+body.marvel{--c1:#8f1622;--c2:#c8202f;--painel:#2b0a08}
+body.dc{--c1:#12408f;--c2:#1462d6}
+body.variantes{--c1:#1462d6;--c2:#d31f2e;--bg:#1462d6}
+body::before{content:"";position:fixed;inset:0;z-index:-3;background:radial-gradient(circle,rgba(0,0,0,.34) 36%,transparent 40%) 0 0/15px 15px,linear-gradient(104deg,var(--c1) 0 50%,var(--c2) 50%)}
+.box,body.variantes .box{background:radial-gradient(circle,rgba(255,255,255,.07) 22%,transparent 26%) 0 0/10px 10px,var(--painel);border:4px solid #000;border-radius:6px;box-shadow:7px 7px 0 #000}
+h2,h3,#personagem,#tituloForm,#modoEscolhido,#codigoSala,.ficha b,.jog b,.fase,#timer,#cron,#placar span,#placar b,.campeao b,.degrau b,#festa h2,#festa h3,summary,#contagemInicio,#meuLance,#lider,#valor{font-family:var(--hq);font-weight:400;letter-spacing:1.5px}
+h2,h3,#personagem,#timer,#cron,#modoEscolhido,#codigoSala{color:#fff;-webkit-text-stroke:5px #000;paint-order:stroke fill}
+h2{font-size:30px}h3{font-size:23px}
+#personagem{font-size:36px}#timer{font-size:64px;line-height:1.05}#modoEscolhido{font-size:30px}#codigoSala{font-size:32px}
+#timer.fim{color:#ffd23f}
+input,select,button{border:3px solid #000;border-radius:4px;box-shadow:3px 3px 0 #000}
+input,select{background:#fff;color:#000;font-weight:700}
+input[type=checkbox]{box-shadow:none}
+button{font-family:var(--hq);font-weight:400;font-size:18px;letter-spacing:1.2px;text-shadow:1.5px 1.5px 0 #000;border-color:#000}
+button:not(:disabled):hover{filter:brightness(1.15)}
+button:not(:disabled):active{box-shadow:0 0 0 #000;translate:3px 3px}
+button.dica{font-size:13px;border:2px solid #000;box-shadow:2px 2px 0 #000}
+.dica span{border:3px solid #000;background:#fff;color:#000;text-shadow:none;font-family:system-ui,sans-serif;letter-spacing:0;box-shadow:4px 4px 0 #000}
+#ajustes #comecar{background:#ffcf1f;color:#fff;font-size:30px;border:4px solid #000;box-shadow:5px 5px 0 #000;-webkit-text-stroke:5px #000;paint-order:stroke fill}
+#modos button{border:4px solid #000;font-size:24px;box-shadow:4px 4px 0 #000}
+#modos button.ativo{border-color:#000;outline:4px solid #ffd23f;box-shadow:4px 4px 0 #000}
+#modos [data-m=dc]{background:#1462d6}#modos [data-m=marvel]{background:#c8202f}#modos [data-m=mix]{background:#8f35a8}
+#modos [data-m=variantes]{background:linear-gradient(104deg,#1462d6 50%,#c8202f 50%)}
+.todos{font-size:13px;padding:2px 8px;margin:0 0 4px 6px;background:#1f8f45}
+.todos.nenhum{background:#a3202c}
+#grupos h4{display:flex;flex-wrap:wrap;align-items:center}
+summary{font-size:18px}
+.jog{border:3px solid #000;border-radius:4px;background:rgba(0,0,0,.35);box-shadow:3px 3px 0 #000}
+.jog b{font-size:16px;font-family:var(--hq)}
+.jog.ativo{background:var(--botao)}
+.jog.lider{border-color:#000;outline:3px solid #ffd23f;box-shadow:3px 3px 0 #000}
+.ficha{border:3px solid #000;border-radius:4px;box-shadow:4px 4px 0 #000}
+.ficha b{font-size:18px}
+#foto{border:5px solid #000;border-radius:6px;box-shadow:8px 8px 0 #000;background:radial-gradient(circle,rgba(0,0,0,.35) 30%,transparent 34%) 0 0/12px 12px,var(--botao)}
+.slot{border:3px dashed rgba(255,255,255,.55);border-radius:4px}
+.slot.cheio{border:3px solid #000;box-shadow:3px 3px 0 #000}
+.slot.sel{border-color:#ffd23f;box-shadow:3px 3px 0 #000;outline:3px solid #ffd23f}
+.slot.errado{border-color:#ffcc33}
+.fase{border:4px solid #000;border-radius:4px;box-shadow:5px 5px 0 #000;font-size:26px;text-shadow:2px 2px 0 #000}
+#mapaNome{font-weight:700;text-shadow:1px 1px 0 #000}
+#quadro{border:5px solid #000;border-radius:4px;box-shadow:6px 6px 0 #000}
+.bola{border:3px solid #000;box-shadow:2px 2px 0 rgba(0,0,0,.6);text-shadow:1px 1px 0 #000}
+#placar div{border:3px solid #000;border-radius:4px;box-shadow:4px 4px 0 #000}
+#placar b{font-size:34px}
+#barras{border:4px solid #000;border-radius:4px}
+#valor.meu,#lider.meu{color:#ffd23f;text-shadow:2px 2px 0 #000}
+.campeao,.mvp,.degrau,.cartao,.destaques,#histBox,#previaMapa,.mapa .foto{border:3px solid #000;border-radius:4px;box-shadow:4px 4px 0 #000}
+.campeao{background:#ffcf1f}.mvp{background:#0b7285}
+.campeao b{font-size:34px}
+.cartao{border-left:8px solid var(--destaque)}
+.mapa{background:var(--botao)}
+.mapa.ativo{outline:4px solid #ffd23f}
+#festa{background:radial-gradient(circle,rgba(255,255,255,.12) 30%,transparent 34%) 0 0/16px 16px,rgba(10,4,16,.92)}
+#festa .taca{filter:drop-shadow(8px 8px 0 #000)}
+#festa h2{font-size:52px;color:#ffd23f}
+#festa h3{font-size:30px}
+#lobby button,#lobby input,#lobby select{text-shadow:none}
+#lobby .face h3{-webkit-text-stroke:6px #000}
 </style>
 </head>
 <body>
@@ -359,8 +408,6 @@ body.variantes .box{background:linear-gradient(90deg,#122f86,#1b1030 50%,#8a1424
   <div id="queda" class="box linha esconde"><span style="flex:1">A conexão com a sala caiu.</span><button id="reconectar">Reconectar</button></div>
   <div class="linha box" style="margin-bottom:12px"><span id="info" style="flex:1"></span><span id="contagemInicio" class="esconde"></span><button id="pronto">Pronto</button><button id="mata">Iniciar mata-mata</button><button id="voltar">Voltar à sala</button><button id="olhoTopo" title="Mostrar ou ocultar o código">👁️</button><button id="som" title="Som">🔊</button><button id="sair">Sair</button></div>
   <div id="salaEspera" class="esconde">
-    <div id="telaToda" class="esconde" aria-hidden="true"></div>
-    <div class="enfeite esq" aria-hidden="true"></div><div class="enfeite dir" aria-hidden="true"></div>
     <div class="box" id="painelCodigo">
       <small>Código da sala</small>
       <div class="linha" style="justify-content:center"><b id="codigoSala">•••••</b><button id="olho" title="Mostrar ou ocultar o código">👁️</button><button id="copiar" title="Copiar código">📋</button></div>
@@ -566,7 +613,8 @@ const FORM = ["3-3","2-4","4-2"];
 const VENCE = {"4-2":"3-3","3-3":"2-4","2-4":"4-2"};
 const NOMES_MODO = {mix:"MARVEL e DC",dc:"DC",marvel:"MARVEL",variantes:"VARIANTES"};
 
-// Imagens: pasta "img" ao lado da página. Ex.: "Senhor das Estrelas" -> img/senhor-das-estrelas.jpg
+// Imagens: img/marvel, img/dc, img/variantes e img/outros. Ex.: "Senhor das Estrelas" -> img/marvel/senhor-das-estrelas.jpg
+// Pode enviar em qualquer formato e tamanho para img/: o GitHub converte, reduz e guarda na pasta certa.
 const slug = n => n.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
@@ -723,11 +771,15 @@ function alternarGrupo(chave,ligado){
   }
   sincronizarBots();
 }
-// liga de uma vez todos os grupos de um ou mais universos
-function ativarTodos(alvo){
+// liga ou desliga de uma vez todos os grupos de um ou mais universos
+function ativarTodos(alvo,liga){
   if(!ehHost || G.fase!=="espera") return;
-  if(alvo==="outros") G.cfg.extra = Object.keys(GRUPOS.outros);
-  else G.cfg.off = G.cfg.off.filter(x=>!alvo.split(",").includes(x.split(":")[0]));
+  if(alvo==="outros") G.cfg.extra = liga ? Object.keys(GRUPOS.outros) : [];
+  else {
+    const unis = alvo.split(",");
+    G.cfg.off = G.cfg.off.filter(x=>!unis.includes(x.split(":")[0]));
+    if(!liga) for(const u of unis) G.cfg.off.push(...Object.keys(GRUPOS[u]).map(g=>u+":"+g));
+  }
   sincronizarBots();
 }
 function criarJogo(){
@@ -1381,21 +1433,25 @@ const carregar = src => new Promise(ok=>{ const i = new Image(); i.onload = ()=>
 function pintarCartaz(d,fotos,minhasFotos){
   const c = document.createElement("canvas"); c.width = 1200; c.height = d.minha ? 1190 : 675;
   const x = c.getContext("2d");
-  const fundo = x.createLinearGradient(0,0,1200,c.height);
-  const cores = {dc:["#0b1b55","#3a4bb0"],marvel:["#2a0805","#761423"],mix:["#2a0d38","#8a3585"],variantes:["#0d2a6b","#6b1020"]}[V.modo];
-  fundo.addColorStop(0,cores[0]); fundo.addColorStop(1,cores[1]);
-  x.fillStyle = fundo; x.fillRect(0,0,c.width,c.height);
+  const cores = {dc:["#12408f","#1462d6"],marvel:["#8f1622","#c8202f"],mix:["#5b2482","#b9358f"],variantes:["#1462d6","#d31f2e"]}[V.modo];
+  x.fillStyle = cores[0]; x.fillRect(0,0,c.width,c.height);
+  x.fillStyle = cores[1]; x.beginPath(); x.moveTo(680,0); x.lineTo(1200,0); x.lineTo(1200,c.height); x.lineTo(520,c.height); x.fill();
+  x.fillStyle = "rgba(0,0,0,.3)";
+  for(let y=0;y<c.height;y+=16) for(let px=(y/16%2)*8;px<1200;px+=16){ x.beginPath(); x.arc(px,y,3.5,0,7); x.fill(); }
   x.textAlign = "center";
-  const texto = (t,px,py,tam,cor="#fff",larg=1140) => { x.font = "800 "+tam+"px system-ui,sans-serif"; x.fillStyle = cor; x.fillText(t,px,py,larg); };
+  const texto = (t,px,py,tam,cor="#fff",larg=1140) => {
+    x.font = tam+"px Bangers, Anton, Impact, sans-serif"; x.lineJoin = "round"; x.lineWidth = Math.max(4,tam/6); x.strokeStyle = "#000";
+    x.strokeText(t,px,py,larg); x.fillStyle = cor; x.fillText(t,px,py,larg);
+  };
   const cartoes = (e,imgs,py) => e.time.forEach((p,i)=>{
     const L = 176, A = 300, px = 37+i*(L+14), eMvp = p.nome===e.mvp.nome;
-    x.fillStyle = "rgba(0,0,0,.55)"; x.fillRect(px,py,L,A+100);
+    x.fillStyle = "#000"; x.fillRect(px+8,py+8,L,A+100); x.fillStyle = "#1b1030"; x.fillRect(px,py,L,A+100);
     const f = imgs[i];
     if(f){ // recorta a foto para preencher o cartão
       const k = Math.max(L/f.width,A/f.height), w = L/k, h = A/k;
       x.drawImage(f,(f.width-w)/2,(f.height-h)*.25,w,h,px,py,L,A);
     } else texto(p.nome.split(/[ -]/).map(t=>t[0]).slice(0,2).join("").toUpperCase(),px+L/2,py+A/2+24,68,"rgba(255,255,255,.6)");
-    x.lineWidth = eMvp||p.cap ? 6 : 2; x.strokeStyle = p.cap ? "#ffd23f" : eMvp ? "#7dff6b" : "rgba(255,255,255,.4)";
+    x.lineWidth = eMvp||p.cap ? 7 : 5; x.strokeStyle = p.cap ? "#ffd23f" : eMvp ? "#7dff6b" : "#000";
     x.strokeRect(px,py,L,A+100);
     if(p.cap) texto("👑",px+L/2,py+14,40);
     texto(p.nome,px+L/2,py+A+34,20,"#fff",L-10);
@@ -1415,8 +1471,6 @@ function pintarCartaz(d,fotos,minhasFotos){
   }
   return c;
 }
-// arquivos que estão no GitHub com o nome um pouco diferente
-const ARQ_ALT = {"super-skrull":"super-skull","hulk-immortal":"immortal-hulk","kyle-rayner-lanterna-branca":"kyle-rayner-lanterna-branco"};
 const imagens = new Map();
 const pausa = ms => new Promise(ok=>setTimeout(ok,ms));
 // devolve o primeiro endereço que carregar; em falha de rede tenta mais duas vezes
@@ -1430,9 +1484,14 @@ function acharImagem(chave,lista){
   })());
   return imagens.get(chave);
 }
+// cada imagem fica em img/<pasta do universo>/; uma recém-enviada pode ainda estar solta em img/
+const PASTA = {};
+for(const u in PERSONAGENS) for(const linha of PERSONAGENS[u]) for(const t of linha.split(",").filter(Boolean)){
+  const [a,b] = t.split("=");
+  PASTA[b?a:slug(a)] ??= u;
+}
 function acharFoto(arq){
-  const nomes = [arq,ARQ_ALT[arq]].filter(Boolean);
-  return acharImagem("p:"+arq, ["jpg","png","jpeg","webp"].flatMap(e=>nomes.map(n=>"img/"+n+"."+e)));
+  return acharImagem("p:"+arq, ["img/"+PASTA[arq]+"/"+arq+".jpg", ...["jpg","png","jpeg","webp"].map(e=>"img/"+arq+"."+e)]);
 }
 const paraBlob = c => new Promise((ok,erro)=>{ try{ c.toBlob(b=>b?ok(b):erro(new Error("sem imagem")),"image/png"); }catch(e){ erro(e); } });
 async function prepararCompartilhar(){
@@ -1442,6 +1501,7 @@ async function prepararCompartilhar(){
   const d = dadosCampeao(), meu = cartaz = {de,texto:textoResumo(d)};
   mostra("compartilhar",true);
   meu.pronto = (async()=>{
+    try{ await document.fonts.load("40px Bangers"); }catch(e){} // sem a fonte, usa a reserva
     const fotosDe = e => Promise.all(e ? e.time.map(async p=>{ const src = await acharFoto(p.arq); return src ? carregar(src) : null; }) : []);
     const [fotos,minhas] = await Promise.all([fotosDe(d),fotosDe(d.minha)]);
     // aberto direto do computador (file://) o navegador bloqueia as fotos: refaz só com as iniciais
@@ -1697,8 +1757,6 @@ function desenhar(){
     : V.fase==="espera" ? "Sala de espera" : "Sala "+codigo+" · "+NOMES_MODO[V.modo];
   const espera = V.fase==="espera";
   mostra("salaEspera",espera); mostra("jogo",!espera);
-  if(!espera) modoEnfeite = null;
-  else if(V.modo!==modoEnfeite) enfeitar(V.modo);
   mostra("olhoTopo",!espera&&!ehLocal); mostra("painelCodigo",true);
   $("codigoSala").textContent = ehLocal ? "LOCAL" : codigo;
   mostra("olho",!ehLocal); mostra("copiar",!ehLocal);
@@ -1711,10 +1769,10 @@ function desenhar(){
   const marcados = JSON.stringify([V.modo,V.cfg.off,V.cfg.var,V.cfg.extra,V.cfg.nivel,ehHost]);
   if($("grupos").dataset.de!==marcados){
     $("grupos").dataset.de = marcados;
-    const botao = (alvo,texto) => ehHost ? `<button type="button" class="todos" data-todos="${alvo}">${texto}</button>` : "";
-    $("grupos").innerHTML = (V.modo==="mix" ? botao("marvel,dc","✅ Ativar todos de Marvel e DC") : "") + unis.map(u=>`<h4>${NOMES_MODO[u]} ${botao(u,"Ativar todos")}</h4><div class="marcas">${Object.entries(GRUPOS[u]).map(([g,l])=>`<label style="color:${CORES_GRUPO[g]}"><input type="checkbox" data-g="${esc(u+":"+g)}" ${V.cfg.off.includes(u+":"+g)?"":"checked"} ${ehHost?"":"disabled"}> ${esc(g)} (${l.split(",").length})</label>`).join("")}</div>`).join("");
+    const botao = (alvo,extra="") => ehHost ? `<button type="button" class="todos" data-todos="${alvo}" data-liga="1">✅ Ativar todos${extra}</button><button type="button" class="todos nenhum" data-todos="${alvo}" data-liga="">✖ Desativar todos${extra}</button>` : "";
+    $("grupos").innerHTML = (V.modo==="mix" ? botao("marvel,dc"," (Marvel e DC)") : "") + unis.map(u=>`<h4>${NOMES_MODO[u]} ${botao(u)}</h4><div class="marcas">${Object.entries(GRUPOS[u]).map(([g,l])=>`<label style="color:${CORES_GRUPO[g]}"><input type="checkbox" data-g="${esc(u+":"+g)}" ${V.cfg.off.includes(u+":"+g)?"":"checked"} ${ehHost?"":"disabled"}> ${esc(g)} (${l.split(",").length})</label>`).join("")}</div>`).join("");
     if(V.modo!=="variantes") $("grupos").innerHTML += `<h4>Extra</h4><div class="marcas"><label style="color:${CORES_GRUPO.Variantes}"><input type="checkbox" data-g="var" ${V.cfg.var?"checked":""} ${ehHost?"":"disabled"}> Variantes (${variantesDe(V.modo).length})</label></div>`;
-    $("grupos").innerHTML += `<h4>Outros Universos ${botao("outros","Ativar todos")}</h4><div class="marcas">${Object.entries(GRUPOS.outros).map(([g,l])=>`<label style="color:${CORES_GRUPO[g]}"><input type="checkbox" data-g="outros:${esc(g)}" ${V.cfg.extra.includes(g)?"checked":""} ${ehHost?"":"disabled"}> ${esc(g)} (${l.split(",").length})</label>`).join("")}</div>`;
+    $("grupos").innerHTML += `<h4>Outros Universos ${botao("outros")}</h4><div class="marcas">${Object.entries(GRUPOS.outros).map(([g,l])=>`<label style="color:${CORES_GRUPO[g]}"><input type="checkbox" data-g="outros:${esc(g)}" ${V.cfg.extra.includes(g)?"checked":""} ${ehHost?"":"disabled"}> ${esc(g)} (${l.split(",").length})</label>`).join("")}</div>`;
     const n = baralho(V.modo,V.cfg.off,V.cfg.var,V.cfg.extra,V.cfg.nivel).length;
     $("contagem").textContent = "· "+n+" personagens, até "+Math.min(26,Math.floor(n/6))+" participantes";
   }
@@ -1803,44 +1861,6 @@ for(let i=0;i<=16;i++) $("bots").add(new Option(i,i));
 $("bots").value = 3;
 for(let i=2;i<=10;i++) $("qtd").add(new Option(i,i));
 limparSessao();
-// ===== PAPEL DE PAREDE E ENFEITES (img/wallpaper/) =====
-const acharPapel = nome => acharImagem("w:"+nome, ["png","jpg","webp"].map(e=>"img/wallpaper/"+nome+"."+e));
-const escurecer = (src,a) => `linear-gradient(rgba(5,3,10,${a}),rgba(5,3,10,${a})),url("${src}")`;
-// para onde cada um olha na imagem original: "d" direita, "e" esquerda, "f" de frente
-const ENFEITES = {dc:{batman:"f",flash:"d","hal-jordan":"e","mulher-maravilha":"d",superman:"d"},
-  marvel:{"capitao-america":"d","homem-de-ferro":"d",hulk:"e",thor:"d"}};
-let modoEnfeite = null, ultimos = [], dcNaEsquerda = false, vezEnfeite = 0;
-async function enfeitar(modo){
-  modoEnfeite = modo;
-  const vez = ++vezEnfeite, lados = [...document.querySelectorAll(".enfeite")];
-  lados.forEach(l=>l.innerHTML="");
-  mostra("telaToda",false);
-  if(modo==="variantes"){
-    const src = await acharPapel("vigia");
-    if(vez!==vezEnfeite || !src) return;
-    $("telaToda").style.backgroundImage = escurecer(src,.3); mostra("telaToda",true);
-    return;
-  }
-  // nunca repete os da vez anterior; um de cada lado, sempre do universo do modo
-  const sortear = u => embaralhar(Object.keys(ENFEITES[u]).filter(n=>!ultimos.includes(n)));
-  let par;
-  if(modo==="mix"){
-    dcNaEsquerda = !dcNaEsquerda;
-    par = [sortear("dc")[0],sortear("marvel")[0]];
-    if(!dcNaEsquerda) par.reverse();
-  } else par = sortear(modo).slice(0,2);
-  ultimos = par;
-  const fontes = await Promise.all(par.map(acharPapel));
-  if(vez!==vezEnfeite) return;
-  par.forEach((n,i)=>{
-    if(!fontes[i]) return;
-    const olha = (ENFEITES.dc[n]||ENFEITES.marvel[n]);
-    // quem fica à esquerda olha para a direita e vice-versa
-    const virar = olha===(i===0?"e":"d");
-    lados[i].innerHTML = `<div><img src="${fontes[i]}" data-n="${n}" class="${virar?"virar":""}" alt=""></div>`;
-  });
-}
-
 // ===== JOIA DA TELA INICIAL =====
 let joia = 0, trocando = false;
 function somJoia(dir){
@@ -1879,13 +1899,11 @@ $("sair").onclick = sair;
 $("voltar").onclick = voltarSala;
 $("reconectar").onclick = () => { tentativas=0; conectar(codSala); };
 $("grupos").onchange = e => alternarGrupo(e.target.dataset.g,e.target.checked);
-$("grupos").onclick = e => { const b = e.target.closest("button[data-todos]"); if(b) ativarTodos(b.dataset.todos); };
+$("grupos").onclick = e => { const b = e.target.closest("button[data-todos]"); if(b) ativarTodos(b.dataset.todos,!!b.dataset.liga); };
 $("ajudaClasses").innerHTML = [...Object.values(CLASSES),...Object.values(TRAITS)].map(c=>`<p>${c[0]} <b>${c[1]}</b>: ${c[2]}.</p>`).join("");
 $("modos").onclick = e => {
   const b=e.target.closest("button"); if(!b) return;
-  const mesmo = V && V.modo===b.dataset.m;
   ajustar("modo",b.dataset.m);
-  if(mesmo) enfeitar(b.dataset.m); // clicar de novo sorteia outros personagens
 };
 for(const k of ["limite","bots","dinheiro","tLeilao","tLuta","dif","ver","nivel"]) $(k).onchange = () => ajustar(k,$(k).value);
 $("olho").onclick = $("olhoTopo").onclick = () => { verCodigo=!verCodigo; desenhar(); };

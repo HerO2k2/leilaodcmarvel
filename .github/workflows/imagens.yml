@@ -1,0 +1,30 @@
+name: Arrumar imagens
+on:
+  push:
+    branches: [main]
+    paths: ["img/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: imagens
+jobs:
+  arrumar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install "pillow>=11.3"
+      - run: python tools/otimizar_imagens.py
+      - name: Salvar e publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A img
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Arruma imagens automaticamente"
+          git pull --rebase
+          git push
+          # commit feito pelo robô não publica o site sozinho: pede a publicação
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
