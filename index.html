@@ -1120,7 +1120,16 @@ function mapasDoModo(modo,cfg){
 function escolherMapa(a,b){
   const escolhas = [a,b].filter(j=>!j.bot && j.mapa);
   if(escolhas.length){ const j = rand(escolhas); return {g:j.mapa, por:"escolha de "+j.nome}; }
-  return {g:rand(mapasDoModo(G.modo,G.cfg)), por:"sorteado"};
+  return {g:sortearMapa(), por:"sorteado"};
+}
+// Aleatório: não repete mapa no mesmo mata-mata; só recomeça quando todos já saíram
+function sortearMapa(){
+  const todos = mapasDoModo(G.modo,G.cfg);
+  let livres = todos.filter(g=>!G.usados.includes(tituloMapa(g)));
+  if(!livres.length){ const ultimo = G.usados.at(-1); G.usados = []; livres = todos.filter(g=>tituloMapa(g)!==ultimo); }
+  const g = rand(livres.length?livres:todos);
+  G.usados.push(tituloMapa(g));
+  return g;
 }
 
 // ===== TORNEIO =====
@@ -1291,6 +1300,7 @@ function classificar(nomes,jogos){
 }
 function mataMata(){
   if(!ehHost || G.fase!=="formacao" || faltaPronto()) return;
+  G.usados = [];
   const n = G.jogadores.length;
   const nG = n>2 ? Math.ceil(n/4) : 0;
   let vivos = embaralhar([...G.jogadores]), terceiro = null;
