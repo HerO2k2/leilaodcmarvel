@@ -363,7 +363,7 @@ summary{font-size:18px}
 /* arena: lutadores posicionados sobre o piso */
 #quadro{position:relative;container-type:inline-size}
 #quadro .lado{min-height:330px}
-#quadro .lutador{position:absolute;translate:-50% -100%;width:clamp(36px,8.4cqw,84px)}
+#quadro .lutador{position:absolute;translate:-50% -100%;width:clamp(36px,7.8cqw,80px)}
 #quadro .lutador .bola{width:100%;height:auto;aspect-ratio:1;font-size:clamp(7px,1.35cqw,12px);padding:2px}
 #quadro .lutador .bola .tr{font-size:1.1em}
 /* sala: caixas de texto pretas com letra branca */
@@ -406,12 +406,6 @@ input,select,#sala input:not([type=checkbox]),#sala select,.face input,.face sel
 .dica span,#aviso:not(:empty){background:#000;color:#fff;border-color:var(--linha)}
 #niveis label{border-color:var(--linha)}
 #compartilhar textarea{background:#000;color:#fff;border-color:var(--linha)}
-#equipeLinha{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px}
-#equipeLinha .formacao{align-items:center}
-#anel svg{display:block;width:84px;height:84px;margin-bottom:8px}
-#jogo.formando #anel svg{width:130px;height:130px}
-#anel .aro{fill:#111113;stroke:var(--linha);stroke-width:4}
-#anel .apagada{fill:#222226;stroke:#4a4a50;stroke-width:2}
 .vaga{display:flex;flex-direction:column;align-items:center;width:56px}
 .grp{font-size:9px;line-height:1.1;font-weight:800;margin-top:6px;text-align:center}
 #jogo.formando .vaga{width:clamp(74px,11vw,140px)}
@@ -465,10 +459,37 @@ em.bvida{color:#4ade80}em.bdano{color:#ff9f1c}
 @keyframes raio{0%,86%,91%,96%,100%{opacity:0}88%{opacity:.8}93%{opacity:.55}}
 .brasa{width:.55cqw;aspect-ratio:1;border-radius:50%;background:var(--cor);box-shadow:0 0 .6cqw var(--cor);animation:sobe 2s ease-out infinite}
 @keyframes sobe{0%{translate:0 0;opacity:0}15%{opacity:1}100%{translate:var(--dx) -8cqw;opacity:0}}
-.fumaca{width:6cqw;aspect-ratio:1;border-radius:50%;translate:-50% -50%;background:radial-gradient(circle,rgba(225,215,215,.75),transparent 70%);animation:fumaca 6.6s linear infinite}
+.fumaca{width:6cqw;aspect-ratio:1;border-radius:50%;translate:-50% -50%;background:radial-gradient(circle,var(--cor),transparent 70%);animation:fumaca 6.6s linear infinite}
 @keyframes fumaca{0%{transform:translate(0,0) scale(.3);opacity:0}20%{opacity:.8}100%{transform:translate(var(--dx),-9cqw) scale(1.6);opacity:0}}
 .risco-luz{width:7cqw;height:.28cqw;margin-top:-.14cqw;transform-origin:0 50%;border-radius:1cqw;background:linear-gradient(90deg,transparent,var(--cor));mix-blend-mode:screen;animation:dispara 1s ease-in infinite}
 @keyframes dispara{0%{transform:rotate(var(--a)) translateX(3cqw) scaleX(.2);opacity:0}25%{opacity:1}100%{transform:rotate(var(--a)) translateX(52cqw) scaleX(1.6);opacity:0}}
+/* moldura brilhante com a cor do grupo */
+.slot.cheio,#jogo.formando .slot.cheio{border:3px solid var(--g,#fff);box-shadow:0 0 10px var(--g,#fff),inset 0 0 12px -3px var(--g,#fff)}
+.slot.cheio.sel{outline:3px dashed #fff;outline-offset:5px}
+.slot.cheio.errado{border-style:dashed}
+.vaga .slot{margin:5px}
+.vaga{width:66px}
+#jogo.formando .vaga{width:clamp(84px,12vw,152px)}
+/* mais partículas dos mapas */
+.luz.pisca{animation:pisca 3.2s steps(1) infinite}
+@keyframes pisca{0%,100%{opacity:.45}23%{opacity:.15}27%{opacity:.5}61%{opacity:.25}64%{opacity:.55}}
+.po{width:.35cqw;aspect-ratio:1;border-radius:50%;background:var(--cor);animation:flutua 10s linear infinite}
+@keyframes flutua{0%{translate:0 0;opacity:0}30%{opacity:.7}70%{opacity:.45}100%{translate:var(--dx) var(--dy);opacity:0}}
+.lume{width:.55cqw;aspect-ratio:1;border-radius:50%;background:var(--cor);box-shadow:0 0 .9cqw .25cqw var(--cor);animation:vagueia 7s ease-in-out infinite}
+@keyframes vagueia{0%,100%{translate:0 0;opacity:0}20%{opacity:1}35%{translate:var(--dx) calc(var(--dy) * .4);opacity:.2}55%{opacity:1}75%{translate:calc(var(--dx) * -.5) var(--dy);opacity:.6}}
+.queda{width:.22cqw;height:1.6cqw;border-radius:1cqw;background:linear-gradient(transparent,var(--cor));animation:cai 1s linear infinite}
+@keyframes cai{0%{translate:0 0;opacity:0}20%{opacity:.85}100%{translate:0 var(--queda);opacity:0}}
+.bolha{width:.6cqw;aspect-ratio:1;border-radius:50%;border:1px solid var(--cor);background:rgba(255,255,255,.25);animation:borbulha 2.5s ease-in infinite}
+@keyframes borbulha{0%{translate:0 1cqw;scale:.4;opacity:0}25%{opacity:.9}100%{translate:calc(var(--dx) * .2) -3cqw;scale:1.1;opacity:0}}
+.faisca{width:1.8cqw;height:.22cqw;background:var(--cor);box-shadow:0 0 .7cqw var(--cor);clip-path:polygon(0 40%,35% 0,55% 70%,100% 30%,60% 100%,40% 45%);height:.9cqw;animation:faisca 1.4s steps(1) infinite}
+@keyframes faisca{0%,100%{opacity:0}8%{opacity:1;scale:1 1}14%{opacity:.2}20%{opacity:.9;scale:-1 1}28%{opacity:0}}
+.cintila{width:.3cqw;aspect-ratio:1;border-radius:50%;background:var(--cor);box-shadow:0 0 .5cqw var(--cor);animation:cintila 3s ease-in-out infinite}
+@keyframes cintila{0%,100%{opacity:0;scale:.5}50%{opacity:1;scale:1.3}}
+.palco .varre{overflow:hidden;mix-blend-mode:screen}
+.varre b{position:absolute;left:0;right:0;height:18%;background:linear-gradient(transparent,var(--cor),transparent);opacity:.4;animation:varre 3.4s linear infinite}
+@keyframes varre{from{top:-20%}to{top:110%}}
+.morcego{left:-4%;width:2.6cqw;height:1.1cqw;background:#05060c;clip-path:polygon(0 0,28% 35%,42% 10%,50% 35%,58% 10%,72% 35%,100% 0,82% 65%,66% 55%,50% 100%,34% 55%,18% 65%);animation:voo 10s linear infinite}
+@keyframes voo{0%{left:-4%;translate:0 0;scale:1 1}10%{scale:1 .45}20%{scale:1 1;translate:0 2cqw}30%{scale:1 .45}40%{scale:1 1;translate:0 -1cqw}50%{scale:1 .45}60%{scale:1 1;translate:0 2cqw}70%{scale:1 .45}80%{scale:1 1;translate:0 0}90%{scale:1 .45}100%{left:104%;translate:0 1cqw;scale:1 1}}
 </style>
 </head>
 <body>
@@ -536,7 +557,7 @@ em.bvida{color:#4ade80}em.bdano{color:#ff9f1c}
     <div class="box"><h3 id="tituloLista">Na sala</h3><div id="listaSala"></div></div>
   </div>
   <div id="jogo">
-    <div class="box" id="caixaEquipe"><h2 id="tituloForm">Ajustem as formações</h2><h3 id="donoTime">Sua equipe</h3><div id="equipeLinha"><div id="time"></div><div id="anel"></div></div>
+    <div class="box" id="caixaEquipe"><h2 id="tituloForm">Ajustem as formações</h2><h3 id="donoTime">Sua equipe</h3><div id="time"></div>
       <div id="avisoPos"></div>
       <div id="sinergia"></div>
       <details id="ajuda"><summary>Classes, traits e sinergias</summary><h4>Classes</h4><ul class=""><li>🥊 Brawler<span>Frente. <em class="bvida">+10% de vida</em>, resiste a Sorcerer</span></li><li>🗡️ Assassin<span>Pontas. Ataca atrás e acerta quem tem Esquivo</span></li><li>🔮 Sorcerer<span>Atrás. <em class="bdano">Mais dano</em> em vida cheia ou imobilizado</span></li><li>🃏 Jester<span>Qualquer lugar. Copia a classe da posição</span></li></ul><h4>Golpe final</h4><ul class=""><li>💫 Nocauteador<span>3 pts · <em class="bdano">+20% de dano</em></span></li><li>💀 Executor<span>4 pts · <em class="bdano">+10% de dano</em></span></li><li>☄️ Destruidor<span>5 pts</span></li></ul><h4>Traits</h4><ul class=""><li>⛓️ Imobilizador<span>Imobiliza muito mais</span></li><li>💨 Esquivo<span>Desvia 60% das vezes</span></li><li>🎯 Oportunista<span>Mira em alvos vulneráveis</span></li><li>🔥 Vingativo<span>Revida e nunca erra</span></li><li>🐺 Lobo Solitário<span>Iguala o nível da equipe. Último de pé: <em class="bvida">cura 25%</em> e <em class="bdano">+15% de dano</em></span></li></ul><h4>✨ Sinergias</h4><ul class="sin"><li>3 do mesmo grupo<span><em class="bvida">+5% vida</em></span></li><li>3 + 3<span><em class="bvida">+10% vida</em></span></li><li>4 + 2<span><em class="bdano">+5% dano</em> · <em class="bvida">+5% vida nos 4</em></span></li><li>5 + 1<span><em class="bvida">+5% vida</em> · <em class="bdano">+5% dano</em></span></li><li>6 iguais<span><em class="bvida">+10% vida</em> · <em class="bdano">+5% dano</em></span></li><li>Todos diferentes<span><em class="bvida">+7% vida</em> · <em class="bdano">+3% dano</em></span></li></ul></details>
@@ -1085,17 +1106,6 @@ const textoSinergia = time => sinergias(time).texto;
 // vida em verde, dano em laranja
 const colorir = t => esc(t).replace(/\+\d+% vida/g,'<em class="bvida">$&</em>').replace(/\+\d+% (de )?dano/g,'<em class="bdano">$&</em>');
 const corGrupo = g => g==="Sem grupo" ? "#fff" : CORES_GRUPO[g] || "#fff";
-// círculo com 6 luzes: cada personagem acende uma com a cor do grupo (iguais ficam juntas)
-function anelGrupos(time){
-  const grupos = time.filter(Boolean).map(p=>p.grupo), n = contar(time,"grupo");
-  grupos.sort((a,b)=>n[b]-n[a] || a.localeCompare(b));
-  const luzes = [0,1,2,3,4,5].map(i=>{
-    const a = (i*60-90)*Math.PI/180, x = (50+31*Math.cos(a)).toFixed(1), y = (50+31*Math.sin(a)).toFixed(1), g = grupos[i];
-    return g ? `<circle cx="${x}" cy="${y}" r="12" fill="${corGrupo(g)}" style="filter:drop-shadow(0 0 4px ${corGrupo(g)})"><title>${esc(g)}</title></circle>`
-      : `<circle cx="${x}" cy="${y}" r="12" class="apagada"/>`;
-  }).join("");
-  return `<svg viewBox="0 0 100 100" role="img" aria-label="Grupos da equipe: ${esc(grupos.join(", ")||"nenhum")}"><circle class="aro" cx="50" cy="50" r="47"/>${luzes}</svg>`;
-}
 function mapasDoModo(modo,cfg){
   const unis = modo==="mix" ? ["marvel","dc"] : [modo];
   const l = unis.flatMap(u=>Object.keys(GRUPOS[u]));
@@ -1585,23 +1595,16 @@ let vezMapa = 0;
 function limparMapa(){ vezMapa++; $("quadro").classList.remove("commapa"); $("quadro").style.backgroundImage = ""; $("mapaNome").textContent = ""; $("quadro").querySelector(".cena")?.remove(); }
 // animações por cima da imagem; posições em % do mapa (16:9)
 //   vivos: recorte da própria imagem que se mexe [x, y, raio x, raio y, tipo]
-//   luzes: brilho piscando [x, y, tamanho, cor, tipo]   brasas/fumaca: partículas [x, y]
+//   luzes: brilho [x, y, tamanho, cor, tipo]   brasas/fumaca: partículas [x, y, cor]
+//   po, lume (vaga-lumes), queda (água), bolha, faisca, cintila: [x0, y0, x1, y1, quantidade, cor]
 const CENAS = {
-  "latveria":{
-    vivos:[[50,38.8,5.6,11.5,"respira"]],
-    luzes:[[7.9,73,11,"#46ff7a"],[91.7,73,11,"#46ff7a"],[38.7,43,7,"#46ff7a"],[61.3,43,7,"#46ff7a"],
-      [72,38,8,"#46ff7a","pulsa"],[77.3,38,8,"#46ff7a","pulsa"],[24.2,40,9,"#46ff7a","pulsa"],
-      [33.5,19,14,"#bfe0ff","raio"],[62.5,21,14,"#bfe0ff","raio"]],
-    brasas:[[7.9,72,"#7dff9c"],[91.7,72,"#7dff9c"],[38.7,42,"#7dff9c"],[61.3,42,"#7dff9c"]]},
-  "terra-selvagem":{
-    vivos:[[34.6,35.2,8,9,"respira"],[65,31.5,5.6,10.5,"respira"],[40.6,9.8,4.8,5.6,"voa"],[65,11.6,2.4,3.2,"voa"]],
-    luzes:[[4.8,72,10,"#ffa527"],[10.7,73,7,"#ffa527"],[34,43,8,"#ffa527"],[66.2,43,8,"#ffa527"],[89.2,75,7,"#ffa527"],[95.4,72,10,"#ffa527"]],
-    brasas:[[4.8,71,"#ffc14d"],[34,42,"#ffc14d"],[66.2,42,"#ffc14d"],[95.4,71,"#ffc14d"]],
-    fumaca:[[58,8]]},
-  "forca-de-aceleracao":{
-    vivos:[[50.8,29.6,7,12.4,"gira"]],
-    luzes:[[50,69,30,"#ffd23f","pulsa"],[50.8,29.6,18,"#ffffff","pulsa"],[9,30,28,"#4fb8ff","raio"],[89,32,28,"#ff5a36","raio"],[27,80,22,"#6fd0ff","raio"],[76,80,22,"#ff8a3d","raio"]],
-    riscos:[50.8,29.6]}
+  "latveria":{"vivos":[[50.2,37.3,5.7,9.8,"respira"]],"luzes":[[7.7,75.3,11.7,"#46ff7a"],[92.1,75.3,11.7,"#46ff7a"],[37.7,37.3,8.3,"#46ff7a"],[63.1,37.3,8.3,"#46ff7a"],[22.9,35.6,10.8,"#46ff7a","pulsa"],[72.5,35.6,7.1,"#46ff7a","pulsa"],[78.1,33.3,7.9,"#46ff7a","pulsa"],[18.9,28.4,5.0,"#ffa527"],[95.0,27.0,5.0,"#ffa527"],[34.6,16.3,15.8,"#dff0ff","raio"],[50.0,11.9,16.7,"#dff0ff","raio"],[65.4,17.0,15.8,"#dff0ff","raio"],[8.3,40.7,3.8,"#46ff7a","pisca"],[13.1,33.5,3.8,"#46ff7a","pisca"],[12.9,39.7,3.8,"#46ff7a","pisca"],[73.3,42.1,3.8,"#46ff7a","pisca"],[76.0,42.1,3.8,"#46ff7a","pisca"]],"brasas":[[7.7,72.6,"#8dffa8"],[92.1,72.6,"#8dffa8"],[37.7,36.3,"#8dffa8"],[63.1,36.3,"#8dffa8"]],"po":[[16.7,22.2,83.3,77.0,22,"#b9ffc9"]]},
+  "terra-selvagem":{"vivos":[[35.7,29.0,8.3,8.3,"respira"],[67.9,27.0,6.8,9.8,"respira"],[46.1,7.1,3.3,3.6,"voa"],[37.9,10.8,2.0,1.9,"voa"],[67.2,11.0,1.8,1.9,"voa"]],"luzes":[[10.7,36.0,8.3,"#ffa527"],[33.5,37.8,7.5,"#ffa527"],[66.5,37.8,7.5,"#ffa527"],[93.9,36.0,8.3,"#ffa527"],[6.0,70.8,10.0,"#ffa527"],[94.2,70.8,10.8,"#ffa527"],[58.9,10.1,9.2,"#ff6a2a","pulsa"],[50.0,4.4,43.3,"#fff3c4","pulsa"]],"brasas":[[10.7,34.4,"#ffc14d"],[33.5,36.4,"#ffc14d"],[66.5,36.4,"#ffc14d"],[93.9,34.4,"#ffc14d"],[6.0,69.0,"#ffc14d"],[94.2,69.0,"#ffc14d"]],"fumaca":[[59.3,6.7]],"queda":[[27.5,17.8,32.3,34.1,14,"#e8fbff"],[79.0,18.5,83.2,37.8,14,"#e8fbff"]],"lume":[[2.5,26.7,27.5,77.0,9,"#f6ff7a"],[73.3,29.6,98.3,77.0,9,"#f6ff7a"]]},
+  "forca-de-aceleracao":{"vivos":[[50.2,17.2,8.3,14.8,"gira"]],"luzes":[[49.3,58.5,27.5,"#ffd23f","pulsa"],[50.2,17.2,17.5,"#ffffff","pulsa"],[5.8,16.3,27.5,"#4fb8ff","raio"],[93.3,17.8,27.5,"#ff5a36","raio"],[12.5,62.2,20.0,"#6fd0ff","raio"],[87.5,62.2,20.0,"#ff8a3d","raio"],[29.6,88.4,7.5,"#ffa527","pulsa"],[70.2,88.4,7.5,"#ffa527","pulsa"],[5.0,90.4,9.2,"#59b8ff","pulsa"],[95.4,90.4,9.2,"#ff4a4a","pulsa"]],"riscos":[50.2,17.2],"faisca":[[3.3,48.9,37.5,77.0,12,"#9fe4ff"],[62.5,48.9,96.7,77.0,12,"#ffb08a"]]},
+  "mansao-xavier":{"luzes":[[8.7,23.0,12.5,"#ffcf5a"],[91.8,23.0,12.5,"#ffcf5a"],[50.1,14.8,15.8,"#ffc24a","pulsa"],[92.3,5.2,10.8,"#cfe0ff","pulsa"],[8.1,89.8,7.1,"#ffd23f","pulsa"],[92.0,89.8,7.1,"#ffd23f","pulsa"],[6.3,4.1,6.2,"#ffb53d","pisca"],[22.9,5.2,6.2,"#ffb53d","pisca"],[29.3,4.4,6.2,"#ffb53d","pisca"],[29.4,19.3,6.2,"#ffb53d","pisca"],[70.9,5.2,6.2,"#ffb53d","pisca"],[77.5,4.7,6.2,"#ffb53d","pisca"],[70.9,19.3,6.2,"#ffb53d","pisca"],[77.5,19.3,6.2,"#ffb53d","pisca"],[82.5,4.4,6.2,"#ffb53d","pisca"]],"lume":[[0.8,34.1,15.8,83.0,11,"#f2ff8a"],[84.2,34.1,99.2,83.0,11,"#f2ff8a"],[20.8,20.7,40.0,29.6,4,"#f2ff8a"],[60.8,20.7,79.2,29.6,4,"#f2ff8a"]],"cintila":[[85.0,0.7,99.2,10.4,14,"#ffffff"]],"po":[[12.5,37.0,87.5,77.0,14,"#ffe6b0"]]},
+  "batcaverna":{"luzes":[[50.0,14.1,27.5,"#59b8ff","pulsa"],[14.8,31.4,6.7,"#dff0ff","pulsa"],[22.3,31.4,5.8,"#dff0ff","pulsa"],[86.2,20.7,14.2,"#9fd4ff","pulsa"],[26.7,22.2,14.2,"#59b8ff","pulsa"],[3.9,16.4,5.8,"#ffc861","pulsa"],[1.2,30.4,5.8,"#ffc861","pulsa"],[71.8,19.7,5.8,"#ffc861","pulsa"],[34.2,37.8,5.8,"#ffc861","pulsa"],[66.1,37.8,5.8,"#ffc861","pulsa"],[6.0,89.8,5.8,"#ffc861","pulsa"],[94.2,89.8,5.8,"#ffc861","pulsa"],[25.0,91.1,5.8,"#ffc861","pulsa"],[75.0,91.1,5.8,"#ffc861","pulsa"],[82.1,4.1,5.8,"#ffc861","pulsa"],[92.3,3.9,5.8,"#ffc861","pulsa"],[36.8,14.4,6.2,"#59b8ff","pisca"],[38.3,23.0,6.2,"#59b8ff","pisca"],[63.3,14.4,6.2,"#59b8ff","pisca"],[62.2,23.3,6.2,"#59b8ff","pisca"],[43.5,25.2,6.2,"#59b8ff","pisca"],[56.7,25.2,6.2,"#59b8ff","pisca"],[68.9,26.8,6.2,"#59b8ff","pisca"],[72.0,25.5,6.2,"#59b8ff","pisca"]],"queda":[[24.7,7.4,27.5,20.0,14,"#cfe9ff"],[25.2,21.5,29.2,34.8,16,"#cfe9ff"]],"varre":[[41.2,7.7,17.9,13.3,"#7fd0ff"]],"morcego":4,"po":[[12.5,17.8,87.5,71.1,18,"#a9c8ff"]]},
+  "torre-dos-vingadores":{"luzes":[[9.2,8.9,12.5,"#59b8ff","pulsa"],[12.5,15.3,14.2,"#59b8ff","pulsa"],[49.8,19.9,19.2,"#59b8ff","pulsa"],[84.0,9.2,3.5,"#dff0ff","pulsa"],[84.0,20.7,11.7,"#ffc861","pulsa"],[93.2,13.8,12.5,"#59b8ff","pulsa"],[93.2,21.8,11.7,"#59b8ff","pulsa"],[49.8,9.2,12.5,"#dff0ff","pulsa"],[6.2,38.2,5.8,"#59b8ff","pulsa"],[8.1,41.2,5.8,"#59b8ff","pulsa"],[93.8,38.8,5.8,"#59b8ff","pulsa"],[91.9,41.8,5.8,"#59b8ff","pulsa"],[31.0,87.4,5.8,"#59b8ff","pulsa"],[69.2,87.4,5.8,"#59b8ff","pulsa"],[42.5,18.5,5.8,"#59b8ff","pulsa"],[57.3,18.5,5.8,"#59b8ff","pulsa"],[10.5,21.5,3.8,"#59b8ff","pisca"],[12.5,19.9,3.8,"#59b8ff","pisca"],[14.7,19.7,3.8,"#59b8ff","pisca"],[19.3,13.9,3.8,"#59b8ff","pisca"],[20.0,19.3,3.8,"#59b8ff","pisca"]],"cintila":[[22.1,4.4,25.0,17.0,8,"#ffe9a8"],[26.7,5.2,37.9,17.0,22,"#ffe9a8"],[38.8,5.9,44.6,17.0,10,"#ffe9a8"],[57.5,5.9,63.3,17.0,10,"#ffe9a8"],[64.6,4.4,75.0,17.0,22,"#ffe9a8"]],"varre":[[5.8,5.2,11.2,14.8,"#7fd0ff"]],"po":[[12.5,22.2,87.5,74.1,20,"#bcd6ff"]]},
+  "esconderijo-dos-viloes":{"luzes":[[12.4,14.1,17.5,"#46ff7a","pulsa"],[1.7,80.0,17.5,"#46ff7a","pulsa"],[98.3,80.0,17.5,"#46ff7a","pulsa"],[50.0,11.1,20.8,"#ff4a4a","pulsa"],[91.5,19.3,15.8,"#ffe9a8","pisca"],[78.3,8.9,3.8,"#ff4a4a","pulsa"],[84.2,8.1,3.8,"#ff4a4a","pulsa"],[12.6,32.6,4.6,"#ffd23f","pulsa"],[27.3,9.9,6.2,"#ff4a4a","pisca"],[2.2,24.0,6.2,"#ff4a4a","pisca"],[36.8,35.7,6.2,"#ff4a4a","pisca"],[62.7,35.7,6.2,"#ff4a4a","pisca"],[33.6,32.0,6.2,"#ff4a4a","pisca"],[66.3,32.0,6.2,"#ff4a4a","pisca"],[2.5,52.6,6.2,"#ff4a4a","pisca"],[97.5,52.6,6.2,"#ff4a4a","pisca"],[40.0,87.4,6.2,"#ff4a4a","pisca"],[60.0,87.4,6.2,"#ff4a4a","pisca"],[2.5,37.9,8.3,"#b45cff","pulsa"],[97.5,38.2,8.3,"#b45cff","pulsa"],[7.0,90.1,8.3,"#b45cff","pulsa"],[92.8,90.1,8.3,"#b45cff","pulsa"],[19.2,93.3,8.3,"#b45cff","pulsa"],[26.5,93.0,8.3,"#b45cff","pulsa"],[73.5,93.0,8.3,"#b45cff","pulsa"],[80.6,93.0,8.3,"#b45cff","pulsa"],[17.6,21.2,4.6,"#46ff7a","pisca"],[22.8,20.0,4.6,"#46ff7a","pisca"],[28.7,23.4,4.6,"#46ff7a","pisca"],[23.0,26.1,4.6,"#46ff7a","pisca"]],"bolha":[[9.6,6.7,15.4,23.7,14,"#b9ffc9"],[0.2,75.6,4.6,84.4,8,"#9dff6a"],[95.4,75.6,99.8,84.4,8,"#9dff6a"]],"fumaca":[[2.5,77.0,"#6dff5a"],[97.5,77.0,"#6dff5a"]],"po":[[12.5,29.6,87.5,77.0,18,"#d7a8ff"]]}
 };
 const sorteio = (a,b) => (a+Math.random()*(b-a)).toFixed(2);
 function criarCena(nome,src){
@@ -1610,15 +1613,24 @@ function criarCena(nome,src){
   const cena = document.createElement("div"), palco = document.createElement("div");
   cena.className = "cena"; cena.setAttribute("aria-hidden","true"); palco.className = "palco";
   const item = (classe,css) => `<i class="${classe}" style="${css}"></i>`;
-  let html = c.vivos.map(([x,y,rx,ry,tipo])=>{
+  let html = (c.vivos||[]).map(([x,y,rx,ry,tipo])=>{
     const mascara = `radial-gradient(${rx}% ${ry}% at ${x}% ${y}%,#000 68%,transparent 100%)`;
     return item("vivo "+tipo,`background-image:url('${src}');-webkit-mask-image:${mascara};mask-image:${mascara};transform-origin:${x}% ${tipo==="respira"?y+ry*.8:y}%;animation-delay:-${sorteio(0,3)}s`);
   }).join("");
   html += c.luzes.map(([x,y,t,cor,tipo])=>item("luz "+(tipo||"fogo"),`left:${x}%;top:${y}%;width:${t}%;--cor:${cor};animation-delay:-${sorteio(0,6)}s${tipo?"":`;animation-duration:${sorteio(.5,1.1)}s`}`)).join("");
   for(const [x,y,cor] of c.brasas||[]) for(let k=0;k<6;k++)
     html += item("brasa",`left:${x}%;top:${y}%;--cor:${cor};--dx:${sorteio(-2.5,2.5)}cqw;animation-duration:${sorteio(1.2,2.8)}s;animation-delay:-${sorteio(0,3)}s`);
-  for(const [x,y] of c.fumaca||[]) for(let k=0;k<6;k++)
-    html += item("fumaca",`left:${x}%;top:${y}%;--dx:${sorteio(1,6)}cqw;animation-delay:-${k*1.1}s`);
+  for(const [x,y,cor] of c.fumaca||[]) for(let k=0;k<6;k++)
+    html += item("fumaca",`left:${x}%;top:${y}%;--cor:${cor||"#e1d7d7"};--dx:${sorteio(-2,cor?2:6)}cqw;animation-delay:-${k*1.1}s`);
+  // partículas espalhadas numa área: [duração mínima, máxima]
+  const tempos = {po:[7,14],lume:[5,10],queda:[.7,1.3],bolha:[1.5,3.5],faisca:[.7,2.2],cintila:[1.5,4.5]};
+  for(const [tipo,[t0,t1]] of Object.entries(tempos)) for(const [x0,y0,x1,y1,n,cor] of c[tipo]||[]) for(let k=0;k<n;k++){
+    const t = sorteio(t0,t1);
+    html += item(tipo,`left:${sorteio(x0,x1)}%;top:${tipo==="queda"?y0:sorteio(y0,y1)}%;--cor:${cor};--queda:${(y1-y0).toFixed(1)}cqh;--dx:${sorteio(-4,4)}cqw;--dy:${sorteio(-4,3)}cqw;animation-duration:${t}s;animation-delay:-${sorteio(0,t)}s`);
+  }
+  for(const [x,y,w,a,cor] of c.varre||[]) html += `<i class="varre" style="left:${x}%;top:${y}%;width:${w}%;height:${a}%;--cor:${cor}"><b></b></i>`;
+  for(let k=0;k<(c.morcego||0);k++)
+    html += item("morcego",`top:${sorteio(4,24)}%;animation-duration:${sorteio(7,13)}s;animation-delay:-${sorteio(0,12)}s`);
   if(c.riscos) for(let k=0;k<44;k++)
     html += item("risco-luz",`left:${c.riscos[0]}%;top:${c.riscos[1]}%;--a:${sorteio(0,360)}deg;--cor:${["#8fd8ff","#ffffff","#ffd23f","#ff7a59"][k%4]};animation-duration:${sorteio(.6,1.6)}s;animation-delay:-${sorteio(0,2)}s`);
   palco.innerHTML = html; cena.appendChild(palco); q.prepend(cena);
@@ -1793,7 +1805,7 @@ function montarLuta(c){
   $("quadro").innerHTML = c.ficha.map((time,s)=>{
     const col = frente => `<div class="col">${time.map((u,i)=>[u,i]).filter(([u])=>u.f===frente).map(([u,i],k,fila)=>{
       // cada fileira desce em diagonal, acompanhando a perspectiva do piso (x, y = onde ficam os pés, em %)
-      const y = 71+(k-(fila.length-1)/2)*10.7, x = (frente?35.5:14.5)+(71-y)*.375;
+      const y = 66.5+(k-(fila.length-1)/2)*9, x = (frente?35.5:14.5)+(66.5-y)*.5;
       return `<div class="lutador" style="left:${s?100-x:x}%;top:${y}%;--t:${(1.1+Math.random()*.9).toFixed(2)}s;--d:-${(Math.random()*3).toFixed(2)}s" data-l="${s}-${i}"><div class="bola">${u.k?CLASSES[u.k][0]+"<br>":""}${esc(u.n)}${u.t?`<span class="tr">${TRAITS[u.t][0]}${TRAITS[u.u][0]}</span>`:""}</div>${u.c?'<b class="coroa">👑</b>':""}</div>`;}).join("")}</div>`;
     // a linha de frente fica perto do centro
     return `<div class="equipe e${s}"><div class="lado">${s===0?col(false)+col(true):col(true)+col(false)}</div></div>`;
@@ -2079,7 +2091,7 @@ function desenhar(){
   const slot = i => { const p=eu.time[i];
     if(!p) return `<div class="vaga"><div class="slot" data-i="${i}">vazio</div></div>`;
     const fora = !cabe(p.cls,i,frente);
-    return `<div class="vaga"><div class="slot cheio ${sel===i?"sel":""} ${fora?"errado":""}" data-i="${i}" title="${CLASSES[p.cls][1]} · ${TRAITS[p.tr][1]} · ${TRAITS[p.sub][1]} · ${esc(p.grupo)}${fora?" · fora de posição":""}">${CLASSES[p.cls][0]}${p.nome===eu.cap?"👑":""}${fora?"⚠️":""}<br>${esc(p.nome)}<small>${CLASSES[p.cls][1]}<br>${TRAITS[p.tr][0]} ${TRAITS[p.tr][1]}<br>${TRAITS[p.sub][0]} ${TRAITS[p.sub][1]}</small></div><span class="grp" style="color:${corGrupo(p.grupo)}">${esc(p.grupo)}</span></div>`; };
+    return `<div class="vaga"><div style="--g:${corGrupo(p.grupo)}" class="slot cheio ${sel===i?"sel":""} ${fora?"errado":""}" data-i="${i}" title="${CLASSES[p.cls][1]} · ${TRAITS[p.tr][1]} · ${TRAITS[p.sub][1]} · ${esc(p.grupo)}${fora?" · fora de posição":""}">${CLASSES[p.cls][0]}${p.nome===eu.cap?"👑":""}${fora?"⚠️":""}<br>${esc(p.nome)}<small>${CLASSES[p.cls][1]}<br>${TRAITS[p.tr][0]} ${TRAITS[p.tr][1]}<br>${TRAITS[p.sub][0]} ${TRAITS[p.sub][1]}</small></div><span class="grp" style="color:${corGrupo(p.grupo)}">${esc(p.grupo)}</span></div>`; };
   $("time").innerHTML = `<div class="formacao"><small>Frente</small><div class="fileira">${[0,1,2,3,4,5].slice(0,frente).map(slot).join("")}</div><small>Trás</small><div class="fileira">${[0,1,2,3,4,5].slice(frente).map(slot).join("")}</div></div>`;
   $("formacao").value = eu.form;
   for(const o of $("formacao").options) o.disabled = o.value!==eu.form && !serve(eu.time,+o.value[0]);
@@ -2094,7 +2106,6 @@ function desenhar(){
 
   const sin = textoSinergia(eu.time);
   $("sinergia").innerHTML = sin ? "✨ "+colorir(sin) : "";
-  $("anel").innerHTML = anelGrupos(eu.time);
   desenharMapas(eu);
 
   $("lista").innerHTML = V.jogadores.map(j=>`<div class="jog ${V.fase==="leilao"&&(j.time.filter(Boolean).length>=6||V.passou.includes(j.id))?"apagado":""} ${V.lider===j.id?"lider":""} ${ehLocal&&ativo===j.id?"ativo":""}" data-id="${j.id}"><b class="${j.time.filter(Boolean).length>=6?"completo":V.passou.includes(j.id)?"passou":""}">${esc(j.nome)}</b> · 💰${j.moedas} · ${j.time.filter(Boolean).length}/6 ${V.passou.includes(j.id)?"⏭":""} ${antes&&!ehLocal&&!j.bot&&j.pronto?"✔ pronto":""} ${j.on?"":"(caiu)"}<small>${j.time.filter(Boolean).map(p=>esc(p.nome)).join(", ")}</small></div>`).join("");
