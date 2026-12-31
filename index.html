@@ -21,6 +21,7 @@ button{cursor:pointer;background:var(--botao);border-color:var(--destaque);font-
 button:disabled{opacity:.35;cursor:default}
 .linha{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .linha>input{flex:1;min-width:0}
+.linha>input#custom{flex:0 0 84px;width:84px;padding-left:4px;padding-right:4px;text-align:center}
 #jogo{display:grid;grid-template-columns:270px 1fr 300px;gap:12px;align-items:start}
 @media(max-width:900px){#jogo{grid-template-columns:1fr}#centro{order:-1}}
 .formacao{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
@@ -106,7 +107,10 @@ body.variantes .box{background:linear-gradient(90deg,#122f86,#1b1030 50%,#8a1424
 #ola{color:#5dff8f;font-size:13px;min-height:16px}
 #aviso{min-height:24px;margin:10px;color:#ffd23f;font-weight:700}
 #salaEspera{display:grid;grid-template-columns:250px 1fr 300px;gap:12px;align-items:start}
-@media(max-width:900px){#salaEspera{grid-template-columns:1fr}}
+@media(max-width:900px){#salaEspera{grid-template-columns:minmax(0,1fr)}}
+#ajustes,#ajustes label,#ajustes .dupla>*{min-width:0}
+#ajustes select{max-width:100%;width:100%}
+@media(max-width:600px){#info{flex-basis:100%!important}}
 #painelCodigo{text-align:center}
 #codigoSala{font-size:24px;letter-spacing:3px}
 #painelCodigo .linha{flex-wrap:nowrap;gap:6px;margin:6px 0 10px}
@@ -122,7 +126,7 @@ body.variantes .box{background:linear-gradient(90deg,#122f86,#1b1030 50%,#8a1424
 #modos [data-m=variantes]{background:linear-gradient(90deg,#1746b8 50%,#a31d31 50%)}
 #modos button.ativo{opacity:1;border-color:#ffd23f;box-shadow:0 0 16px #ffd23f}
 #modos button:disabled{cursor:default}#modos button:disabled:not(.ativo){opacity:.3}
-#ajustes #comecar{font-size:24px;padding:18px;background:linear-gradient(180deg,#ffe27a,#e09b00);color:#2b1700;border-color:#fff6c2}
+#comecar{font-size:24px;padding:8px 18px;background:linear-gradient(180deg,#ffe27a,#e09b00);color:#2b1700;border-color:#fff6c2}
 #quadro{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--borda);border-radius:10px;overflow:hidden}
 .equipe{min-width:0;display:flex;flex-direction:column}
 .equipe.e0{background:linear-gradient(90deg,#8f1020,#220408)}
@@ -320,7 +324,7 @@ button:not(:disabled):hover{filter:brightness(1.15)}
 button:not(:disabled):active{box-shadow:0 0 0 #000;translate:3px 3px}
 button.dica{font-size:13px;border:2px solid #000;box-shadow:2px 2px 0 #000}
 .dica span{border:3px solid #000;background:#fff;color:#000;text-shadow:none;font-family:system-ui,sans-serif;letter-spacing:0;box-shadow:4px 4px 0 #000}
-#ajustes #comecar{background:#ffcf1f;color:#fff;font-size:30px;border:4px solid #000;box-shadow:5px 5px 0 #000;-webkit-text-stroke:5px #000;paint-order:stroke fill}
+#comecar{background:#ffcf1f;color:#fff;font-size:24px;border:4px solid #000;box-shadow:5px 5px 0 #000;-webkit-text-stroke:5px #000;paint-order:stroke fill}
 #modos button{border:4px solid #000;font-size:24px;box-shadow:4px 4px 0 #000}
 #modos button.ativo{border-color:#000;outline:4px solid #ffd23f;box-shadow:4px 4px 0 #000}
 #modos [data-m=dc]{background:#1462d6}#modos [data-m=marvel]{background:#c8202f}#modos [data-m=mix]{background:#8f35a8}
@@ -450,12 +454,12 @@ em.bvida{color:#4ade80}em.bdano{color:#ff9f1c}
 @keyframes voa{0%,100%{scale:1 1;translate:0 0}50%{scale:1.04 1.18;translate:0 -.7%}}
 .vivo.gira{animation:gira 7s linear infinite}
 @keyframes gira{to{rotate:360deg}}
-.luz{aspect-ratio:1;border-radius:50%;translate:-50% -50%;mix-blend-mode:screen;background:radial-gradient(circle,var(--cor),transparent 68%)}
-.luz.fogo{animation:fogo .8s ease-in-out infinite alternate}
+.palco .luz{aspect-ratio:1;border-radius:50%;translate:-50% -50%;mix-blend-mode:screen;background:radial-gradient(circle,var(--cor),transparent 68%)}
+.palco .luz.fogo{animation:fogo .8s ease-in-out infinite alternate}
 @keyframes fogo{from{opacity:.15;scale:.85}to{opacity:.55;scale:1.12}}
-.luz.pulsa{animation:pulsa 2.4s ease-in-out infinite}
+.palco .luz.pulsa{animation:pulsa 2.4s ease-in-out infinite}
 @keyframes pulsa{0%,100%{opacity:.08}50%{opacity:.5}}
-.luz.raio{opacity:0;animation:raio 5s linear infinite}
+.palco .luz.raio{opacity:0;animation:raio 5s linear infinite}
 @keyframes raio{0%,86%,91%,96%,100%{opacity:0}88%{opacity:.8}93%{opacity:.55}}
 .brasa{width:.55cqw;aspect-ratio:1;border-radius:50%;background:var(--cor);box-shadow:0 0 .6cqw var(--cor);animation:sobe 2s ease-out infinite}
 @keyframes sobe{0%{translate:0 0;opacity:0}15%{opacity:1}100%{translate:var(--dx) -8cqw;opacity:0}}
@@ -471,7 +475,7 @@ em.bvida{color:#4ade80}em.bdano{color:#ff9f1c}
 .vaga{width:66px}
 #jogo.formando .vaga{width:clamp(84px,12vw,152px)}
 /* mais partículas dos mapas */
-.luz.pisca{animation:pisca 3.2s steps(1) infinite}
+.palco .luz.pisca{animation:pisca 3.2s steps(1) infinite}
 @keyframes pisca{0%,100%{opacity:.45}23%{opacity:.15}27%{opacity:.5}61%{opacity:.25}64%{opacity:.55}}
 .po{width:.35cqw;aspect-ratio:1;border-radius:50%;background:var(--cor);animation:flutua 10s linear infinite}
 @keyframes flutua{0%{translate:0 0;opacity:0}30%{opacity:.7}70%{opacity:.45}100%{translate:var(--dx) var(--dy);opacity:0}}
@@ -534,7 +538,7 @@ em.bvida{color:#4ade80}em.bdano{color:#ff9f1c}
 
 <div id="sala" class="esconde">
   <div id="queda" class="box linha esconde"><span style="flex:1">A conexão com a sala caiu.</span><button id="reconectar">Reconectar</button></div>
-  <div class="linha box" style="margin-bottom:12px"><span id="info" style="flex:1"></span><span id="contagemInicio" class="esconde"></span><button id="pronto">Pronto</button><button id="mata">Iniciar mata-mata</button><button id="voltar">Voltar à sala</button><button id="olhoTopo" title="Mostrar ou ocultar o código">👁️</button><button id="som" title="Som">🔊</button><button id="sair">Sair</button></div>
+  <div class="linha box" style="margin-bottom:12px"><span id="info" style="flex:1"></span><span id="contagemInicio" class="esconde"></span><button id="pronto">Pronto</button><button id="comecar">Iniciar leilão</button><button id="mata">Iniciar mata-mata</button><button id="voltar">Voltar à sala</button><button id="olhoTopo" title="Mostrar ou ocultar o código">👁️</button><button id="som" title="Som">🔊</button><button id="sair">Sair</button></div>
   <div id="salaEspera" class="esconde">
     <div class="box" id="painelCodigo">
       <small>Código da sala</small>
@@ -552,7 +556,6 @@ em.bvida{color:#4ade80}em.bdano{color:#ff9f1c}
       <label>Timer da luta<select id="tLuta"><option value="20" selected>20 s</option><option value="30">30 s</option><option value="45">45 s</option><option value="60">60 s</option></select></label>
       <div class="dupla"><label>Dificuldade dos bots<select id="dif"><option value="facil">Fácil</option><option value="normal" selected>Normal</option><option value="dificil">Difícil</option><option value="apokolips">Apokolips</option></select></label>
       <label>Quem assiste<select id="ver"><option value="todos" selected>Todas as partidas dos jogadores</option><option value="propria">Cada um vê a sua</option></select></label></div>
-      <button id="comecar">Começar partida</button>
     </div>
     <div class="box"><h3 id="tituloLista">Na sala</h3><div id="listaSala"></div></div>
   </div>
@@ -560,7 +563,7 @@ em.bvida{color:#4ade80}em.bdano{color:#ff9f1c}
     <div class="box" id="caixaEquipe"><h2 id="tituloForm">Ajustem as formações</h2><h3 id="donoTime">Sua equipe</h3><div id="time"></div>
       <div id="avisoPos"></div>
       <div id="sinergia"></div>
-      <details id="ajuda"><summary>Classes, traits e sinergias</summary><h4>Classes</h4><ul class=""><li>🥊 Brawler<span>Frente. <em class="bvida">+10% de vida</em>, resiste a Sorcerer</span></li><li>🗡️ Assassin<span>Pontas. Ataca atrás e acerta quem tem Esquivo</span></li><li>🔮 Sorcerer<span>Atrás. <em class="bdano">Mais dano</em> em vida cheia ou imobilizado</span></li><li>🃏 Jester<span>Qualquer lugar. Copia a classe da posição</span></li></ul><h4>Golpe final</h4><ul class=""><li>💫 Nocauteador<span>3 pts · <em class="bdano">+20% de dano</em></span></li><li>💀 Executor<span>4 pts · <em class="bdano">+10% de dano</em></span></li><li>☄️ Destruidor<span>5 pts</span></li></ul><h4>Traits</h4><ul class=""><li>⛓️ Imobilizador<span>Imobiliza muito mais</span></li><li>💨 Esquivo<span>Desvia 60% das vezes</span></li><li>🎯 Oportunista<span>Mira em alvos vulneráveis</span></li><li>🔥 Vingativo<span>Revida e nunca erra</span></li><li>🐺 Lobo Solitário<span>Iguala o nível da equipe. Último de pé: <em class="bvida">cura 25%</em> e <em class="bdano">+15% de dano</em></span></li></ul><h4>✨ Sinergias</h4><ul class="sin"><li>3 do mesmo grupo<span><em class="bvida">+5% vida</em></span></li><li>3 + 3<span><em class="bvida">+10% vida</em></span></li><li>4 + 2<span><em class="bdano">+5% dano</em> · <em class="bvida">+5% vida nos 4</em></span></li><li>5 + 1<span><em class="bvida">+5% vida</em> · <em class="bdano">+5% dano</em></span></li><li>6 iguais<span><em class="bvida">+10% vida</em> · <em class="bdano">+5% dano</em></span></li><li>Todos diferentes<span><em class="bvida">+7% vida</em> · <em class="bdano">+3% dano</em></span></li></ul></details>
+      <details id="ajuda"><summary>Classes, traits e sinergias</summary><h4>Classes</h4><ul class=""><li>🥊 Brawler<span>Frente. <em class="bvida">+10% de vida</em>, resiste a Sorcerer</span></li><li>🗡️ Assassin<span>Pontas. Ataca atrás e acerta quem tem Esquivo</span></li><li>🔮 Sorcerer<span>Atrás. <em class="bdano">Mais dano</em> em vida cheia ou imobilizado</span></li><li>🃏 Jester<span>Qualquer lugar. Copia a classe da posição</span></li></ul><h4>Golpe final</h4><ul class=""><li>💫 Nocauteador<span>3 pts · <em class="bdano">+15% de dano</em></span></li><li>💀 Executor<span>4 pts · <em class="bdano">+10% de dano</em></span></li><li>☄️ Destruidor<span>5 pts · <em class="bdano">+5% de dano</em></span></li></ul><h4>Traits</h4><ul class=""><li>⛓️ Imobilizador<span>Imobiliza muito mais</span></li><li>💨 Esquivo<span>Desvia 60% das vezes; <em class="bvida">70% se for o último de pé</em></span></li><li>🎯 Oportunista<span>Mira em alvos vulneráveis</span></li><li>🔥 Vingativo<span>Revida e nunca erra</span></li><li>🐺 Lobo Solitário<span>Iguala o nível da equipe. Último de pé: <em class="bvida">cura 25%</em> e <em class="bdano">+15% de dano</em></span></li></ul><h4>✨ Sinergias</h4><ul class="sin"><li>3 do mesmo grupo<span><em class="bvida">+5% vida</em></span></li><li>3 + 3<span><em class="bvida">+10% vida</em></span></li><li>4 + 2<span><em class="bdano">+5% dano</em> · <em class="bvida">+5% vida nos 4</em></span></li><li>5 + 1<span><em class="bvida">+5% vida</em> · <em class="bdano">+5% dano</em></span></li><li>6 iguais<span><em class="bvida">+10% vida</em> · <em class="bdano">+5% dano</em></span></li><li>Todos diferentes<span><em class="bvida">+7% vida</em> · <em class="bdano">+3% dano</em></span></li></ul></details>
       <div style="margin-bottom:4px">Formação</div>
       <div class="linha"><select id="formacao" aria-label="Formação"><option>3-3</option><option>2-4</option><option>4-2</option></select>
       <button class="dica" type="button" aria-label="Dica">!<span>A linha de trás é atacada com menos frequência que a da frente</span></button></div>
@@ -583,7 +586,7 @@ em.bvida{color:#4ade80}em.bdano{color:#ff9f1c}
         <div id="grupo"></div>
         <div id="bloqueio" class="esconde"></div>
         <div id="minhasMoedas"></div>
-        <div class="linha" style="justify-content:center"><button id="mais1">+1</button><button id="mais5">+5</button><input id="custom" type="number" min="1" max="100" placeholder="Valor" style="width:96px;padding-left:6px;padding-right:6px;text-align:center"><button id="darValor">Dar lance</button><button id="passar">Passar ⏭</button></div>
+        <div class="linha" id="barraLance" style="justify-content:center"><button id="mais1">+1</button><button id="mais5">+5</button><input id="custom" type="number" inputmode="numeric" min="1" max="100" placeholder="Valor" aria-label="Valor do lance"><button id="darValor">Dar lance</button><button id="passar">Passar ⏭</button></div>
         <div id="quem" style="margin-top:8px;font-size:13px"></div>
         <div id="log"></div>
       </div>
@@ -609,28 +612,28 @@ em.bvida{color:#4ade80}em.bdano{color:#ff9f1c}
 // Cada linha é um nível de força (1 = mais fraco ... 6 = entidades cósmicas). Edite à vontade.
 const PERSONAGENS = {
 marvel: [
-"Yelena Belova,Senhor das Estrelas,Gamora,Soldado Invernal,Rocket,Viúva Negra,Gavião Arqueiro,Justiceiro,Falcão,Mantis,Elektra,Kate Bishop,Máquina de Combate,Gata Negra,Mercenário,Kraven,Drax,jeff-shark=Jeff Tubarão,garota-lua=Garota-Lua,Jia Jing",
-"Demolidor,Shang-Chi,Homem-Formiga,Vespa,Capitão América,Homem-Aranha,Pantera Negra,Wolverine,Deadpool,Groot,Punho de Ferro,Luke Cage,Ciclope,Fera,Noturno,Gambit,Venom,Duende Verde,Doutor Octopus,Caveira Vermelha,Colossus,Psylocke,Nebulosa,cavaleiro-da-lua=Cavaleiro da Lua,blade=Blade,devil-dino=Dino Demônio,miles-morales=Miles Morales,morbius=Morbius,mercurio=Mercúrio,jubileu=Jubileu,mistica=Mística,manto-e-adaga=Manto e Adaga,garota-esquilo=Garota-Esquilo,anjo=Anjo,rei-do-crime=Rei do Crime,mulher-aranha=Mulher-Aranha,elsa-bloodstone=Elsa Bloodstone,rhino=Rhino,mysterio=Mysterio,abutre=Abutre,porco-aranha=Porco-Aranha,peni-parker=Peni Parker,lider=Líder,duende-macabro=Duende Macabro,x-23=X-23,rapina=Rapina,treinador=Treinador,sprite=Sprite,escorpiao=Escorpião",
-"Homem de Ferro,Mulher-Hulk,Visão,Tempestade,Vampira,Homem de Gelo,Coisa,Tocha Humana,Senhor Fantástico,Mulher Invisível,Namor,Carnificina,Emma Frost,Cable,Magia,Ultron,dracula=Drácula,agatha-agnes=Agatha Harkness,wiccano=Wiccano,valquiria=Valquíria,heimdall=Heimdall,super-skrull=Super-Skrull,modok=MODOK,homem-areia=Homem-Areia,anti-venom=Anti-Venom,electro=Electro,sr-negativo=Sr. Negativo,mancha=Mancha,noh-varr=Noh-Varr,eros=Eros,sersi=Sersi,druig=Druig,phastos=Phastos,kingo=Kingo,ajak=Ajak,Baldur,Sif,homem-aranha-2099=Homem-Aranha 2099",
-"Hulk,Thor,Capitã Marvel,Magneto,Doutor Estranho,Feiticeira Escarlate,Professor X,Loki,Hércules,Nova,Raio Negro,Adam Warlock,Jean Grey,Apocalipse,Dormammu,Ronan,Motoqueiro Fantasma,Hela,Kang,Surfista Prateado,hulk-vermelho=Hulk Vermelho,gorr=Gorr,angela=Angela,juggernaut=Juggernaut,foton=Fóton,blue-marvel=Blue Marvel,bill-raio-beta=Bill Raio Beta,abominavel=Abominável,magnum=Magnum,red-she-hulk=Mulher-Hulk Vermelha,capitao-britania=Capitão Britânia,vulcan=Vulcano,ikaris=Ikaris,thena=Thena,makkari=Makkari,gilgamesh=Gilgamesh,Destruidor,Desak,arma-h=Arma H",
-"Thanos,Doutor Destino,Mephisto,Franklin Richards,Sentinela,Odin,Galactus,Knull,Legião,Força Fênix,Homem Molecular,surtur=Surtur,annihilus=Annihilus,vigia=Vigia,gladiador=Gladiador,zeus=Zeus,ego-planet=Ego o Planeta Vivo,Mangog",
-"Tribunal Vivo,One Above All,Beyonder,Eternidade,Morte,Infinito,Oblivion"
+"Yelena Belova,Senhor das Estrelas,Gamora,Soldado Invernal,Rocket,Viúva Negra,Gavião Arqueiro,Justiceiro,Falcão,Mantis,Elektra,Kate Bishop,Máquina de Combate,Gata Negra,Mercenário,Kraven,Drax,jeff-shark=Jeff Tubarão,garota-lua=Garota-Lua,Jia Jing,herbie=H.E.R.B.I.E.",
+"Demolidor,Shang-Chi,Homem-Formiga,Vespa,Capitão América,Homem-Aranha,Pantera Negra,Wolverine,Deadpool,Groot,Punho de Ferro,Luke Cage,Ciclope,Fera,Noturno,Gambit,Venom,Duende Verde,Doutor Octopus,Caveira Vermelha,Colossus,Psylocke,Nebulosa,cavaleiro-da-lua=Cavaleiro da Lua,blade=Blade,devil-dino=Dino Demônio,miles-morales=Miles Morales,morbius=Morbius,mercurio=Mercúrio,jubileu=Jubileu,mistica=Mística,manto-e-adaga=Manto e Adaga,garota-esquilo=Garota-Esquilo,anjo=Anjo,rei-do-crime=Rei do Crime,mulher-aranha=Mulher-Aranha,elsa-bloodstone=Elsa Bloodstone,rhino=Rhino,mysterio=Mysterio,abutre=Abutre,porco-aranha=Porco-Aranha,peni-parker=Peni Parker,lider=Líder,duende-macabro=Duende Macabro,x-23=X-23,rapina=Rapina,treinador=Treinador,sprite=Sprite,escorpiao=Escorpião,Luna Snow,White Fox",
+"Homem de Ferro,Mulher-Hulk,Visão,Tempestade,Vampira,Homem de Gelo,Coisa,Tocha Humana,Senhor Fantástico,Mulher Invisível,Namor,Carnificina,Emma Frost,Cable,Magia,Ultron,dracula=Drácula,agatha-agnes=Agatha Harkness,wiccano=Wiccano,valquiria=Valquíria,heimdall=Heimdall,super-skrull=Super-Skrull,modok=MODOK,homem-areia=Homem-Areia,anti-venom=Anti-Venom,electro=Electro,sr-negativo=Sr. Negativo,mancha=Mancha,noh-varr=Noh-Varr,eros=Eros,sersi=Sersi,druig=Druig,phastos=Phastos,kingo=Kingo,ajak=Ajak,Baldur,Sif,homem-aranha-2099=Homem-Aranha 2099,Sylvie Lushton",
+"Hulk,Thor,Capitã Marvel,Magneto,Doutor Estranho,Feiticeira Escarlate,Professor X,Loki,Hércules,Nova,Raio Negro,Adam Warlock,Jean Grey,Apocalipse,Dormammu,Ronan,Motoqueiro Fantasma,Hela,Kang,Surfista Prateado,hulk-vermelho=Hulk Vermelho,gorr=Gorr,angela=Angela,juggernaut=Juggernaut,foton=Fóton,blue-marvel=Blue Marvel,bill-raio-beta=Bill Raio Beta,abominavel=Abominável,magnum=Magnum,red-she-hulk=Mulher-Hulk Vermelha,capitao-britania=Capitão Britânia,vulcan=Vulcano,ikaris=Ikaris,thena=Thena,makkari=Makkari,gilgamesh=Gilgamesh,Destruidor,Desak,arma-h=Arma H,Khonshu,Bast,Sekhmet,blackheart=Coração Negro,ninrod=Nimrod,Terrax,Clea,Hyperion,dente-de-sabre=Dentes de Sabre,Encantor",
+"Thanos,Doutor Destino,Mephisto,Franklin Richards,Sentinela,Odin,Galactus,Knull,Legião,Força Fênix,Homem Molecular,surtur=Surtur,annihilus=Annihilus,vigia=Vigia,gladiador=Gladiador,zeus=Zeus,ego-planet=Ego o Planeta Vivo,Mangog,onslaught=Massacre,Shuma-Gorath",
+"Tribunal Vivo,One Above All,Beyonder,Eternidade,Morte,Infinito,Oblivion,Nêmesis,Primeiro Firmamento,Rei do Caos,Mão Vazia,The Fulcrum"
 ],
 dc: [
 "Arqueiro Verde,Canário Negro,Robin,Batgirl,Caçadora,Arlequina,Pistoleiro,Mulher-Gato,Questão,Katana,Charada,Pinguim,Coringa,Ricardito,Besouro Azul,Duas-Caras",
-"Asa Noturna,Capuz Vermelho,Batman,Exterminador,Ciborgue,Mutano,Estelar,Gladiador Dourado,Homem-Elástico,Hera Venenosa,Bane,Senhor Frio,Ra's al Ghul,Aquaman,Mulher-Gavião,Gavião Negro,Espantalho,Metamorfo,Crocodilo,Cheetah,Lex Luthor,terra=Terra,super-choque=Super Choque,homem-morcego=Morcego Humano,cara-de-barro=Cara de Barro,arraia-negra=Arraia Negra,capitao-bumerangue=Capitão Bumerangue,homem-brinquedo=Homem-Brinquedo,batwoman=Batwoman,capitao-frio=Capitão Frio,pacificador=Pacificador,vigilante=Vigilante,wesley-dodds=Wesley Dodds,homem-hora=Homem-Hora",
-"Zatanna,Ravena,Supergirl,Superboy,Lanterna Verde John Stewart,Sinestro,Brainiac,Nuclear,Átomo,Poderosa,Gorila Grodd,Lobo,mera=Mera,tubarao-rei=Tubarão-Rei,raio-negro-dc=Raio Negro (DC),vixen=Vixen,tornado-vermelho=Tornado Vermelho,solomon-grundy=Solomon Grundy,flash-garrick=Flash (Jay Garrick)",
-"Superman,Mulher-Maravilha,Flash,Flash Reverso,Caçador de Marte,Apocalipse (Doomsday),Lanterna Verde Hal Jordan,Shazam,Adão Negro,Senhor Destino,General Zod,Órion,Senhor Milagre,Constantine,Monstro do Pântano,Circe,Etrigan,Capitão Átomo,Grande Barda,despero=Despero,eclipso=Eclipso,larfleeze=Larfleeze,savitar=Savitar,pandora=Pandora,alan-scott=Alan Scott,atrocitus=Atrocitus,wally-west=Wally West,godspeed=Godspeed,fernus=Fernus",
-"Darkseid,Trigon,Doutor Manhattan,Antimonitor,Parallax,Mxyzptlk,Ares,Nekron,Monitor,Fantasma Estranho,morte-velocista=Flash Negro",
+"Asa Noturna,Capuz Vermelho,Batman,Exterminador,Ciborgue,Mutano,Estelar,Gladiador Dourado,Homem-Elástico,Hera Venenosa,Bane,Senhor Frio,Ra's al Ghul,Aquaman,Mulher-Gavião,Gavião Negro,Espantalho,Metamorfo,Crocodilo,Cheetah,Lex Luthor,terra=Terra,super-choque=Super Choque,homem-morcego=Morcego Humano,cara-de-barro=Cara de Barro,arraia-negra=Arraia Negra,capitao-bumerangue=Capitão Bumerangue,homem-brinquedo=Homem-Brinquedo,batwoman=Batwoman,capitao-frio=Capitão Frio,pacificador=Pacificador,vigilante=Vigilante,wesley-dodds=Wesley Dodds,homem-hora=Homem-Hora,Vandal Savage,Lady Shiva,thalia-al-ghul=Talia al Ghul",
+"Zatanna,Ravena,Supergirl,Superboy,Lanterna Verde John Stewart,Sinestro,Brainiac,Nuclear,Átomo,Poderosa,Gorila Grodd,Lobo,mera=Mera,tubarao-rei=Tubarão-Rei,raio-negro-dc=Raio Negro (DC),vixen=Vixen,tornado-vermelho=Tornado Vermelho,solomon-grundy=Solomon Grundy,flash-garrick=Flash (Jay Garrick),killer-frost=Nevasca",
+"Superman,Mulher-Maravilha,Flash,Flash Reverso,Caçador de Marte,Apocalipse (Doomsday),Lanterna Verde Hal Jordan,Shazam,Adão Negro,Senhor Destino,General Zod,Órion,Senhor Milagre,Constantine,Monstro do Pântano,Circe,Etrigan,Capitão Átomo,Grande Barda,despero=Despero,eclipso=Eclipso,larfleeze=Larfleeze,savitar=Savitar,pandora=Pandora,alan-scott=Alan Scott,atrocitus=Atrocitus,wally-west=Wally West,godspeed=Godspeed,fernus=Fernus,corredor-negro=Corredor Negro,blackhand=Mão Negra,Pai Celestial,Metron",
+"Darkseid,Trigon,Doutor Manhattan,Antimonitor,Parallax,Mxyzptlk,Ares,Nekron,Monitor,Fantasma Estranho,morte-velocista=Flash Negro,world-forger=Forjador de Mundos,Upside-Down Man,Imperiex,Yuga Khan",
 "A Presença,Espectro,Lúcifer,Perpétua,Sonho dos Perpétuos,Morte dos Perpétuos,Pralaya,Miguel Demiurgos,A Grande Escuridão,Elaine Belloc"
 ],
 // variantes: "nome-do-arquivo=Nome mostrado"
 variantes: [
 "aranha-humana=Aranha Humana,homem-aranha-noir=Homem-Aranha Noir,homem-aranha-superior=Homem-Aranha Superior,capitao-america-hydra=Capitão América da Hidra,homem-de-ferro-extremis=Homem de Ferro Extremis,wolverine-arma-x=Wolverine Arma X,old-man-logan=Velho Logan,superman-red-sun=Superman Entre a Foice e o Martelo,capita-peggy=Capitã Carter,nomade=Nômade,thomas-wayne=Batman Thomas Wayne,spidergwen=Spider-Gwen",
 "arachknight=Cavaleiro Aranha,batman-grim-knight=Batman Cavaleiro Implacável,batman-que-ri=O Batman que Ri,homem-aranha-simbionte=Homem-Aranha Simbionte,venompool=Venompool,justiceiro-war-machine=Justiceiro Máquina de Combate,lanterna-verde-batman=Batman Lanterna Verde,maestro-hulk=Hulk Maestro,capitao-america-mjolnir=Capitão América com Mjolnir,gwenpool=Gwenpool,bizarro=Bizarro,superior-ironman=Homem de Ferro Superior,batman-futuro=Batman do Futuro",
-"carnificina-cosmica=Carnificina Cósmica,homem-aranha-capitao-universo=Homem-Aranha Capitão Universo,hulk-world-breaker=Hulk Quebra-Mundos,superman-blue=Superman Azul,superman-reino-do-amanha=Superman do Reino do Amanhã,mulher-maravilha-deusa-da-guerra=Mulher-Maravilha Deusa da Guerra,homem-de-ferro-godkiller=Homem de Ferro Matador de Deuses,wolverine-forca-fenix=Wolverine Força Fênix,hal-jordan-parallax=Hal Jordan Parallax,doutor-estranho-supremo=Doutor Estranho Supremo,hulk-immortal=Hulk Imortal,ciclope-fenix=Ciclope Fênix,blade-cavaleiro-da-lua=Blade Cavaleiro da Lua",
-"hal-jordan-white-lantern=Hal Jordan Lanterna Branco,kyle-rayner-lanterna-branca=Kyle Rayner Lanterna Branco,mulher-maravilha-witching-hour=Mulher-Maravilha da Hora das Bruxas,rei-thor-forca-fenix=Rei Thor Força Fênix,thor-galactus=Thor Galactus,thanos-cubo=Thanos com o Cubo Cósmico,corredor-negro=Corredor Negro,superboy-prime=Superboy Primordial,superman-prime-um-milhao=Superman Primordial Um Milhão,loki-deus-das-historias=Loki Deus das Histórias,aquaman-avatar-azul=Aquaman Avatar Azul,o-criador=O Criador,ultron-odinforce=Ultron com Força de Odin,flash-futuro=Flash do Futuro,morte-escarlate=Morte Escarlate,spirit-spider=Spirit-Spider,hela-misericordiosa=Hela Misericordiosa",
-"god-emperor-doom=Destino Deus Imperador,jean-grey-fenix-branca=Jean Grey Fênix Branca,mandrakk=Mandrakk,milkman-superman=Superman Leiteiro,superman-visitante-estranho=Superman Visitante Estranho,superboy-prime-crisis=Superboy Primordial da Crise,thor-rkt=Thor Rei das Runas,ultron-infinito=Ultron Infinito,venom-rei-de-preto=Venom Rei de Preto,cosmic-iron-man=Homem de Ferro Cósmico,wally-cadeira-de-mobius=Wally West na Cadeira Mobius,motoqueiro-fantasma-cosmico=Motoqueiro Fantasma Cósmico,surfista-negro=Surfista Negro,venom-enigma=Venom Força Enigma,lex-luthor-apex=Lex Luthor Apex,thanos-rei=Thanos Rei,god-carnage=God Carnage,old-king-thor=Velho Rei Thor",
+"carnificina-cosmica=Carnificina Cósmica,homem-aranha-capitao-universo=Homem-Aranha Capitão Universo,hulk-world-breaker=Hulk Quebra-Mundos,superman-blue=Superman Azul,superman-reino-do-amanha=Superman do Reino do Amanhã,mulher-maravilha-deusa-da-guerra=Mulher-Maravilha Deusa da Guerra,homem-de-ferro-godkiller=Homem de Ferro Matador de Deuses,wolverine-forca-fenix=Wolverine Força Fênix,hal-jordan-parallax=Hal Jordan Parallax,doutor-estranho-supremo=Doutor Estranho Supremo,hulk-immortal=Hulk Imortal,ciclope-fenix=Ciclope Fênix,blade-cavaleiro-da-lua=Blade Cavaleiro da Lua,Assassin Spider,old-hawkeye=Velho Gavião Arqueiro,Chasm,King Robin",
+"hal-jordan-white-lantern=Hal Jordan Lanterna Branco,kyle-rayner-lanterna-branca=Kyle Rayner Lanterna Branco,mulher-maravilha-witching-hour=Mulher-Maravilha da Hora das Bruxas,rei-thor-forca-fenix=Rei Thor Força Fênix,thor-galactus=Thor Galactus,thanos-cubo=Thanos com o Cubo Cósmico,superboy-prime=Superboy Primordial,superman-prime-um-milhao=Superman Primordial Um Milhão,loki-deus-das-historias=Loki Deus das Histórias,aquaman-avatar-azul=Aquaman Avatar Azul,o-criador=O Criador,ultron-odinforce=Ultron com Força de Odin,flash-futuro=Flash do Futuro,morte-escarlate=Morte Escarlate,spirit-spider=Spirit-Spider,hela-misericordiosa=Hela Misericordiosa,Namor Fênix,ghost-phanter=Ghost Panther,iron-hammer=Martelo de Ferro,soldier-supreme=Soldado Supremo,red-goblin=Duende Vermelho,spider-carnage=Carnificina-Aranha,batman-devastor=Batman Devastador,batman-drowned=Batman Afogado,batman-merciless=Batman Impiedoso,batman-murder-machine=Batman Máquina Assassina,B-Rex,batman-mindhunter=Batman Caçador de Mentes",
+"god-emperor-doom=Destino Deus Imperador,jean-grey-fenix-branca=Jean Grey Fênix Branca,mandrakk=Mandrakk,milkman-superman=Superman Leiteiro,superman-visitante-estranho=Superman Visitante Estranho,superboy-prime-crisis=Superboy Primordial da Crise,thor-rkt=Thor Rei das Runas,ultron-infinito=Ultron Infinito,venom-rei-de-preto=Venom Rei de Preto,cosmic-iron-man=Homem de Ferro Cósmico,wally-cadeira-de-mobius=Wally West na Cadeira Mobius,motoqueiro-fantasma-cosmico=Motoqueiro Fantasma Cósmico,surfista-negro=Surfista Negro,venom-enigma=Venom Força Enigma,lex-luthor-apex=Lex Luthor Apex,thanos-rei=Thanos Rei,god-carnage=God Carnage,old-king-thor=Velho Rei Thor,king-hyperion=Rei Hyperion,composite-superman=Superman Composto,dark-father=Pai das Trevas,last-sun=Último Sol,Superdoom",
 "hulk-one-bellow-all=Hulk O Abaixo de Todos,superman-cas=Superman da Armadura Cósmica,the-darkest-knight=O Cavaleiro Mais Sombrio,mulher-maravilha-anti-crisis=Mulher-Maravilha Anticrise,thanos-coracao-do-universo=Thanos Coração do Universo,imperador-coringa=Imperador Coringa"
 ],
 // Outros Universos (liga na sala, subgrupo por subgrupo)
@@ -639,37 +642,36 @@ outros: [
 "billy-butcher=Billy Butcher,soldier-boy=Soldier Boy,a-train=A-Train,luz-estrela=Luz-Estrela,kimiko=Kimiko",
 "atom-eve=Atom Eve,oliver-grayson=Oliver Grayson,homelander=Homelander,black-noir=Black Noir,mulher-spawn=Mulher-Spawn,gunslinger-spawn=Gunslinger Spawn,plague-spawn=Plague Spawn,rainha-maeve=Rainha Maeve,hellboy=Hellboy,liz-sherman=Liz Sherman",
 "spawn=Spawn,omni-man=Omni-Man,conquista=Conquista,corredor-espacial=Corredor Espacial,tech-jacket=Tech Jacket,allen-the-alien=Allen the Alien,anissa=Anissa,monolith-spawn=Monolith Spawn,mark-sinistro=Mark Sinistro,mark-moicano=Mark Moicano,mark-viltrumita=Mark Viltrumita,omni-mark=Omni-Mark,violator=Violator,redeemer=Redeemer,rasputin=Rasputin,mark=Mark Grayson",
-"thragg=Thragg,battle-beast=Battle Beast,mark-imperador=Mark Imperador,maskara=Máskara,maskara-coringa=Máskara Coringa,omega-spawn=Omega Spawn,atom-eve-sem-limitador=Atom Eve sem Limitador,malebolgia=Malebolgia",
-"divine-spawn=Divine Spawn"
+"thragg=Thragg,battle-beast=Battle Beast,mark-imperador=Mark Imperador,maskara=Máskara,maskara-coringa=Máskara Coringa,omega-spawn=Omega Spawn,atom-eve-sem-limitador=Atom Eve sem Limitador,malebolgia=Malebolgia,doctor-strange-fate=Doutor Estranho Destino,Sinistron,Speed Demon",
+"divine-spawn=Divine Spawn,Thanoseid"
 ]};
 // Cada personagem: Nome:XYZ →  X = classe (B brawler, A assassin, S sorcerer, J jester)
 //                        Y = trait principal (N nocauteador, M executor, D destruidor)
 //                        Z = sub-trait (I imobilizador, E esquivo, O oportunista, V vingativo, L lobo solitário)
 const GRUPOS = {
 marvel:{
-"Sem grupo":"Jeff Tubarão:JME,Dino Demônio:BME,Garota-Lua:JMO",
-"Vingadores":"Capitão América:BNV,Homem de Ferro:SNO,Thor:BNE,Hulk:BNV,Viúva Negra:AMI,Gavião Arqueiro:SNO,Kate Bishop:SMO,Falcão:JNE,Máquina de Combate:SNO,Visão:JNE,Capitã Marvel:BNV,Homem-Formiga:JNE,Vespa:AME,Pantera Negra:AME,Mulher-Hulk:BNE,Feiticeira Escarlate:SDI,Doutor Estranho:SDI,Mercúrio:AME,Wiccano:SNI,Hulk Vermelho:BNI,Fóton:SMO,Blue Marvel:BNI,Bill Raio Beta:BME,Noh-Varr:ANV,Magnum:BNI,Capitão Britânia:BNV",
+"Sem grupo":"Jeff Tubarão:JME,Dino Demônio:BME,Garota-Lua:JMO,Luna Snow:SNI,White Fox:SME",
+"Vingadores":"Capitão América:BNV,Homem de Ferro:SNO,Thor:BNE,Hulk:BNV,Viúva Negra:AMI,Gavião Arqueiro:SNO,Kate Bishop:SMO,Falcão:JNE,Máquina de Combate:SNO,Visão:JNE,Capitã Marvel:BNV,Homem-Formiga:JNE,Vespa:AME,Pantera Negra:AME,Mulher-Hulk:BNE,Feiticeira Escarlate:SDI,Doutor Estranho:SDI,Mercúrio:AME,Wiccano:SNI,Hulk Vermelho:BNI,Fóton:SMO,Blue Marvel:BNI,Bill Raio Beta:BME,Noh-Varr:ANV,Magnum:BNI,Capitão Britânia:BNV,Hyperion:BNV",
 "X-Men":"Wolverine:BML,Ciclope:SNE,Fera:BNE,Noturno:AME,Gambit:JNO,Colossus:BNI,Psylocke:AMV,Tempestade:SMI,Vampira:BMI,Homem de Gelo:SMI,Emma Frost:SMI,Cable:JMO,Magia:SMO,Professor X:SDI,Jean Grey:SDI,Legião:SDI,Jubileu:SMI,Anjo:JNE,Magneto:SDV,X-23:AMV,Vulcano:SDV,Jia Jing:AME",
-"Quarteto Fantástico":"Coisa:BNV,Tocha Humana:SME,Senhor Fantástico:JMI,Mulher Invisível:SME,Franklin Richards:SDE",
+"Quarteto Fantástico":"Coisa:BNV,Tocha Humana:SME,Senhor Fantástico:JMI,Mulher Invisível:SME,Franklin Richards:SDE,H.E.R.B.I.E.:JNI",
 "Guardiões da Galáxia":"Senhor das Estrelas:AMO,Gamora:AMV,Rocket:SMO,Drax:BMV,Mantis:SMI,Groot:BNI,Nebulosa:AMO,Nova:JNE,Adam Warlock:SNE,Angela:BME",
 "Aranhaverso":"Homem-Aranha:JNI,Gata Negra:AME,Venom:BNV,Carnificina:BMV,Miles Morales:AMI,Mulher-Aranha:JMI,Porco-Aranha:JME,Peni Parker:JNO,Anti-Venom:BMI,Homem-Aranha 2099:AME",
-"Defensores":"Demolidor:AML,Shang-Chi:BNE,Punho de Ferro:BNI,Luke Cage:BNV,Namor:BNV,Surfista Prateado:JNL,Raio Negro:SNE,Hércules:BNE,Manto e Adaga:JNI,Garota-Esquilo:JMO,Mulher-Hulk Vermelha:BMV",
+"Defensores":"Demolidor:AML,Shang-Chi:BNE,Punho de Ferro:BNI,Luke Cage:BNV,Namor:BNV,Surfista Prateado:JNL,Raio Negro:SNE,Hércules:BNE,Manto e Adaga:JNI,Garota-Esquilo:JMO,Mulher-Hulk Vermelha:BMV,Clea:SNI",
 "Anti-heróis":"Justiceiro:JML,Elektra:AME,Deadpool:AMV,Yelena Belova:AMO,Soldado Invernal:AME,Motoqueiro Fantasma:BML,Sentinela:BMI,Cavaleiro da Lua:AML,Blade:AML,Morbius:BME,Elsa Bloodstone:JNO,Arma H:BDV",
-"Vilões":"Mercenário:SMO,Kraven:AMO,Duende Verde:JMO,Doutor Octopus:BNI,Caveira Vermelha:JMO,Ultron:JME,Apocalipse:BME,Dormammu:SMI,Ronan:BNV,Kang:SDO,Thanos:BMV,Doutor Destino:SDI,Mephisto:SDV,Knull:BME,Mística:JNO,Drácula:BMV,Agatha Harkness:SNI,Gorr:AMV,Surtur:BDI,Rei do Crime:BNV,Super-Skrull:JNO,Juggernaut:BNE,Annihilus:JMV,Rhino:BNE,Mysterio:SMI,Abutre:JMO,MODOK:SMI,Homem-Areia:BNV,Electro:SNE,Sr. Negativo:AMO,Líder:SMI,Duende Macabro:JDI,Rapina:AMV,Treinador:JNE,Mancha:SMI,Abominável:BNV,Desak:AMO,Mangog:BDV,Escorpião:BNV",
-"Cósmicos":"Galactus:JDE,Força Fênix:JDI,Homem Molecular:SDO,Tribunal Vivo:JDO,One Above All:JDE,Beyonder:JDE,Eternidade:JDO,Morte:JDV,Infinito:JDE,Oblivion:JDI,Vigia:SDE,Sprite:SNI,Eros:JMI,Sersi:SMO,Druig:SNI,Phastos:SNI,Kingo:SMO,Ajak:SNI,Ikaris:JMV,Thena:BMI,Makkari:AME,Gilgamesh:BNI,Gladiador:BDV,Zeus:SDI,Ego o Planeta Vivo:SDO",
-"Asgard":"Heimdall:BNE,Hela:JMI,Loki:SDE,Odin:BNI,Valquíria:BMV,Baldur:BNE,Sif:BME,Destruidor:BDV"
+"Vilões":"Mercenário:SMO,Kraven:AMO,Duende Verde:JMO,Doutor Octopus:BNI,Caveira Vermelha:JMO,Ultron:JME,Apocalipse:BME,Dormammu:SMI,Ronan:BNV,Kang:SDO,Thanos:BMV,Doutor Destino:SDI,Mephisto:SDV,Knull:BME,Mística:JNO,Drácula:BMV,Agatha Harkness:SNI,Gorr:AMV,Surtur:BDI,Rei do Crime:BNV,Super-Skrull:JNO,Juggernaut:BNE,Annihilus:JMV,Rhino:BNE,Mysterio:SMI,Abutre:JMO,MODOK:SMI,Homem-Areia:BNV,Electro:SNE,Sr. Negativo:AMO,Líder:SMI,Duende Macabro:JDI,Rapina:AMV,Treinador:JNE,Mancha:SMI,Abominável:BNV,Desak:AMO,Mangog:BDV,Escorpião:BNV,Massacre:SDI,Shuma-Gorath:JDI,Coração Negro:SMV,Nimrod:SMO,Terrax:BDV,Dentes de Sabre:BMV",
+"Cósmicos":"Galactus:JDE,Força Fênix:JDI,Homem Molecular:SDO,Tribunal Vivo:JDO,One Above All:JDE,Beyonder:JDE,Eternidade:JDO,Morte:JDV,Infinito:JDE,Oblivion:JDI,Vigia:SDE,Sprite:SNI,Eros:JMI,Sersi:SMO,Druig:SNI,Phastos:SNI,Kingo:SMO,Ajak:SNI,Ikaris:JMV,Thena:BMI,Makkari:AME,Gilgamesh:BNI,Gladiador:BDV,Zeus:SDI,Ego o Planeta Vivo:SDO,Khonshu:AMV,Bast:AME,Sekhmet:BMV,Nêmesis:SDO,Primeiro Firmamento:SDI,Rei do Caos:SDV,Mão Vazia:SMI,The Fulcrum:SNE",
+"Asgard":"Heimdall:BNE,Hela:JMI,Loki:SDE,Odin:BNI,Valquíria:BMV,Baldur:BNE,Sif:BME,Destruidor:BDV,Encantor:SNI,Sylvie Lushton:SMO"
 },
 dc:{
 "Liga da Justiça":"Superman:BNV,Mulher-Maravilha:BME,Batman:AML,Flash:AME,Aquaman:BNV,Caçador de Marte:JME,Ciborgue:SNI,Arqueiro Verde:SMO,Canário Negro:JNI,Mulher-Gavião:BMV,Shazam:SNI,Capitão Átomo:SNE,Nuclear:SNI,Gladiador Dourado:JME,Homem-Elástico:JMI,Metamorfo:JNI,Mera:SNI,Raio Negro (DC):SNI,Vixen:JNE,Tornado Vermelho:SNI,Supergirl:BNV,Questão:AML,Wally West:JNE",
 "Jovens Titãs":"Robin:AME,Mutano:JNE,Estelar:SNI,Ravena:SNI,Ricardito:SNO,Superboy:BNE,Besouro Azul:JNV,Terra:SNI,Super Choque:SMI",
 "Bat-Família":"Asa Noturna:AME,Capuz Vermelho:AML,Batgirl:AMI,Caçadora:AMV,Mulher-Gato:AME,Batwoman:BME",
-"Lanternas":"Lanterna Verde Hal Jordan:SDI,Lanterna Verde John Stewart:SMI,Sinestro:SNV,Parallax:JDO,Nekron:JDO,Larfleeze:SDE,Atrocitus:BMV",
-"Esquadrão Suicida":"Arlequina:JNI,Pistoleiro:SME,Katana:AME,Exterminador:AML,Crocodilo:BME,Capitão Bumerangue:JNO,Tubarão-Rei:BME,Pacificador:JMO,Vigilante:AMV",
-"Liga Sombria":"Zatanna:SNI,Constantine:SDE,Senhor Destino:SDI,Monstro do Pântano:BNI,Etrigan:BMV,Fantasma Estranho:JME,Pandora:SDE",
-"Novos Deuses":"Órion:BMV,Senhor Milagre:AME,Grande Barda:BNI,Darkseid:BDV",
-"Vilões":"Charada:SMO,Pinguim:SNO,Coringa:JMV,Duas-Caras:JNO,Hera Venenosa:SNI,Bane:BNE,Senhor Frio:SNI,Ra's al Ghul:AMO,Espantalho:SNI,Cheetah:AMO,Lex Luthor:SNO,Brainiac:SNI,Gorila Grodd:BMI,Flash Reverso:AMV,Apocalipse (Doomsday):BME,General Zod:BMV,Circe:SDI,Trigon:SMI,Ares:BMV,Morcego Humano:AMO,Cara de Barro:JNI,Arraia Negra:JMO,Homem-Brinquedo:JNI,Capitão Frio:SNI,Solomon Grundy:BNI,Despero:SDO,Eclipso:SMO,Adão Negro:SML,Savitar:AME,Godspeed:AME,Fernus:BDV",
-"Sem grupo":"Lobo:BML",
-"Cósmicos":"Doutor Manhattan:SDI,Antimonitor:JDE,Mxyzptlk:SDE,Monitor:SNI,A Presença:JDI,Lúcifer:JDV,Perpétua:JDI,Sonho dos Perpétuos:JNI,Morte dos Perpétuos:JDE,Pralaya:JDI,Miguel Demiurgos:JDI,A Grande Escuridão:JDV,Elaine Belloc:JDV,Flash Negro:AME",
+"Lanternas":"Lanterna Verde Hal Jordan:SDI,Lanterna Verde John Stewart:SMI,Sinestro:SNV,Parallax:JDO,Nekron:JDO,Larfleeze:SDE,Atrocitus:BMV,Mão Negra:SMV",
+"Esquadrão Suicida":"Arlequina:JNI,Pistoleiro:SME,Katana:AME,Exterminador:AML,Crocodilo:BME,Capitão Bumerangue:JNO,Tubarão-Rei:BME,Pacificador:JMO,Vigilante:AMV,Lobo:BML",
+"Liga Sombria":"Zatanna:SNI,Constantine:SDE,Senhor Destino:SDI,Monstro do Pântano:BNI,Etrigan:BMV,Fantasma Estranho:JME,Pandora:SDE,Upside-Down Man:SMI",
+"Novos Deuses":"Órion:BMV,Senhor Milagre:AME,Grande Barda:BNI,Darkseid:BDV,Corredor Negro:AMO,Pai Celestial:SNE,Metron:SNO,Yuga Khan:BDV",
+"Vilões":"Charada:SMO,Pinguim:SNO,Coringa:JMV,Duas-Caras:JNO,Hera Venenosa:SNI,Bane:BNE,Senhor Frio:SNI,Ra's al Ghul:AMO,Espantalho:SNI,Cheetah:AMO,Lex Luthor:SNO,Brainiac:SNI,Gorila Grodd:BMI,Flash Reverso:AMV,Apocalipse (Doomsday):BME,General Zod:BMV,Circe:SDI,Trigon:SMI,Ares:BMV,Morcego Humano:AMO,Cara de Barro:JNI,Arraia Negra:JMO,Homem-Brinquedo:JNI,Capitão Frio:SNI,Solomon Grundy:BNI,Despero:SDO,Eclipso:SMO,Adão Negro:SML,Savitar:AME,Godspeed:AME,Fernus:BDV,Nevasca:SNI,Vandal Savage:BMV,Lady Shiva:AME,Talia al Ghul:AMO",
+"Cósmicos":"Doutor Manhattan:SDI,Antimonitor:JDE,Mxyzptlk:SDE,Monitor:SNI,A Presença:JDI,Lúcifer:JDV,Perpétua:JDI,Sonho dos Perpétuos:JNI,Morte dos Perpétuos:JDE,Pralaya:JDI,Miguel Demiurgos:JDI,A Grande Escuridão:JDV,Elaine Belloc:JDV,Flash Negro:AME,Forjador de Mundos:SDI,Imperiex:BDV",
 "Sociedade da Justiça":"Poderosa:BNI,Gavião Negro:BMV,Espectro:JDV,Átomo:AME,Wesley Dodds:SNI,Homem-Hora:BNE,Flash (Jay Garrick):AME,Alan Scott:SDE"
 },
 outros:{
@@ -678,16 +680,16 @@ outros:{
 "Invencível":"Atom Eve:SNI,Oliver Grayson:JNO,Omni-Man:BMV,Conquista:BDV,Corredor Espacial:JNO,Tech Jacket:SNI,Allen the Alien:BNI,Anissa:BNI,Thragg:BDV,Battle Beast:BMV,Mark Imperador:JDI,Mark Grayson:BMV",
 "The Boys":"Billy Butcher:BMV,Soldier Boy:BNE,Homelander:JMV,Black Noir:AMV,A-Train:JNE,Luz-Estrela:SNI,Kimiko:AMO,Rainha Maeve:BNE",
 "Máskara":"Máskara:JNE",
-"Variantes+":"Mulher-Spawn:AME,Gunslinger Spawn:JMO,Plague Spawn:SNI,Monolith Spawn:BDV,Mark Sinistro:AMV,Mark Moicano:BNV,Mark Viltrumita:BMV,Omni-Mark:JMV,Máskara Coringa:JME,Omega Spawn:SDE,Atom Eve sem Limitador:SDI,Divine Spawn:SDO"
+"Variantes+":"Mulher-Spawn:AME,Gunslinger Spawn:JMO,Plague Spawn:SNI,Monolith Spawn:BDV,Mark Sinistro:AMV,Mark Moicano:BNV,Mark Viltrumita:BMV,Omni-Mark:JMV,Máskara Coringa:JME,Omega Spawn:SDE,Atom Eve sem Limitador:SDI,Divine Spawn:SDO,Doutor Estranho Destino:SDI,Thanoseid:BDV,Sinistron:JDO,Speed Demon:AME"
 },
 variantes:{
-"Aranhaverso":"Aranha Humana:JMI,Homem-Aranha Noir:AME,Homem-Aranha Superior:JMI,Cavaleiro Aranha:AME,Homem-Aranha Simbionte:BNV,Homem-Aranha Capitão Universo:JNE,Venompool:AMV,Carnificina Cósmica:BMI,Venom Rei de Preto:BMI,Spider-Gwen:AME,Gwenpool:JMO,Venom Força Enigma:JDV,Spirit-Spider:JNE,God Carnage:BMV",
-"Vingadores":"Capitão América da Hidra:BNE,Capitão América com Mjolnir:BNI,Homem de Ferro Extremis:SNE,Homem de Ferro Matador de Deuses:SMO,Homem de Ferro Cósmico:SDE,Justiceiro Máquina de Combate:SMO,Hulk Maestro:BNV,Hulk Quebra-Mundos:BMV,Hulk O Abaixo de Todos:BDV,Capitã Carter:BNV,Nômade:JME,Homem de Ferro Superior:SMI,Doutor Estranho Supremo:SDE,Hulk Imortal:BNV,Motoqueiro Fantasma Cósmico:JME,Surfista Negro:JDL,Blade Cavaleiro da Lua:AMV",
-"X-Men":"Wolverine Arma X:BMV,Velho Logan:BML,Wolverine Força Fênix:BMI,Jean Grey Fênix Branca:SDE,Ciclope Fênix:SDI",
-"Superman":"Superman Entre a Foice e o Martelo:BNI,Superman Azul:SNI,Superman do Reino do Amanhã:BNI,Superman Primordial Um Milhão:BNI,Superman Leiteiro:JNI,Superman Visitante Estranho:SNI,Superman da Armadura Cósmica:BDV,Superboy Primordial:BMV,Superboy Primordial da Crise:BMI,Bizarro:BNV",
-"Bat-Família":"Batman Cavaleiro Implacável:AMO,O Batman que Ri:AMV,Batman Lanterna Verde:SMI,O Cavaleiro Mais Sombrio:JDI,Batman Thomas Wayne:AMV,Batman do Futuro:AMV,Morte Escarlate:AME",
-"Liga da Justiça":"Mulher-Maravilha Deusa da Guerra:BMV,Mulher-Maravilha da Hora das Bruxas:SDI,Mulher-Maravilha Anticrise:BDI,Hal Jordan Parallax:SDE,Hal Jordan Lanterna Branco:SDI,Kyle Rayner Lanterna Branco:SDI,Corredor Negro:AMO,Aquaman Avatar Azul:SDI,Wally West na Cadeira Mobius:SDI,Flash do Futuro:JNE",
-"Vilões":"Thanos com o Cubo Cósmico:SDI,Thanos Coração do Universo:JDO,Destino Deus Imperador:SDE,Mandrakk:JDO,Ultron Infinito:JDE,O Criador:SDI,Ultron com Força de Odin:JDO,Lex Luthor Apex:SDI,Imperador Coringa:SDI,Thanos Rei:BDV",
+"Aranhaverso":"Aranha Humana:JMI,Homem-Aranha Noir:AME,Homem-Aranha Superior:JMI,Cavaleiro Aranha:AME,Homem-Aranha Simbionte:BNV,Homem-Aranha Capitão Universo:JNE,Venompool:AMV,Carnificina Cósmica:BMI,Venom Rei de Preto:BMI,Spider-Gwen:AME,Gwenpool:JMO,Venom Força Enigma:JDV,Spirit-Spider:JNE,God Carnage:BMV,Assassin Spider:AME,Duende Vermelho:BMV,Carnificina-Aranha:BMI,Chasm:SMV",
+"Vingadores":"Capitão América da Hidra:BNE,Capitão América com Mjolnir:BNI,Homem de Ferro Extremis:SNE,Homem de Ferro Matador de Deuses:SMO,Homem de Ferro Cósmico:SDE,Justiceiro Máquina de Combate:SMO,Hulk Maestro:BNV,Hulk Quebra-Mundos:BMV,Hulk O Abaixo de Todos:BDV,Capitã Carter:BNV,Nômade:JME,Homem de Ferro Superior:SMI,Doutor Estranho Supremo:SDE,Hulk Imortal:BNV,Motoqueiro Fantasma Cósmico:JME,Surfista Negro:JDL,Blade Cavaleiro da Lua:AMV,Velho Gavião Arqueiro:AMO,Ghost Panther:BMV,Martelo de Ferro:JNO,Soldado Supremo:JDI",
+"X-Men":"Wolverine Arma X:BMV,Velho Logan:BML,Wolverine Força Fênix:BMI,Jean Grey Fênix Branca:SDE,Ciclope Fênix:SDI,Namor Fênix:BDV",
+"Superman":"Superman Entre a Foice e o Martelo:BNI,Superman Azul:SNI,Superman do Reino do Amanhã:BNI,Superman Primordial Um Milhão:BNI,Superman Leiteiro:JNI,Superman Visitante Estranho:SNI,Superman da Armadura Cósmica:BDV,Superboy Primordial:BMV,Superboy Primordial da Crise:BMI,Bizarro:BNV,Superman Composto:JDV,Último Sol:BMV,Superdoom:BDV",
+"Bat-Família":"Batman Cavaleiro Implacável:AMO,O Batman que Ri:AMV,Batman Lanterna Verde:SMI,O Cavaleiro Mais Sombrio:JDI,Batman Thomas Wayne:AMV,Batman do Futuro:AMV,Morte Escarlate:AME,Batman Devastador:BDV,Batman Afogado:SNI,Batman Impiedoso:BMO,Batman Máquina Assassina:SME,King Robin:AMO,B-Rex:BNV,Batman Caçador de Mentes:JNI,Pai das Trevas:BDI",
+"Liga da Justiça":"Mulher-Maravilha Deusa da Guerra:BMV,Mulher-Maravilha da Hora das Bruxas:SDI,Mulher-Maravilha Anticrise:BDI,Hal Jordan Parallax:SDE,Hal Jordan Lanterna Branco:SDI,Kyle Rayner Lanterna Branco:SDI,Aquaman Avatar Azul:SDI,Wally West na Cadeira Mobius:SDI,Flash do Futuro:JNE",
+"Vilões":"Thanos com o Cubo Cósmico:SDI,Thanos Coração do Universo:JDO,Destino Deus Imperador:SDE,Mandrakk:JDO,Ultron Infinito:JDE,O Criador:SDI,Ultron com Força de Odin:JDO,Lex Luthor Apex:SDI,Imperador Coringa:SDI,Thanos Rei:BDV,Rei Hyperion:BNV",
 "Asgard":"Rei Thor Força Fênix:BNI,Thor Galactus:BDE,Thor Rei das Runas:BNI,Loki Deus das Histórias:SDE,Velho Rei Thor:BDI,Hela Misericordiosa:JNI"
 }};
 const CLASSES = {
@@ -697,7 +699,7 @@ const CLASSES = {
   J:["🃏","Jester","Qualquer posição; copia a classe do lugar: frente = Brawler, pontas de trás = Assassin, meio de trás = Sorcerer"]};
 // principais: D, M, N · sub-traits: I, E, O, V
 const TRAITS = {D:["☄️","Destruidor","Foco em destruir"],M:["💀","Executor","Foco em matar"],N:["💫","Nocauteador","Foco em nocautear"],
-  I:["⛓️","Imobilizador","Imobiliza muito mais"],E:["💨","Esquivo","Desvia mais"],O:["🎯","Oportunista","Assassin ganha +10% de dano; Sorcerer mira nos imobilizados; os outros atacam mais atrás"],V:["🔥","Vingativo","Contra-ataca quem o acerta e seus golpes não podem ser desviados"],
+  I:["⛓️","Imobilizador","Imobiliza muito mais"],E:["💨","Esquivo","Desvia mais (ainda mais se for o último de pé)"],O:["🎯","Oportunista","Assassin ganha +10% de dano; Sorcerer mira nos imobilizados; os outros atacam mais atrás"],V:["🔥","Vingativo","Contra-ataca quem o acerta e seus golpes não podem ser desviados"],
   L:["🐺","Lobo Solitário","Se for o único de nível diferente, iguala ao da equipe; sendo o último de pé, recupera 25% da vida e ganha 15% de dano"]};
 const CORES_GRUPO = {"Vingadores":"#4fa3ff","X-Men":"#ffd23f","Quarteto Fantástico":"#4fe3ff","Guardiões da Galáxia":"#c58bff","Aranhaverso":"#ff6b6b","Defensores":"#ff9f43","Anti-heróis":"#c8c8c8","Vilões":"#7dff6b","Cósmicos":"#ff8fdc","Liga da Justiça":"#6ea8ff","Jovens Titãs":"#b6ff5c","Bat-Família":"#ffe66d","Lanternas":"#38d97a","Esquadrão Suicida":"#ff5ca8","Liga Sombria":"#a78bfa","Novos Deuses":"#ffb4a2","Superman":"#ff8b8b","Sem grupo":"#ffffff","Variantes":"#ffa8ff","Spawn":"#ff5b4d","Invencível":"#ffe14d","The Boys":"#9fd0ff","Máskara":"#5cff7a","Variantes+":"#ff9de2","Hellboy":"#ff8a3d","Asgard":"#7de3d0","Sociedade da Justiça":"#e8b86d"};
 const FICHAS = {};
@@ -1194,14 +1196,16 @@ function batalha(a,b,podeEmpatar=false){
     const solta = soltos.map(i=>lados[s][i].nome+" se solta. ").join("")+(vingador ? "🔥 "+x.nome+" revida! " : "");
     const fa = Math.pow(FORCA[x.nivel],1.2), fd = Math.pow(FORCA[y.nivel],1.2);
     const chance = Math.min(.95,Math.max(.08,fa/(fa+fd)*bonus[s]*(x.fora?.75:1))); // força do golpe
-    // esquiva: 10% a 25% (60% com Esquivo); Assassin acerta 80% contra Esquivo; Vingativo e imobilizado: acerto garantido
-    let esquiva = y.sub==="E" ? .6 : .1+.15*(1-chance);
+    // esquiva: 10% a 25% (60% com Esquivo, 70% se for o último de pé); Assassin acerta 80% contra Esquivo; Vingativo e imobilizado: acerto garantido
+    const sozinho = lados[1-s].filter(u=>u.hp>0).length===1;
+    let esquiva = y.sub==="E" ? (sozinho?.7:.6) : .1+.15*(1-chance);
     if(x.papel==="A") esquiva = Math.min(.2,esquiva);
     if(x.sub==="V" || y.preso) esquiva = 0;
     const base = {k:"ev",s,soltos,a:lados[s].indexOf(x),b:lados[1-s].indexOf(y)};
     if(Math.random()<esquiva){ y.desvios++; ev.push({...base,p:0,hp:vida(y),pl:[...pts],x:solta+x.nome+" ataca "+y.nome+", "+y.nome+" desvia"}); continue; }
     let dano = Math.max(8,Math.round(chance*75*(.6+Math.random()*.8)));
-    if(x.tr==="N") dano = Math.round(dano*1.2);
+    if(x.tr==="N") dano = Math.round(dano*1.15);
+    if(x.tr==="D") dano = Math.round(dano*1.05);
     if(x.tr==="M") dano = Math.round(dano*1.1);
     dano = Math.round(dano*x.mult);
     if(x.papel==="A"){ if(y.hp<y.max*.4) dano = Math.round(dano*1.2); if(x.sub==="O") dano = Math.round(dano*1.1); }
@@ -1598,6 +1602,11 @@ function limparMapa(){ vezMapa++; $("quadro").classList.remove("commapa"); $("qu
 //   luzes: brilho [x, y, tamanho, cor, tipo]   brasas/fumaca: partículas [x, y, cor]
 //   po, lume (vaga-lumes), queda (água), bolha, faisca, cintila: [x0, y0, x1, y1, quantidade, cor]
 const CENAS = {
+  "wakanda":{"vivos":[[43.8,12.3,2.8,2.4,"voa"],[66.8,7.1,4.3,3.3,"voa"],[6.2,6.7,9.2,10.4,"respira"]],"luzes":[[11.3,40.0,7.9,"#ffb03a"],[36.4,42.4,7.9,"#ffb03a"],[67.2,42.4,7.9,"#ffb03a"],[97.9,51.9,7.9,"#ffb03a"],[2.1,52.6,7.9,"#ffb03a"],[9.3,93.0,7.9,"#ffb03a"],[23.8,93.0,7.9,"#ffb03a"],[76.5,93.0,7.9,"#ffb03a"],[91.5,93.0,7.9,"#ffb03a"],[13.9,25.2,15.8,"#59b8ff","pulsa"],[39.2,16.0,2.2,"#b45cff","pulsa"],[69.2,16.0,2.2,"#b45cff","pulsa"],[55.0,16.3,20.8,"#ffd98a","pulsa"],[6.7,8.1,19.2,"#b45cff","pulsa"],[89.2,17.0,19.2,"#cfe0ff","pulsa"],[50.0,67.4,35.8,"#ffb03a","pulsa"],[88.5,37.3,3.8,"#7fe6ff","pisca"],[84.2,39.7,3.3,"#7fe6ff","pisca"]],"queda":[[46.7,26.7,48.8,35.0,14,"#eaf6ff"],[58.1,27.9,59.5,35.0,9,"#eaf6ff"],[87.3,10.7,91.0,25.2,26,"#eaf6ff"],[83.2,28.4,86.0,38.8,14,"#eaf6ff"]],"fumaca":[[85.4,27.4,"#cfe0ff"],[47.5,34.4,"#cfe0ff"]],"lume":[[0.8,13.3,22.5,44.4,10,"#e79bff"],[25.0,35.6,35.0,48.9,4,"#ffe08a"],[64.2,35.6,80.0,48.9,4,"#ffe08a"]],"cintila":[[44.2,4.4,66.7,32.6,26,"#ffe9a8"],[36.7,0.7,71.7,6.7,10,"#ffffff"]],"po":[[0.8,14.8,27.5,62.2,16,"#d98cff"]]},
+  "torre-dos-titas":{"vivos":[[20.8,16.6,2.7,6.8,"respira"]],"luzes":[[20.8,16.6,15.8,"#46ff7a","pulsa"],[12.3,36.3,13.3,"#59b8ff","pisca"],[51.5,11.1,31.7,"#7fe6ff","pulsa"],[3.8,4.1,9.2,"#59b8ff","pulsa"],[12.7,8.4,7.5,"#ff5ce0","pulsa"],[7.3,17.2,5.8,"#ffb03a","pisca"],[13.3,16.6,6.7,"#59b8ff","pisca"],[97.1,29.2,7.5,"#b45cff","pulsa"],[98.2,43.0,10.8,"#b45cff","pulsa"],[86.9,23.4,5.8,"#dff0ff","pulsa"],[94.0,24.1,5.8,"#ffb03a","pulsa"],[5.2,46.7,6.7,"#ffb03a"],[7.1,53.6,7.1,"#ffb03a"],[2.5,43.0,5.8,"#b45cff","pulsa"],[8.3,91.1,6.7,"#ffb03a"],[92.1,91.1,6.7,"#ffb03a"],[15.7,95.3,9.2,"#59b8ff","pulsa"],[23.3,95.0,9.2,"#59b8ff","pulsa"],[78.5,95.0,9.2,"#59b8ff","pulsa"],[3.3,95.6,9.2,"#59b8ff","pulsa"],[97.1,95.6,9.2,"#59b8ff","pulsa"],[51.1,48.6,12.5,"#59b8ff","pulsa"],[19.4,39.7,4.6,"#7fe6ff","pisca"],[22.7,38.8,4.6,"#7fe6ff","pisca"],[26.5,39.3,4.6,"#7fe6ff","pisca"],[29.6,39.7,4.6,"#7fe6ff","pisca"],[31.7,40.0,4.6,"#7fe6ff","pisca"]],"bolha":[[18.8,12.6,22.9,23.7,12,"#baffc9"]],"cintila":[[36.7,25.2,65.8,42.2,24,"#ffffff"],[82.1,32.9,90.0,36.3,5,"#ffe9a8"]],"po":[[12.5,32.6,87.5,74.1,18,"#a9d4ff"]]},
+  "edificio-baxter":{"vivos":[[24.4,33.3,2.7,5.9,"voa"],[17.9,22.2,4.3,5.3,"voa"],[90.4,39.3,7.3,6.5,"voa"]],"luzes":[[6.3,36.3,17.5,"#59b8ff","pulsa"],[24.4,34.8,9.2,"#7fe6ff","pulsa"],[17.9,22.2,9.2,"#7fe6ff","pisca"],[50.2,63.7,35.0,"#59b8ff","pulsa"],[87.8,43.3,5.8,"#dff0ff","pulsa"],[94.2,43.7,5.8,"#dff0ff","pulsa"],[93.2,29.6,13.3,"#59b8ff","pulsa"],[12.2,2.2,6.7,"#59b8ff","pulsa"],[40.2,2.2,6.7,"#59b8ff","pulsa"],[59.8,2.2,6.7,"#59b8ff","pulsa"],[87.7,2.1,6.7,"#59b8ff","pulsa"],[3.2,88.9,6.7,"#59b8ff","pulsa"],[17.9,88.9,6.7,"#59b8ff","pulsa"],[82.8,88.9,6.7,"#59b8ff","pulsa"],[97.1,88.9,6.7,"#59b8ff","pulsa"],[15.5,31.4,3.3,"#7fe6ff","pisca"],[19.3,33.8,3.3,"#7fe6ff","pisca"],[45.0,33.5,3.3,"#7fe6ff","pisca"],[50.0,33.2,3.3,"#7fe6ff","pisca"],[55.4,33.5,3.3,"#7fe6ff","pisca"],[97.7,47.4,3.3,"#7fe6ff","pisca"]],"faisca":[[3.3,28.1,9.6,44.4,10,"#bff2ff"]],"cintila":[[27.5,22.2,40.8,37.0,16,"#ffd98a"],[42.5,19.3,58.3,30.4,14,"#ffd98a"],[60.0,22.2,75.0,37.0,16,"#ffd98a"]],"po":[[12.5,37.0,87.5,77.0,14,"#bfe4ff"]]},
+  "luganenhum":{"vivos":[[87.9,17.0,6.8,13.6,"respira"],[43.2,15.1,4.0,3.6,"voa"]],"luzes":[[87.9,16.3,19.2,"#59b8ff","pisca"],[6.9,14.8,14.2,"#ff5ce0","pulsa"],[93.5,31.4,15.8,"#b45cff","pisca"],[84.7,39.4,5.8,"#ff5ce0","pisca"],[76.2,17.9,6.2,"#ffa527"],[80.0,36.3,5.8,"#59b8ff","pulsa"],[60.0,13.3,19.2,"#9fb8ff","pulsa"],[10.0,31.9,18.3,"#ffa527","pulsa"],[36.5,43.0,5.0,"#ffa527"],[64.4,43.0,5.0,"#ffa527"],[9.8,93.0,6.2,"#ffa527"],[92.9,93.0,6.2,"#ffa527"],[24.6,93.3,10.8,"#b45cff","pulsa"],[77.1,93.3,10.8,"#b45cff","pulsa"],[3.8,56.4,7.5,"#b45cff","pulsa"],[97.5,56.0,7.5,"#b45cff","pulsa"],[1.7,2.7,3.5,"#ffa527","pisca"],[5.0,5.6,3.5,"#ffa527","pisca"],[8.5,6.8,3.5,"#ffa527","pisca"],[12.3,6.2,3.5,"#ffa527","pisca"],[16.7,3.6,3.5,"#ffa527","pisca"],[14.8,6.7,3.5,"#ffa527","pisca"]],"fumaca":[[11.7,28.9,"#d9c2ff"]],"cintila":[[27.5,1.2,65.0,16.3,22,"#ffffff"]],"po":[[12.5,37.0,87.5,77.0,18,"#d9a8ff"]]},
+  "gotham":{"luzes":[[43.3,8.6,14.2,"#fff2b0","pulsa"],[78.3,29.2,15.8,"#ffd76a","pulsa"],[27.5,91.9,7.9,"#ffa527"],[72.8,91.9,7.9,"#ffa527"],[5.2,24.4,4.6,"#ffa527"],[18.2,31.9,4.6,"#ffa527"],[22.1,31.9,4.6,"#ffa527"],[90.7,17.5,5.4,"#ffa527"],[85.2,9.8,3.8,"#ff4a4a","pisca"],[10.0,17.8,27.5,"#cfe0ff","raio"],[58.3,3.0,35.0,"#e8f0ff","raio"],[90.0,14.8,25.0,"#cfe0ff","raio"],[50.0,40.0,21.7,"#ffa527","pulsa"]],"fumaca":[[88.5,43.7],[26.7,43.0]],"queda":[[0.0,0.0,100.0,83.0,45,"#b9d4ff"],[0.0,16.3,100.0,100.0,35,"#b9d4ff"]],"cintila":[[25.0,19.3,38.3,38.5,12,"#ffd98a"],[40.0,19.3,65.0,37.0,20,"#ffd98a"],[65.8,22.2,73.3,38.5,8,"#ffd98a"]]},
   "latveria":{"vivos":[[50.2,37.3,5.7,9.8,"respira"]],"luzes":[[7.7,75.3,11.7,"#46ff7a"],[92.1,75.3,11.7,"#46ff7a"],[37.7,37.3,8.3,"#46ff7a"],[63.1,37.3,8.3,"#46ff7a"],[22.9,35.6,10.8,"#46ff7a","pulsa"],[72.5,35.6,7.1,"#46ff7a","pulsa"],[78.1,33.3,7.9,"#46ff7a","pulsa"],[18.9,28.4,5.0,"#ffa527"],[95.0,27.0,5.0,"#ffa527"],[34.6,16.3,15.8,"#dff0ff","raio"],[50.0,11.9,16.7,"#dff0ff","raio"],[65.4,17.0,15.8,"#dff0ff","raio"],[8.3,40.7,3.8,"#46ff7a","pisca"],[13.1,33.5,3.8,"#46ff7a","pisca"],[12.9,39.7,3.8,"#46ff7a","pisca"],[73.3,42.1,3.8,"#46ff7a","pisca"],[76.0,42.1,3.8,"#46ff7a","pisca"]],"brasas":[[7.7,72.6,"#8dffa8"],[92.1,72.6,"#8dffa8"],[37.7,36.3,"#8dffa8"],[63.1,36.3,"#8dffa8"]],"po":[[16.7,22.2,83.3,77.0,22,"#b9ffc9"]]},
   "terra-selvagem":{"vivos":[[35.7,29.0,8.3,8.3,"respira"],[67.9,27.0,6.8,9.8,"respira"],[46.1,7.1,3.3,3.6,"voa"],[37.9,10.8,2.0,1.9,"voa"],[67.2,11.0,1.8,1.9,"voa"]],"luzes":[[10.7,36.0,8.3,"#ffa527"],[33.5,37.8,7.5,"#ffa527"],[66.5,37.8,7.5,"#ffa527"],[93.9,36.0,8.3,"#ffa527"],[6.0,70.8,10.0,"#ffa527"],[94.2,70.8,10.8,"#ffa527"],[58.9,10.1,9.2,"#ff6a2a","pulsa"],[50.0,4.4,43.3,"#fff3c4","pulsa"]],"brasas":[[10.7,34.4,"#ffc14d"],[33.5,36.4,"#ffc14d"],[66.5,36.4,"#ffc14d"],[93.9,34.4,"#ffc14d"],[6.0,69.0,"#ffc14d"],[94.2,69.0,"#ffc14d"]],"fumaca":[[59.3,6.7]],"queda":[[27.5,17.8,32.3,34.1,14,"#e8fbff"],[79.0,18.5,83.2,37.8,14,"#e8fbff"]],"lume":[[2.5,26.7,27.5,77.0,9,"#f6ff7a"],[73.3,29.6,98.3,77.0,9,"#f6ff7a"]]},
   "forca-de-aceleracao":{"vivos":[[50.2,17.2,8.3,14.8,"gira"]],"luzes":[[49.3,58.5,27.5,"#ffd23f","pulsa"],[50.2,17.2,17.5,"#ffffff","pulsa"],[5.8,16.3,27.5,"#4fb8ff","raio"],[93.3,17.8,27.5,"#ff5a36","raio"],[12.5,62.2,20.0,"#6fd0ff","raio"],[87.5,62.2,20.0,"#ff8a3d","raio"],[29.6,88.4,7.5,"#ffa527","pulsa"],[70.2,88.4,7.5,"#ffa527","pulsa"],[5.0,90.4,9.2,"#59b8ff","pulsa"],[95.4,90.4,9.2,"#ff4a4a","pulsa"]],"riscos":[50.2,17.2],"faisca":[[3.3,48.9,37.5,77.0,12,"#9fe4ff"],[62.5,48.9,96.7,77.0,12,"#ffb08a"]]},
@@ -2067,14 +2076,14 @@ function desenhar(){
   }
   $("tituloLista").textContent = "Na sala ("+V.jogadores.length+")";
   $("listaSala").innerHTML = V.jogadores.map(j=>`<div class="jog"><b>${esc(j.nome)}</b> ${j.on?"":"(caiu)"} ${!ehLocal&&!j.bot?(j.pronto?"✔ pronto":"⏳"):""}</div>`).join("");
-  mostra("comecar",ehHost);
+  mostra("comecar",ehHost&&V.fase==="espera");
   mostra("mata",ehHost&&V.fase==="formacao");
   const antes = V.fase==="espera"||V.fase==="formacao";
   mostra("pronto",!ehLocal&&antes);
   $("pronto").textContent = eu.pronto ? "✔ Pronto (cancelar)" : "Pronto";
   const faltam = V.jogadores.filter(j=>j.convidado&&j.on&&!j.pronto).length;
   $("comecar").disabled = $("mata").disabled = faltam>0;
-  $("comecar").textContent = faltam ? "Aguardando "+faltam+" ficar pronto" : "Começar partida";
+  $("comecar").textContent = faltam ? "Aguardando "+faltam+" ficar pronto" : "Iniciar leilão";
   $("mata").textContent = faltam ? "Aguardando "+faltam+" ficar pronto" : "Iniciar mata-mata";
   mostra("voltar",ehHost&&V.fase!=="espera");
   $("jogo").classList.toggle("formando",V.fase==="formacao");
