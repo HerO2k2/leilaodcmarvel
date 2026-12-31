@@ -126,7 +126,7 @@ body.variantes .box{background:linear-gradient(90deg,#122f86,#1b1030 50%,#8a1424
 #modos [data-m=variantes]{background:linear-gradient(90deg,#1746b8 50%,#a31d31 50%)}
 #modos button.ativo{opacity:1;border-color:#ffd23f;box-shadow:0 0 16px #ffd23f}
 #modos button:disabled{cursor:default}#modos button:disabled:not(.ativo){opacity:.3}
-#comecar{font-size:24px;padding:8px 18px;background:linear-gradient(180deg,#ffe27a,#e09b00);color:#2b1700;border-color:#fff6c2}
+#comecar,#mata{font-size:24px;padding:8px 18px;background:linear-gradient(180deg,#ffe27a,#e09b00);color:#2b1700;border-color:#fff6c2}
 #quadro{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--borda);border-radius:10px;overflow:hidden}
 .equipe{min-width:0;display:flex;flex-direction:column}
 .equipe.e0{background:linear-gradient(90deg,#8f1020,#220408)}
@@ -324,7 +324,7 @@ button:not(:disabled):hover{filter:brightness(1.15)}
 button:not(:disabled):active{box-shadow:0 0 0 #000;translate:3px 3px}
 button.dica{font-size:13px;border:2px solid #000;box-shadow:2px 2px 0 #000}
 .dica span{border:3px solid #000;background:#fff;color:#000;text-shadow:none;font-family:system-ui,sans-serif;letter-spacing:0;box-shadow:4px 4px 0 #000}
-#comecar{background:#ffcf1f;color:#fff;font-size:24px;border:4px solid #000;box-shadow:5px 5px 0 #000;-webkit-text-stroke:5px #000;paint-order:stroke fill}
+#comecar,#mata{background:#ffcf1f;color:#fff;font-size:24px;border:4px solid #000;box-shadow:5px 5px 0 #000;-webkit-text-stroke:5px #000;paint-order:stroke fill}
 #modos button{border:4px solid #000;font-size:24px;box-shadow:4px 4px 0 #000}
 #modos button.ativo{border-color:#000;outline:4px solid #ffd23f;box-shadow:4px 4px 0 #000}
 #modos [data-m=dc]{background:#1462d6}#modos [data-m=marvel]{background:#c8202f}#modos [data-m=mix]{background:#8f35a8}
@@ -617,7 +617,7 @@ marvel: [
 "Homem de Ferro,Mulher-Hulk,Visão,Tempestade,Vampira,Homem de Gelo,Coisa,Tocha Humana,Senhor Fantástico,Mulher Invisível,Namor,Carnificina,Emma Frost,Cable,Magia,Ultron,dracula=Drácula,agatha-agnes=Agatha Harkness,wiccano=Wiccano,valquiria=Valquíria,heimdall=Heimdall,super-skrull=Super-Skrull,modok=MODOK,homem-areia=Homem-Areia,anti-venom=Anti-Venom,electro=Electro,sr-negativo=Sr. Negativo,mancha=Mancha,noh-varr=Noh-Varr,eros=Eros,sersi=Sersi,druig=Druig,phastos=Phastos,kingo=Kingo,ajak=Ajak,Baldur,Sif,homem-aranha-2099=Homem-Aranha 2099,Sylvie Lushton",
 "Hulk,Thor,Capitã Marvel,Magneto,Doutor Estranho,Feiticeira Escarlate,Professor X,Loki,Hércules,Nova,Raio Negro,Adam Warlock,Jean Grey,Apocalipse,Dormammu,Ronan,Motoqueiro Fantasma,Hela,Kang,Surfista Prateado,hulk-vermelho=Hulk Vermelho,gorr=Gorr,angela=Angela,juggernaut=Juggernaut,foton=Fóton,blue-marvel=Blue Marvel,bill-raio-beta=Bill Raio Beta,abominavel=Abominável,magnum=Magnum,red-she-hulk=Mulher-Hulk Vermelha,capitao-britania=Capitão Britânia,vulcan=Vulcano,ikaris=Ikaris,thena=Thena,makkari=Makkari,gilgamesh=Gilgamesh,Destruidor,Desak,arma-h=Arma H,Khonshu,Bast,Sekhmet,blackheart=Coração Negro,ninrod=Nimrod,Terrax,Clea,Hyperion,dente-de-sabre=Dentes de Sabre,Encantor",
 "Thanos,Doutor Destino,Mephisto,Franklin Richards,Sentinela,Odin,Galactus,Knull,Legião,Força Fênix,Homem Molecular,surtur=Surtur,annihilus=Annihilus,vigia=Vigia,gladiador=Gladiador,zeus=Zeus,ego-planet=Ego o Planeta Vivo,Mangog,onslaught=Massacre,Shuma-Gorath",
-"Tribunal Vivo,One Above All,Beyonder,Eternidade,Morte,Infinito,Oblivion,Nêmesis,Primeiro Firmamento,Rei do Caos,Mão Vazia,The Fulcrum"
+"Tribunal Vivo,One Above All,Beyonder,Eternidade,Morte,Infinito,Oblivion,Nêmesis,Primeiro Firmamento,Rei do Caos,The Fulcrum"
 ],
 dc: [
 "Arqueiro Verde,Canário Negro,Robin,Batgirl,Caçadora,Arlequina,Pistoleiro,Mulher-Gato,Questão,Katana,Charada,Pinguim,Coringa,Ricardito,Besouro Azul,Duas-Caras",
@@ -625,7 +625,7 @@ dc: [
 "Zatanna,Ravena,Supergirl,Superboy,Lanterna Verde John Stewart,Sinestro,Brainiac,Nuclear,Átomo,Poderosa,Gorila Grodd,Lobo,mera=Mera,tubarao-rei=Tubarão-Rei,raio-negro-dc=Raio Negro (DC),vixen=Vixen,tornado-vermelho=Tornado Vermelho,solomon-grundy=Solomon Grundy,flash-garrick=Flash (Jay Garrick),killer-frost=Nevasca",
 "Superman,Mulher-Maravilha,Flash,Flash Reverso,Caçador de Marte,Apocalipse (Doomsday),Lanterna Verde Hal Jordan,Shazam,Adão Negro,Senhor Destino,General Zod,Órion,Senhor Milagre,Constantine,Monstro do Pântano,Circe,Etrigan,Capitão Átomo,Grande Barda,despero=Despero,eclipso=Eclipso,larfleeze=Larfleeze,savitar=Savitar,pandora=Pandora,alan-scott=Alan Scott,atrocitus=Atrocitus,wally-west=Wally West,godspeed=Godspeed,fernus=Fernus,corredor-negro=Corredor Negro,blackhand=Mão Negra,Pai Celestial,Metron",
 "Darkseid,Trigon,Doutor Manhattan,Antimonitor,Parallax,Mxyzptlk,Ares,Nekron,Monitor,Fantasma Estranho,morte-velocista=Flash Negro,world-forger=Forjador de Mundos,Upside-Down Man,Imperiex,Yuga Khan",
-"A Presença,Espectro,Lúcifer,Perpétua,Sonho dos Perpétuos,Morte dos Perpétuos,Pralaya,Miguel Demiurgos,A Grande Escuridão,Elaine Belloc"
+"A Presença,Espectro,Lúcifer,Perpétua,Sonho dos Perpétuos,Morte dos Perpétuos,Pralaya,Miguel Demiurgos,A Grande Escuridão,Elaine Belloc,Mão Vazia"
 ],
 // variantes: "nome-do-arquivo=Nome mostrado"
 variantes: [
@@ -659,7 +659,7 @@ marvel:{
 "Defensores":"Demolidor:AML,Shang-Chi:BNE,Punho de Ferro:BNI,Luke Cage:BNV,Namor:BNV,Surfista Prateado:JNL,Raio Negro:SNE,Hércules:BNE,Manto e Adaga:JNI,Garota-Esquilo:JMO,Mulher-Hulk Vermelha:BMV,Clea:SNI",
 "Anti-heróis":"Justiceiro:JML,Elektra:AME,Deadpool:AMV,Yelena Belova:AMO,Soldado Invernal:AME,Motoqueiro Fantasma:BML,Sentinela:BMI,Cavaleiro da Lua:AML,Blade:AML,Morbius:BME,Elsa Bloodstone:JNO,Arma H:BDV",
 "Vilões":"Mercenário:SMO,Kraven:AMO,Duende Verde:JMO,Doutor Octopus:BNI,Caveira Vermelha:JMO,Ultron:JME,Apocalipse:BME,Dormammu:SMI,Ronan:BNV,Kang:SDO,Thanos:BMV,Doutor Destino:SDI,Mephisto:SDV,Knull:BME,Mística:JNO,Drácula:BMV,Agatha Harkness:SNI,Gorr:AMV,Surtur:BDI,Rei do Crime:BNV,Super-Skrull:JNO,Juggernaut:BNE,Annihilus:JMV,Rhino:BNE,Mysterio:SMI,Abutre:JMO,MODOK:SMI,Homem-Areia:BNV,Electro:SNE,Sr. Negativo:AMO,Líder:SMI,Duende Macabro:JDI,Rapina:AMV,Treinador:JNE,Mancha:SMI,Abominável:BNV,Desak:AMO,Mangog:BDV,Escorpião:BNV,Massacre:SDI,Shuma-Gorath:JDI,Coração Negro:SMV,Nimrod:SMO,Terrax:BDV,Dentes de Sabre:BMV",
-"Cósmicos":"Galactus:JDE,Força Fênix:JDI,Homem Molecular:SDO,Tribunal Vivo:JDO,One Above All:JDE,Beyonder:JDE,Eternidade:JDO,Morte:JDV,Infinito:JDE,Oblivion:JDI,Vigia:SDE,Sprite:SNI,Eros:JMI,Sersi:SMO,Druig:SNI,Phastos:SNI,Kingo:SMO,Ajak:SNI,Ikaris:JMV,Thena:BMI,Makkari:AME,Gilgamesh:BNI,Gladiador:BDV,Zeus:SDI,Ego o Planeta Vivo:SDO,Khonshu:AMV,Bast:AME,Sekhmet:BMV,Nêmesis:SDO,Primeiro Firmamento:SDI,Rei do Caos:SDV,Mão Vazia:SMI,The Fulcrum:SNE",
+"Cósmicos":"Galactus:JDE,Força Fênix:JDI,Homem Molecular:SDO,Tribunal Vivo:JDO,One Above All:JDE,Beyonder:JDE,Eternidade:JDO,Morte:JDV,Infinito:JDE,Oblivion:JDI,Vigia:SDE,Sprite:SNI,Eros:JMI,Sersi:SMO,Druig:SNI,Phastos:SNI,Kingo:SMO,Ajak:SNI,Ikaris:JMV,Thena:BMI,Makkari:AME,Gilgamesh:BNI,Gladiador:BDV,Zeus:SDI,Ego o Planeta Vivo:SDO,Khonshu:AMV,Bast:AME,Sekhmet:BMV,Nêmesis:SDO,Primeiro Firmamento:SDI,Rei do Caos:SDV,The Fulcrum:SNE",
 "Asgard":"Heimdall:BNE,Hela:JMI,Loki:SDE,Odin:BNI,Valquíria:BMV,Baldur:BNE,Sif:BME,Destruidor:BDV,Encantor:SNI,Sylvie Lushton:SMO"
 },
 dc:{
@@ -671,7 +671,7 @@ dc:{
 "Liga Sombria":"Zatanna:SNI,Constantine:SDE,Senhor Destino:SDI,Monstro do Pântano:BNI,Etrigan:BMV,Fantasma Estranho:JME,Pandora:SDE,Upside-Down Man:SMI",
 "Novos Deuses":"Órion:BMV,Senhor Milagre:AME,Grande Barda:BNI,Darkseid:BDV,Corredor Negro:AMO,Pai Celestial:SNE,Metron:SNO,Yuga Khan:BDV",
 "Vilões":"Charada:SMO,Pinguim:SNO,Coringa:JMV,Duas-Caras:JNO,Hera Venenosa:SNI,Bane:BNE,Senhor Frio:SNI,Ra's al Ghul:AMO,Espantalho:SNI,Cheetah:AMO,Lex Luthor:SNO,Brainiac:SNI,Gorila Grodd:BMI,Flash Reverso:AMV,Apocalipse (Doomsday):BME,General Zod:BMV,Circe:SDI,Trigon:SMI,Ares:BMV,Morcego Humano:AMO,Cara de Barro:JNI,Arraia Negra:JMO,Homem-Brinquedo:JNI,Capitão Frio:SNI,Solomon Grundy:BNI,Despero:SDO,Eclipso:SMO,Adão Negro:SML,Savitar:AME,Godspeed:AME,Fernus:BDV,Nevasca:SNI,Vandal Savage:BMV,Lady Shiva:AME,Talia al Ghul:AMO",
-"Cósmicos":"Doutor Manhattan:SDI,Antimonitor:JDE,Mxyzptlk:SDE,Monitor:SNI,A Presença:JDI,Lúcifer:JDV,Perpétua:JDI,Sonho dos Perpétuos:JNI,Morte dos Perpétuos:JDE,Pralaya:JDI,Miguel Demiurgos:JDI,A Grande Escuridão:JDV,Elaine Belloc:JDV,Flash Negro:AME,Forjador de Mundos:SDI,Imperiex:BDV",
+"Cósmicos":"Doutor Manhattan:SDI,Antimonitor:JDE,Mxyzptlk:SDE,Monitor:SNI,A Presença:JDI,Lúcifer:JDV,Perpétua:JDI,Sonho dos Perpétuos:JNI,Morte dos Perpétuos:JDE,Pralaya:JDI,Miguel Demiurgos:JDI,A Grande Escuridão:JDV,Elaine Belloc:JDV,Flash Negro:AME,Forjador de Mundos:SDI,Imperiex:BDV,Mão Vazia:SMI",
 "Sociedade da Justiça":"Poderosa:BNI,Gavião Negro:BMV,Espectro:JDV,Átomo:AME,Wesley Dodds:SNI,Homem-Hora:BNE,Flash (Jay Garrick):AME,Alan Scott:SDE"
 },
 outros:{
