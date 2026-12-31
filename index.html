@@ -100,8 +100,6 @@ button:disabled{opacity:.35;cursor:default}
 .confete{position:absolute;top:-20px;width:9px;height:16px;animation:cai linear infinite}
 @keyframes pula{to{transform:translateY(-22px) scale(1.08)}}
 @keyframes cai{to{transform:translateY(105vh) rotate(720deg)}}
-body.variantes{--bg:linear-gradient(90deg,#08143c 0 50%,#3a0812 50%);--painel:#2a1540;--borda:#d9d4ff;--botao:#5b2a86;--destaque:#fff}
-body.variantes .box{background:linear-gradient(90deg,#122f86,#1b1030 50%,#8a1424)}
 #fundo{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 #lobby{max-width:1100px;margin:0 auto;text-align:center}
 #ola{color:#5dff8f;font-size:13px;min-height:16px}
@@ -118,14 +116,17 @@ body.variantes .box{background:linear-gradient(90deg,#122f86,#1b1030 50%,#8a1424
 #ajustes{display:flex;flex-direction:column;gap:12px}
 #ajustes label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px}
 .dupla{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-#modos{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-#modos button{font-size:20px;padding:18px 4px;border:2px solid transparent;opacity:.55}
-#modos [data-m=dc]{background:linear-gradient(135deg,#1746b8,#5F6ED8)}
-#modos [data-m=marvel]{background:linear-gradient(135deg,#5B150B,#a31d31)}
-#modos [data-m=mix]{background:linear-gradient(135deg,#6b2a86,#BE4FB9)}
-#modos [data-m=variantes]{background:linear-gradient(90deg,#1746b8 50%,#a31d31 50%)}
-#modos button.ativo{opacity:1;border-color:#ffd23f;box-shadow:0 0 16px #ffd23f}
-#modos button:disabled{cursor:default}#modos button:disabled:not(.ativo){opacity:.3}
+#modos,.carrossel{display:grid;align-items:center;gap:8px}
+#modos{grid-template-columns:auto 1fr auto}
+#modoAtual{border:4px solid #000;border-radius:6px;box-shadow:4px 4px 0 #000;outline:4px solid #ffd23f;min-height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px;
+  font-family:var(--hq);font-size:34px;letter-spacing:1px;color:#fff;-webkit-text-stroke:5px #000;paint-order:stroke fill}
+#modoAtual small{font-size:16px}
+#modoAtual[data-m=dc]{background:#1462d6}#modoAtual[data-m=marvel]{background:#c8202f}
+#modoAtual[data-m=mix]{background:linear-gradient(104deg,#e2468f 50%,#6a22a8 50%)}
+#modoAtual[data-m=variantes]{background:linear-gradient(104deg,#e8701a 50%,#45b5ea 50%)}
+#modoAtual[data-m=mcu]{background:linear-gradient(104deg,#63cf78 50%,#0f5c31 50%)}
+#modos .seta,.carrossel .seta{width:48px;height:48px;padding:0;font-size:22px;display:flex;align-items:center;justify-content:center}
+.seta:disabled{opacity:.3;cursor:default}
 #comecar,#mata{font-size:24px;padding:8px 18px;background:linear-gradient(180deg,#ffe27a,#e09b00);color:#2b1700;border-color:#fff6c2}
 #quadro{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--borda);border-radius:10px;overflow:hidden}
 .equipe{min-width:0;display:flex;flex-direction:column}
@@ -187,14 +188,21 @@ body.variantes .box{background:linear-gradient(90deg,#122f86,#1b1030 50%,#8a1424
 /* sinergia e mapas */
 #sinergia{font-size:13px;font-weight:700;color:#8dffa0;margin-bottom:8px}
 #caixaMapa{text-align:center}
-#previaMapa,.mapa .foto{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:linear-gradient(90deg,#8f1020,#220408 50%,#040a22 50%,#1746b8)}
-#previaMapa{max-width:520px;margin:8px auto;border:2px solid var(--borda)}
-#previaMapa img,.mapa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#previaMapa span{position:absolute;left:0;right:0;bottom:0;padding:6px;background:rgba(0,0,0,.65);font-weight:800}
-#mapas{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-.mapa{width:128px;padding:4px;border:2px solid transparent;font-size:12px}
+.mapa .foto{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:linear-gradient(90deg,#8f1020,#220408 50%,#040a22 50%,#1746b8)}
+.mapa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.carrossel{grid-template-columns:minmax(0,1fr) auto minmax(0,2.6fr) auto minmax(0,1fr)}
+.mapa{min-width:0;display:flex;flex-direction:column;align-items:stretch;padding:4px;border:2px solid transparent;font-size:12px;text-align:center}
+.mapa .foto b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--hq);font-size:34px}
+.mapa.lado{opacity:.4}.mapa.lado:hover{opacity:.7}
+.mapa .nomeMapa{display:block;overflow-wrap:anywhere}
+div.mapa{border-radius:8px;font-size:18px;font-weight:700}
 .mapa .foto{display:block;margin-bottom:4px;border-radius:6px}
 .mapa.ativo{border-color:#ffd23f;box-shadow:0 0 12px #ffd23f}
+.carrossel>.mapa{align-self:center;height:auto;min-height:0}
+@media(max-width:600px){
+  .carrossel{gap:4px;grid-template-columns:minmax(0,.8fr) auto minmax(0,3fr) auto minmax(0,.8fr)}
+  #modos .seta,.carrossel .seta{width:34px;height:34px;font-size:16px}
+  .mapa.lado .nomeMapa{display:none}.mapa .foto b{font-size:26px}div.mapa{font-size:14px}}
 .mapa:disabled{opacity:.45;cursor:default}
 #jogo.formando #caixaMapa{grid-column:1;grid-row:2}
 #jogo.formando #centro{grid-row:3}
@@ -305,10 +313,11 @@ body.variantes .box{background:linear-gradient(90deg,#122f86,#1b1030 50%,#8a1424
 #aviso:not(:empty){display:inline-block;background:#fff;color:#000;border:4px solid #000;box-shadow:5px 5px 0 #000;padding:6px 14px;font-family:var(--hq);font-size:20px;font-weight:400;letter-spacing:1px}
 .todos{font-size:12px;padding:3px 9px;margin-left:6px;text-transform:none;letter-spacing:0}
 /* ===== tema HQ no jogo inteiro: cores chapadas, retículas, contorno preto e sombra dura ===== */
-body{--c1:#5b2482;--c2:#b9358f;font-family:system-ui,sans-serif;background:var(--c1)}
+body{--c1:#6a22a8;--c2:#e2468f;font-family:system-ui,sans-serif;background:var(--c1)}
 body.marvel{--c1:#8f1622;--c2:#c8202f;--painel:#2b0a08}
 body.dc{--c1:#12408f;--c2:#1462d6}
-body.variantes{--c1:#1462d6;--c2:#d31f2e;--bg:#1462d6}
+body.variantes{--c1:#e8701a;--c2:#45b5ea;--bg:#e8701a;--botao:#d9660f;--destaque:#bfe9ff;--borda:#9fdcff}
+body.mcu{--c1:#0f5c31;--c2:#63cf78;--bg:#0f5c31;--painel:#0c2616;--botao:#1f8a47;--destaque:#c9ffd6;--borda:#63cf78}
 body::before{content:"";position:fixed;inset:0;z-index:-3;background:radial-gradient(circle,rgba(0,0,0,.34) 36%,transparent 40%) 0 0/15px 15px,linear-gradient(104deg,var(--c1) 0 50%,var(--c2) 50%)}
 .box,body.variantes .box{background:radial-gradient(circle,rgba(255,255,255,.07) 22%,transparent 26%) 0 0/10px 10px,var(--painel);border:4px solid #000;border-radius:6px;box-shadow:7px 7px 0 #000}
 h2,h3,#personagem,#tituloForm,#modoEscolhido,#codigoSala,.ficha b,.jog b,.fase,#timer,#cron,#placar span,#placar b,.campeao b,.degrau b,#festa h2,#festa h3,summary,#contagemInicio,#meuLance,#lider,#valor{font-family:var(--hq);font-weight:400;letter-spacing:1.5px}
@@ -325,10 +334,6 @@ button:not(:disabled):active{box-shadow:0 0 0 #000;translate:3px 3px}
 button.dica{font-size:13px;border:2px solid #000;box-shadow:2px 2px 0 #000}
 .dica span{border:3px solid #000;background:#fff;color:#000;text-shadow:none;font-family:system-ui,sans-serif;letter-spacing:0;box-shadow:4px 4px 0 #000}
 #comecar,#mata{background:#ffcf1f;color:#fff;font-size:24px;border:4px solid #000;box-shadow:5px 5px 0 #000;-webkit-text-stroke:5px #000;paint-order:stroke fill}
-#modos button{border:4px solid #000;font-size:24px;box-shadow:4px 4px 0 #000}
-#modos button.ativo{border-color:#000;outline:4px solid #ffd23f;box-shadow:4px 4px 0 #000}
-#modos [data-m=dc]{background:#1462d6}#modos [data-m=marvel]{background:#c8202f}#modos [data-m=mix]{background:#8f35a8}
-#modos [data-m=variantes]{background:linear-gradient(104deg,#1462d6 50%,#c8202f 50%)}
 .todos{font-size:13px;padding:2px 8px;margin:0 0 4px 6px;background:#1f8f45}
 .todos.nenhum{background:#a3202c}
 #grupos h4{display:flex;flex-wrap:wrap;align-items:center}
@@ -352,7 +357,7 @@ summary{font-size:18px}
 #placar b{font-size:34px}
 #barras{border:4px solid #000;border-radius:4px}
 #valor.meu,#lider.meu{color:#ffd23f;text-shadow:2px 2px 0 #000}
-.campeao,.mvp,.degrau,.cartao,.destaques,#histBox,#previaMapa,.mapa .foto{border:3px solid #000;border-radius:4px;box-shadow:4px 4px 0 #000}
+.campeao,.mvp,.degrau,.cartao,.destaques,#histBox,.mapa .foto{border:3px solid #000;border-radius:4px;box-shadow:4px 4px 0 #000}
 .campeao{background:#ffcf1f}.mvp{background:#0b7285}
 .campeao b{font-size:34px}
 .cartao{border-left:8px solid var(--destaque)}
@@ -546,7 +551,7 @@ em.bvida{color:#4ade80}em.bdano{color:#ff9f1c}
       <small>Modo escolhido</small><div id="modoEscolhido"></div>
     </div>
     <div class="box" id="ajustes">
-      <div id="modos"><button data-m="dc">DC</button><button data-m="marvel">MARVEL</button><button data-m="mix">MARVEL e DC</button><button data-m="variantes">VARIANTES</button></div>
+      <div id="modos"><button type="button" class="seta" data-d="-1" aria-label="Modo anterior">❮</button><div id="modoAtual" aria-live="polite"></div><button type="button" class="seta" data-d="1" aria-label="Próximo modo">❯</button></div>
       <details id="boxGrupos"><summary>🧩 Grupos de personagens <span id="contagem"></span></summary><div id="grupos"></div></details>
       <label>Quantidade de personagens<select id="limite"><option value="0">Todos</option><option>30</option><option>48</option><option>60</option><option>90</option><option>120</option></select></label>
       <div>Níveis dos personagens no leilão<div id="niveis"><label><input type="checkbox" value="0" checked> Nível 1</label><label><input type="checkbox" value="1" checked> Nível 2</label><label><input type="checkbox" value="2" checked> Nível 3</label><label><input type="checkbox" value="3" checked> Nível 4</label><label><input type="checkbox" value="4" checked> Nível 5</label><label><input type="checkbox" value="5" checked> Nível 6</label></div></div>
@@ -570,7 +575,7 @@ em.bvida{color:#4ade80}em.bdano{color:#ff9f1c}
       <div style="margin:10px 0 4px">Capitão 👑</div>
       <div class="linha"><select id="capitao" aria-label="Capitão" style="max-width:200px"></select>
       <button class="dica" type="button" aria-label="Dica do capitão">!<span>O capitão dá um bônus à equipe. Se for eliminado, o adversário ganha +2 pontos</span></button></div></div>
-    <div id="caixaMapa" class="box esconde"><h3>Escolha seu mapa 🗺️</h3><div id="previaMapa"></div><div id="mapas"></div></div>
+    <div id="caixaMapa" class="box esconde"><h3>Escolha seu mapa 🗺️</h3><div id="mapas" class="carrossel"></div></div>
     <div id="caixaChave" class="box esconde"><h3>Chave do torneio</h3><div id="chave"></div></div>
     <div id="centro" class="box">
       <div id="leilao">
@@ -644,6 +649,15 @@ outros: [
 "spawn=Spawn,omni-man=Omni-Man,conquista=Conquista,corredor-espacial=Corredor Espacial,tech-jacket=Tech Jacket,allen-the-alien=Allen the Alien,anissa=Anissa,monolith-spawn=Monolith Spawn,mark-sinistro=Mark Sinistro,mark-moicano=Mark Moicano,mark-viltrumita=Mark Viltrumita,omni-mark=Omni-Mark,violator=Violator,redeemer=Redeemer,rasputin=Rasputin,mark=Mark Grayson",
 "thragg=Thragg,battle-beast=Battle Beast,mark-imperador=Mark Imperador,maskara=Máskara,maskara-coringa=Máskara Coringa,omega-spawn=Omega Spawn,atom-eve-sem-limitador=Atom Eve sem Limitador,malebolgia=Malebolgia,doctor-strange-fate=Doutor Estranho Destino,Sinistron,Speed Demon",
 "divine-spawn=Divine Spawn,Thanoseid"
+],
+// mcu: versões do cinema (imagens em img/mcu)
+mcu: [
+"",
+"",
+"",
+"",
+"",
+""
 ]};
 // Cada personagem: Nome:XYZ →  X = classe (B brawler, A assassin, S sorcerer, J jester)
 //                        Y = trait principal (N nocauteador, M executor, D destruidor)
@@ -682,6 +696,7 @@ outros:{
 "Máskara":"Máskara:JNE",
 "Variantes+":"Mulher-Spawn:AME,Gunslinger Spawn:JMO,Plague Spawn:SNI,Monolith Spawn:BDV,Mark Sinistro:AMV,Mark Moicano:BNV,Mark Viltrumita:BMV,Omni-Mark:JMV,Máskara Coringa:JME,Omega Spawn:SDE,Atom Eve sem Limitador:SDI,Divine Spawn:SDO,Doutor Estranho Destino:SDI,Thanoseid:BDV,Sinistron:JDO,Speed Demon:AME"
 },
+mcu:{},
 variantes:{
 "Aranhaverso":"Aranha Humana:JMI,Homem-Aranha Noir:AME,Homem-Aranha Superior:JMI,Cavaleiro Aranha:AME,Homem-Aranha Simbionte:BNV,Homem-Aranha Capitão Universo:JNE,Venompool:AMV,Carnificina Cósmica:BMI,Venom Rei de Preto:BMI,Spider-Gwen:AME,Gwenpool:JMO,Venom Força Enigma:JDV,Spirit-Spider:JNE,God Carnage:BMV,Assassin Spider:AME,Duende Vermelho:BMV,Carnificina-Aranha:BMI,Chasm:SMV",
 "Vingadores":"Capitão América da Hidra:BNE,Capitão América com Mjolnir:BNI,Homem de Ferro Extremis:SNE,Homem de Ferro Matador de Deuses:SMO,Homem de Ferro Cósmico:SDE,Justiceiro Máquina de Combate:SMO,Hulk Maestro:BNV,Hulk Quebra-Mundos:BMV,Hulk O Abaixo de Todos:BDV,Capitã Carter:BNV,Nômade:JME,Homem de Ferro Superior:SMI,Doutor Estranho Supremo:SDE,Hulk Imortal:BNV,Motoqueiro Fantasma Cósmico:JME,Surfista Negro:JDL,Blade Cavaleiro da Lua:AMV,Velho Gavião Arqueiro:AMO,Ghost Panther:BMV,Martelo de Ferro:JNO,Soldado Supremo:JDI",
@@ -745,7 +760,7 @@ const FORCA = [10,18,30,50,80,130];
 const FORM = ["3-3","2-4","4-2"];
 const VENCE = {"4-2":"3-3","3-3":"2-4","2-4":"4-2"};
 const VANTAGEM = 1.03; // vantagem leve de uma formação sobre a outra
-const NOMES_MODO = {mix:"MARVEL e DC",dc:"DC",marvel:"MARVEL",variantes:"VARIANTES"};
+const NOMES_MODO = {dc:"DC",marvel:"MARVEL",mix:"MARVEL e DC",variantes:"VARIANTES",mcu:"MCU"};
 
 // Imagens: img/marvel, img/dc, img/variantes e img/outros. Ex.: "Senhor das Estrelas" -> img/marvel/senhor-das-estrelas.jpg
 // Pode enviar em qualquer formato e tamanho para img/: o GitHub converte, reduz e guarda na pasta certa.
@@ -808,6 +823,28 @@ function somGolpe(p){
   if(p===4){ ruido(.15,1500,.5); nota("sawtooth",440,55,.6,.25); }
   if(p===5){ ruido(1,6000,.7,60); nota("sawtooth",200,25,1,.35); }
 }
+
+// sons dos botões: clique, passar (setas), ligar, desligar ("uóm"), lance e passar a vez
+function somHud(tipo){
+  if(mudo || !audio) return;
+  if(tipo==="clique") nota("square",720,520,.05,.07);
+  if(tipo==="passa"){ ruido(.14,600,.16,4200); nota("triangle",420,780,.1,.14); }
+  if(tipo==="liga"){ nota("sine",520,780,.09,.16); nota("sine",780,1170,.12,.14,.07); }
+  if(tipo==="desliga") nota("sawtooth",300,70,.32,.17);
+  if(tipo==="lance"){ nota("square",988,988,.06,.09); nota("square",1319,1319,.14,.09,.06); }
+  if(tipo==="passo") nota("triangle",420,240,.14,.18);
+}
+document.addEventListener("click",e=>{
+  const b = e.target.closest("button,.slot,summary,.jog");
+  if(!b || b.disabled || b.closest("#joiaAntes,#joiaDepois,#pontosJoia")) return;
+  destravarSom();
+  somHud(b.dataset.som || (b.closest("#modos")?"passa": b.matches("#mais1,#mais5,#darValor")?"lance": b.id==="passar"?"passo"
+    : b.dataset.todos ? (b.dataset.liga?"liga":"desliga") : b.id==="pronto"?"liga":"clique"));
+},true);
+document.addEventListener("change",e=>{
+  if(e.target.type==="checkbox") somHud(e.target.checked?"liga":"desliga");
+  else if(e.target.tagName==="SELECT") somHud("clique");
+},true);
 
 function somPonto(){
   if(mudo || !audio) return;
@@ -872,6 +909,7 @@ function variantesDe(modo){
 }
 // niveis = níveis que aparecem no leilão (0 a 5 = Nível 1 a 6)
 function baralho(modo,fora=[],comVar=false,extra=[],niveis=[0,1,2,3,4,5]){
+  if(modo==="mcu"){ comVar = false; extra = []; } // o MCU não mistura com quadrinhos
   const unis = modo==="mix" ? ["dc","marvel"] : [modo];
   return unis.flatMap(u => PERSONAGENS[u].flatMap((linha,nivel)=>linha.split(",").filter(Boolean).map(t=>{
     const [a,b] = t.split("=");
@@ -981,6 +1019,7 @@ function riscar(j,p){
 
 function comecar(){
   if(!ehHost || G.fase!=="espera" || faltaPronto()) return;
+  if(G.modo==="mcu" && !baralho("mcu").length){ alert("O modo MCU ainda está sem personagens. Em breve!"); return; }
   if(G.jogadores.length<2){ alert("Precisa de pelo menos 2 (jogadores ou bots)."); return; }
   const todos = embaralhar(baralho(G.modo,G.cfg.off,G.cfg.var,G.cfg.extra,G.cfg.niveis));
   if(G.jogadores.length*6>todos.length){ alert("Há só "+todos.length+" personagens: dá para "+maxParticipantes()+" participantes. Habilite mais grupos, aumente o nível ou reduza os participantes."); return; }
@@ -1111,8 +1150,8 @@ const corGrupo = g => g==="Sem grupo" ? "#fff" : CORES_GRUPO[g] || "#fff";
 function mapasDoModo(modo,cfg){
   const unis = modo==="mix" ? ["marvel","dc"] : [modo];
   const l = unis.flatMap(u=>Object.keys(GRUPOS[u]));
-  if(cfg.var && modo!=="variantes") l.push("Variantes");
-  l.push(...cfg.extra);
+  if(cfg.var && modo!=="variantes" && modo!=="mcu") l.push("Variantes");
+  if(modo!=="mcu") l.push(...cfg.extra);
   // mapas que não pertencem a um grupo
   for(const u of ["marvel","dc"]) if(modo===u || modo==="mix" || modo==="variantes") l.push(...MAPAS_LIVRES[u]);
   return l.filter((g,i)=>g!=="Sem grupo" && l.findIndex(x=>tituloMapa(x)===tituloMapa(g))===i);
@@ -1598,7 +1637,7 @@ const REINO = "O Reino Além da Realidade";
 const TITULO_MAPA = {"X-Men":"Mansão Xavier","Vingadores":"Torre dos Vingadores","Liga da Justiça":"Torre de Vigilância","Vilões":"Esconderijo dos Vilões",
   "Bat-Família":"Batcaverna","Jovens Titãs":"Torre dos Titãs","Quarteto Fantástico":"Edifício Baxter","Guardiões da Galáxia":"Luganenhum",
   "Aranhaverso":"Telhados de Nova York","Lanternas":"Planeta Oa","Novos Deuses":"Apokolips","Cósmicos":REINO,"Variantes+":REINO,"Variantes":REINO,
-  "Liga Sombria":"Dimensão Mística","Spawn":"Ruas do Inferno","Invencível":"Viltrum em Ruínas","The Boys":"Torre da Vought",
+  "Liga Sombria":"Dimensão Espelhada","Esquadrão Suicida":"Penitenciária Belle Reve","Hellboy":"Bureau de Pesquisas e Defesa Paranormal","Spawn":"Ruas do Inferno","Invencível":"Viltrum em Ruínas","The Boys":"Torre da Vought",
   "Defensores":"Hell's Kitchen","Máskara":"Cogo Bongo","Anti-heróis":"Zona de Guerra Urbana","Superman":"Fortaleza da Solidão"};
 const MAPAS_LIVRES = {marvel:["Wakanda","Latvéria","Sakaar","Ta-Lo","Terra Selvagem"],
   dc:["Atlântida","Gotham","Themyscira","Força de Aceleração","Casa dos Mistérios"]};
@@ -1676,9 +1715,16 @@ function desenharMapas(eu){
   if($("mapas").dataset.de===marca) return;
   $("mapas").dataset.de = marca;
   const sel = eu.mapa;
-  const imagem = g => `<img src="${arquivoMapa(g)}" alt="" onerror="this.remove()">`;
-  $("previaMapa").innerHTML = (sel?imagem(sel):"")+`<span>${sel?esc(tituloMapa(sel)):"🎲 Aleatório"}</span>`;
-  $("mapas").innerHTML = [null,...lista].map(g=>`<button type="button" class="mapa ${(sel&&g?tituloMapa(sel)===tituloMapa(g):sel===g)?"ativo":""}" data-m="${g===null?"":esc(g)}"><span class="foto">${g?imagem(g):""}</span>${g?esc(tituloMapa(g)):"🎲 Aleatório"}</button>`).join("");
+  const imagem = g => g ? `<img src="${arquivoMapa(g)}" alt="" onerror="this.remove()">` : "";
+  const itens = [null,...lista];
+  const i = Math.max(0, sel ? itens.findIndex(g=>g && tituloMapa(g)===tituloMapa(sel)) : 0);
+  const em = d => itens[(i+d+itens.length)%itens.length];
+  const nome = g => g ? esc(tituloMapa(g)) : "🎲 Aleatório";
+  const valor = g => g===null ? "" : esc(g);
+  const cartao = g => `<span class="foto">${imagem(g)}${g?"":"<b>?</b>"}</span><span class="nomeMapa">${nome(g)}</span>`;
+  const lado = d => `<button type="button" class="mapa lado" data-m="${valor(em(d))}" data-som="passa">${cartao(em(d))}</button>`;
+  const seta = (d,t,r) => `<button type="button" class="seta" data-m="${valor(em(d))}" data-som="passa" aria-label="${r}">${t}</button>`;
+  $("mapas").innerHTML = lado(-1)+seta(-1,"❮","Mapa anterior")+`<div class="mapa ativo" aria-live="polite">${cartao(em(0))}</div>`+seta(1,"❯","Próximo mapa")+lado(1);
 }
 
 // ===== COMPARTILHAR O CAMPEÃO =====
@@ -1712,7 +1758,7 @@ const carregar = src => new Promise(ok=>{ const i = new Image(); i.onload = ()=>
 function pintarCartaz(d,fotos,minhasFotos){
   const c = document.createElement("canvas"); c.width = 1200; c.height = d.minha ? 1190 : 675;
   const x = c.getContext("2d");
-  const cores = {dc:["#12408f","#1462d6"],marvel:["#8f1622","#c8202f"],mix:["#5b2482","#b9358f"],variantes:["#1462d6","#d31f2e"]}[V.modo];
+  const cores = {dc:["#12408f","#1462d6"],marvel:["#8f1622","#c8202f"],mix:["#6a22a8","#e2468f"],variantes:["#e8701a","#45b5ea"],mcu:["#0f5c31","#63cf78"]}[V.modo];
   x.fillStyle = cores[0]; x.fillRect(0,0,c.width,c.height);
   x.fillStyle = cores[1]; x.beginPath(); x.moveTo(680,0); x.lineTo(1200,0); x.lineTo(1200,c.height); x.lineTo(520,c.height); x.fill();
   x.fillStyle = "rgba(0,0,0,.3)";
@@ -1769,8 +1815,8 @@ for(const u in PERSONAGENS) for(const linha of PERSONAGENS[u]) for(const t of li
   const [a,b] = t.split("=");
   PASTA[b?a:slug(a)] ??= u;
 }
-function acharFoto(arq){
-  return acharImagem("p:"+arq, ["img/"+PASTA[arq]+"/"+arq+".jpg", ...["jpg","png","jpeg","webp"].map(e=>"img/"+arq+"."+e)]);
+function acharFoto(arq,u=PASTA[arq]){
+  return acharImagem("p:"+u+"/"+arq, ["img/"+u+"/"+arq+".jpg", ...["jpg","png","jpeg","webp"].map(e=>"img/"+arq+"."+e)]);
 }
 const paraBlob = c => new Promise((ok,erro)=>{ try{ c.toBlob(b=>b?ok(b):erro(new Error("sem imagem")),"image/png"); }catch(e){ erro(e); } });
 async function prepararCompartilhar(){
@@ -1781,14 +1827,15 @@ async function prepararCompartilhar(){
   mostra("compartilhar",true);
   meu.pronto = (async()=>{
     try{ await document.fonts.load("40px Bangers"); }catch(e){} // sem a fonte, usa a reserva
-    const fotosDe = e => Promise.all(e ? e.time.map(async p=>{ const src = await acharFoto(p.arq); return src ? carregar(src) : null; }) : []);
+    const fotosDe = e => Promise.all(e ? e.time.map(async p=>{ const src = await acharFoto(p.arq,p.u); return src ? carregar(src) : null; }) : []);
     const [fotos,minhas] = await Promise.all([fotosDe(d),fotosDe(d.minha)]);
+    if(!V) return null; // saiu da sala enquanto as fotos carregavam
     // aberto direto do computador (file://) o navegador bloqueia as fotos: refaz só com as iniciais
     try{ return await paraBlob(pintarCartaz(d,fotos,minhas)); }
     catch(e){ return await paraBlob(pintarCartaz(d,[],[])); }
   })();
   meu.blob = await meu.pronto;
-  if(cartaz!==meu) return;
+  if(cartaz!==meu || !meu.blob) return;
   meu.url = URL.createObjectURL(meu.blob);
   $("compPrevia").innerHTML = `<img src="${meu.url}" alt="Imagem do resultado">`;
 }
@@ -2068,7 +2115,9 @@ function desenhar(){
   $("codigoSala").textContent = ehLocal ? "LOCAL" : codigo;
   mostra("olho",!ehLocal); mostra("copiar",!ehLocal);
   $("modoEscolhido").textContent = NOMES_MODO[V.modo];
-  for(const b of $("modos").children){ b.classList.toggle("ativo",b.dataset.m===V.modo); b.disabled = !ehHost; }
+  $("modoAtual").dataset.m = V.modo;
+  $("modoAtual").innerHTML = NOMES_MODO[V.modo]+(V.modo==="mcu"?"<small>em breve</small>":"");
+  for(const b of $("modos").querySelectorAll("button")) b.disabled = !ehHost;
   for(const k of ["limite","bots","dinheiro","tLeilao","tLuta","dif","ver"]){ $(k).value = V.cfg[k]; $(k).disabled = !ehHost; }
   if(ehLocal){ $("ver").value = "todos"; $("ver").disabled = true; }
   for(const i of $("niveis").querySelectorAll("input")){ i.checked = V.cfg.niveis.includes(+i.value); i.disabled = !ehHost; }
@@ -2079,8 +2128,9 @@ function desenhar(){
     $("grupos").dataset.de = marcados;
     const botao = (alvo,extra="") => ehHost ? `<button type="button" class="todos" data-todos="${alvo}" data-liga="1">✅ Ativar todos${extra}</button><button type="button" class="todos nenhum" data-todos="${alvo}" data-liga="">✖ Desativar todos${extra}</button>` : "";
     $("grupos").innerHTML = (V.modo==="mix" ? botao("marvel,dc"," (Marvel e DC)") : "") + unis.map(u=>`<h4>${NOMES_MODO[u]} ${botao(u)}</h4><div class="marcas">${Object.entries(GRUPOS[u]).map(([g,l])=>`<label style="color:${CORES_GRUPO[g]}"><input type="checkbox" data-g="${esc(u+":"+g)}" ${V.cfg.off.includes(u+":"+g)?"":"checked"} ${ehHost?"":"disabled"}> ${esc(g)} (${l.split(",").length})</label>`).join("")}</div>`).join("");
-    if(V.modo!=="variantes") $("grupos").innerHTML += `<h4>Extra</h4><div class="marcas"><label style="color:${CORES_GRUPO.Variantes}"><input type="checkbox" data-g="var" ${V.cfg.var?"checked":""} ${ehHost?"":"disabled"}> Variantes (${variantesDe(V.modo).length})</label></div>`;
-    $("grupos").innerHTML += `<h4>Outros Universos ${botao("outros")}</h4><div class="marcas">${Object.entries(GRUPOS.outros).map(([g,l])=>`<label style="color:${CORES_GRUPO[g]}"><input type="checkbox" data-g="outros:${esc(g)}" ${V.cfg.extra.includes(g)?"checked":""} ${ehHost?"":"disabled"}> ${esc(g)} (${l.split(",").length})</label>`).join("")}</div>`;
+    if(V.modo!=="variantes" && V.modo!=="mcu") $("grupos").innerHTML += `<h4>Extra</h4><div class="marcas"><label style="color:${CORES_GRUPO.Variantes}"><input type="checkbox" data-g="var" ${V.cfg.var?"checked":""} ${ehHost?"":"disabled"}> Variantes (${variantesDe(V.modo).length})</label></div>`;
+    if(V.modo==="mcu") $("grupos").innerHTML = "<p>O modo MCU ainda não tem personagens.</p>";
+    else $("grupos").innerHTML += `<h4>Outros Universos ${botao("outros")}</h4><div class="marcas">${Object.entries(GRUPOS.outros).map(([g,l])=>`<label style="color:${CORES_GRUPO[g]}"><input type="checkbox" data-g="outros:${esc(g)}" ${V.cfg.extra.includes(g)?"checked":""} ${ehHost?"":"disabled"}> ${esc(g)} (${l.split(",").length})</label>`).join("")}</div>`;
     const n = baralho(V.modo,V.cfg.off,V.cfg.var,V.cfg.extra,V.cfg.niveis).length;
     $("contagem").textContent = "· "+n+" personagens, até "+Math.min(26,Math.floor(n/6))+" participantes";
   }
@@ -2133,7 +2183,7 @@ function desenhar(){
   if(nome!==fotoAtual){
     fotoAtual = nome;
     $("foto").textContent = nome ? nome.split(/[ -]/).map(p=>p[0]).slice(0,2).join("").toUpperCase() : "?";
-    if(nome) acharFoto(V.atual.arq).then(src=>{
+    if(nome) acharFoto(V.atual.arq,V.atual.u).then(src=>{
       if(!src || fotoAtual!==nome) return;
       const img = new Image(); img.alt = nome; img.src = src; $("foto").appendChild(img);
     });
@@ -2211,8 +2261,9 @@ $("niveis").onchange = e => alternarNivel(+e.target.value,e.target.checked);
 $("grupos").onchange = e => alternarGrupo(e.target.dataset.g,e.target.checked);
 $("grupos").onclick = e => { const b = e.target.closest("button[data-todos]"); if(b) ativarTodos(b.dataset.todos,!!b.dataset.liga); };
 $("modos").onclick = e => {
-  const b=e.target.closest("button"); if(!b) return;
-  ajustar("modo",b.dataset.m);
+  const b=e.target.closest("button"); if(!b || !V) return;
+  const l = Object.keys(NOMES_MODO);
+  ajustar("modo",l[(l.indexOf(V.modo)+ +b.dataset.d+l.length)%l.length]);
 };
 for(const k of ["limite","bots","dinheiro","tLeilao","tLuta","dif","ver"]) $(k).onchange = () => ajustar(k,$(k).value);
 $("olho").onclick = $("olhoTopo").onclick = () => { verCodigo=!verCodigo; desenhar(); };
@@ -2263,7 +2314,7 @@ $("mais5").onclick = () => acao({t:"lance",v:V.lance+5});
 $("darValor").onclick = () => { acao({t:"lance",v:Number($("custom").value)}); $("custom").value=""; };
 $("capitao").onchange = e => acao({t:"cap",v:e.target.value});
 $("formacao").onchange = e => acao({t:"form",v:e.target.value});
-$("mapas").onclick = e => { const b = e.target.closest(".mapa"); if(b && !b.disabled) acao({t:"mapa",v:b.dataset.m||null}); };
+$("mapas").onclick = e => { const b = e.target.closest("button[data-m]"); if(b && !b.disabled) acao({t:"mapa",v:b.dataset.m||null}); };
 ligarCompartilhar();
 // lembra o que foi minimizado na chave
 $("chave").addEventListener("click",e=>{

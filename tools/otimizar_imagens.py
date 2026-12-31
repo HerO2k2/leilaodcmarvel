@@ -1,7 +1,7 @@
 """Arruma as imagens do jogo sozinho (o GitHub roda isso a cada envio para img/).
 - aceita jpg, png, webp, avif... e grava tudo como JPEG de verdade, com o nome certo (.jpg)
 - diminui só o que é grande demais (nunca corta nem estica)
-- imagem solta em img/ vai para a pasta do personagem: dc, marvel, variantes ou outros
+- imagem solta em img/ vai para a pasta do personagem: dc, marvel, variantes ou outros (as do MCU vão direto em img/mcu)
 Imagem que já está certa não é tocada."""
 import re, unicodedata
 from pathlib import Path
@@ -9,7 +9,7 @@ from PIL import Image, ImageOps
 
 RAIZ = Path(__file__).resolve().parent.parent
 IMG = RAIZ / "img"
-UNIVERSOS = ("marvel", "dc", "variantes", "outros")
+UNIVERSOS = ("marvel", "dc", "variantes", "outros", "mcu")
 FORMATOS = {".jpg", ".jpeg", ".png", ".webp", ".avif", ".gif", ".bmp"}
 
 
