@@ -1279,7 +1279,8 @@ function batalha(a,b,podeEmpatar=false){
   for(const l of lados){
     const c = l.find(u=>u.cap);
     if(!c) continue;
-    if(c.nivel===0) c.nivel = 2;
+    if(c.nivel===6) l.forEach(u=>u.nivel=Math.min(6,u.nivel+1)); // Stan Lee capitão: a equipe toda sobe 1 nível
+    else if(c.nivel===0) c.nivel = 2;
     else if(c.nivel===1) c.nivel = 3;
     else if(c.nivel===2) l.filter(u=>u.nivel<=2).sort((p,q)=>p.nivel-q.nivel || q.cap-p.cap).slice(0,2).forEach(u=>u.nivel=3);
     else if(c.nivel===3) c.nivel = 4;
@@ -1345,7 +1346,7 @@ function batalha(a,b,podeEmpatar=false){
     let p, extra = "", bonusCap = 0;
     if(dano>=y.hp){
       p = x.tr==="D" ? 5 : x.tr==="M" ? 4 : x.tr==="N" ? 3 : chance>.7 ? 4 : 3; // a trait define o golpe final
-      if(y.nivel===5 && x.nivel<5) p = 3;             // mortal não mata entidade cósmica
+      if(y.nivel>=5 && x.nivel<5) p = 3;             // mortal não mata entidade cósmica
       y.hp = 0; y.preso = false;
     } else if(Math.random()<(x.sub==="I" ? .25+.15*chance : .03+.07*chance)){ p = 2; y.preso = true; y.trava = 2; y.hp -= Math.ceil(dano/3); }
     else { p = 1; y.hp -= dano; }
