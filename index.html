@@ -1718,12 +1718,12 @@ const REINO = "O Reino Além da Realidade";
 const TITULO_MAPA = {"X-Men":"Mansão Xavier","Vingadores":"Torre dos Vingadores","Liga da Justiça":"Torre de Vigilância","Vilões":"Esconderijo dos Vilões",
   "Bat-Família":"Batcaverna","Jovens Titãs":"Torre dos Titãs","Quarteto Fantástico":"Edifício Baxter","Guardiões da Galáxia":"Luganenhum",
   "Aranhaverso":"Telhados de Nova York","Lanternas":"Planeta Oa","Novos Deuses":"Apokolips","Cósmicos":REINO,"Variantes+":REINO,"Variantes":REINO,
-  "Liga Sombria":"Dimensão Espelhada","Esquadrão Suicida":"Penitenciária Belle Reve","Hellboy":"Bureau de Pesquisas e Defesa Paranormal","Spawn":"Ruas do Inferno","Invencível":"Viltrum em Ruínas","The Boys":"Torre da Vought",
+  "Esquadrão Suicida":"Penitenciária Belle Reve","Hellboy":"Bureau de Pesquisas e Defesa Paranormal","Spawn":"Ruas do Inferno","Invencível":"Viltrum em Ruínas","The Boys":"Torre da Vought",
   "Defensores":"Hell's Kitchen","Máskara":"Cogo Bongo","Anti-heróis":"Zona de Guerra Urbana","Superman":"Fortaleza da Solidão"};
-const MAPAS_LIVRES = {marvel:["Wakanda","Latvéria","Sakaar","Ta-Lo","Terra Selvagem"],
-  dc:["Atlântida","Gotham","Themyscira","Força de Aceleração","Casa dos Mistérios"],mcu:["Sakaar","Ta-Lo"]};
+const MAPAS_LIVRES = {marvel:["Wakanda","Latvéria","Sakaar","Ta-Lo","Terra Selvagem","Dimensão Espelhada"],
+  dc:["Atlântida","Gotham","Themyscira","Força de Aceleração","Casa dos Mistérios"],mcu:["Sakaar","Ta-Lo","Dimensão Espelhada"]};
 // grupos sem mapa próprio
-const SEM_MAPA = ["Sem grupo","S.H.I.E.L.D.","Civis","Heróis","Talokan","Thunderbolts"];
+const SEM_MAPA = ["Sem grupo","S.H.I.E.L.D.","Civis","Heróis","Talokan","Thunderbolts","Liga Sombria"];
 const tituloMapa = g => TITULO_MAPA[g]||g;
 // imagem em img/maps/ com o nome do mapa (ex.: mansao-xavier.jpg)
 const arquivoMapa = g => "img/maps/"+slug(tituloMapa(g).replace("'",""))+".jpg";
@@ -1752,6 +1752,39 @@ const CENAS = {
   "torre-dos-vingadores":{"luzes":[[9.2,8.9,12.5,"#59b8ff","pulsa"],[12.5,15.3,14.2,"#59b8ff","pulsa"],[49.8,19.9,19.2,"#59b8ff","pulsa"],[84.0,9.2,3.5,"#dff0ff","pulsa"],[84.0,20.7,11.7,"#ffc861","pulsa"],[93.2,13.8,12.5,"#59b8ff","pulsa"],[93.2,21.8,11.7,"#59b8ff","pulsa"],[49.8,9.2,12.5,"#dff0ff","pulsa"],[6.2,38.2,5.8,"#59b8ff","pulsa"],[8.1,41.2,5.8,"#59b8ff","pulsa"],[93.8,38.8,5.8,"#59b8ff","pulsa"],[91.9,41.8,5.8,"#59b8ff","pulsa"],[31.0,87.4,5.8,"#59b8ff","pulsa"],[69.2,87.4,5.8,"#59b8ff","pulsa"],[42.5,18.5,5.8,"#59b8ff","pulsa"],[57.3,18.5,5.8,"#59b8ff","pulsa"],[10.5,21.5,3.8,"#59b8ff","pisca"],[12.5,19.9,3.8,"#59b8ff","pisca"],[14.7,19.7,3.8,"#59b8ff","pisca"],[19.3,13.9,3.8,"#59b8ff","pisca"],[20.0,19.3,3.8,"#59b8ff","pisca"]],"cintila":[[22.1,4.4,25.0,17.0,8,"#ffe9a8"],[26.7,5.2,37.9,17.0,22,"#ffe9a8"],[38.8,5.9,44.6,17.0,10,"#ffe9a8"],[57.5,5.9,63.3,17.0,10,"#ffe9a8"],[64.6,4.4,75.0,17.0,22,"#ffe9a8"]],"varre":[[5.8,5.2,11.2,14.8,"#7fd0ff"]],"po":[[12.5,22.2,87.5,74.1,20,"#bcd6ff"]]},
   "esconderijo-dos-viloes":{"luzes":[[12.4,14.1,17.5,"#46ff7a","pulsa"],[1.7,80.0,17.5,"#46ff7a","pulsa"],[98.3,80.0,17.5,"#46ff7a","pulsa"],[50.0,11.1,20.8,"#ff4a4a","pulsa"],[91.5,19.3,15.8,"#ffe9a8","pisca"],[78.3,8.9,3.8,"#ff4a4a","pulsa"],[84.2,8.1,3.8,"#ff4a4a","pulsa"],[12.6,32.6,4.6,"#ffd23f","pulsa"],[27.3,9.9,6.2,"#ff4a4a","pisca"],[2.2,24.0,6.2,"#ff4a4a","pisca"],[36.8,35.7,6.2,"#ff4a4a","pisca"],[62.7,35.7,6.2,"#ff4a4a","pisca"],[33.6,32.0,6.2,"#ff4a4a","pisca"],[66.3,32.0,6.2,"#ff4a4a","pisca"],[2.5,52.6,6.2,"#ff4a4a","pisca"],[97.5,52.6,6.2,"#ff4a4a","pisca"],[40.0,87.4,6.2,"#ff4a4a","pisca"],[60.0,87.4,6.2,"#ff4a4a","pisca"],[2.5,37.9,8.3,"#b45cff","pulsa"],[97.5,38.2,8.3,"#b45cff","pulsa"],[7.0,90.1,8.3,"#b45cff","pulsa"],[92.8,90.1,8.3,"#b45cff","pulsa"],[19.2,93.3,8.3,"#b45cff","pulsa"],[26.5,93.0,8.3,"#b45cff","pulsa"],[73.5,93.0,8.3,"#b45cff","pulsa"],[80.6,93.0,8.3,"#b45cff","pulsa"],[17.6,21.2,4.6,"#46ff7a","pisca"],[22.8,20.0,4.6,"#46ff7a","pisca"],[28.7,23.4,4.6,"#46ff7a","pisca"],[23.0,26.1,4.6,"#46ff7a","pisca"]],"bolha":[[9.6,6.7,15.4,23.7,14,"#b9ffc9"],[0.2,75.6,4.6,84.4,8,"#9dff6a"],[95.4,75.6,99.8,84.4,8,"#9dff6a"]],"fumaca":[[2.5,77.0,"#6dff5a"],[97.5,77.0,"#6dff5a"]],"po":[[12.5,29.6,87.5,77.0,18,"#d7a8ff"]]}
 };
+// piso de cada mapa animado: até onde os pés podem ir, em % da altura [fundo, frente, x mínimo]
+// (mapa fora da lista usa as posições normais)
+const PISO = {
+  "torre-de-vigilancia":[61,76], "hells-kitchen":[60,77], "sociedade-da-justica":[60,77], "dimensao-espelhada":[60,75],
+  "zona-de-guerra-urbana":[61,75], "wakanda":[56,82], "torre-dos-titas":[57,82], "edificio-baxter":[58,78],
+  "luganenhum":[56,82], "gotham":[58,76], "latveria":[58,77,14], "terra-selvagem":[59,77,14],
+  "forca-de-aceleracao":[56,80], "mansao-xavier":[53,78], "batcaverna":[53,76], "torre-dos-vingadores":[53,81],
+  "esconderijo-dos-viloes":[53,77]
+};
+// cada fileira desce em diagonal, acompanhando a perspectiva do piso (x, y = onde ficam os pés, em %).
+// Se a diagonal sair do piso do mapa, ela se encaixa nele: fica mais deitada, abrindo para os lados.
+function posicionar(mapa){
+  const q = $("quadro"), [fundo,borda,xmin=9] = PISO[mapa] || [0,100,0];
+  const W = q.clientWidth||1600, H = q.clientHeight||900;
+  const dist = Math.max(7.8,3600/W)*.87; // distância entre vizinhos, em % da largura
+  for(const el of q.querySelectorAll(".lutador")){
+    const frente = +el.dataset.f, k = +el.dataset.k, n = +el.dataset.n, direita = +el.dataset.l[0];
+    const xDe = y => (frente?35.5:14.5)+(66.5-y)*.5;
+    let y = 66.5+(k-(n-1)/2)*9, x = xDe(y);
+    const topo = 66.5-(n-1)*4.5, base = 66.5+(n-1)*4.5; // posições normais
+    const esquerda = frente ? 0 : xmin;
+    if(PISO[mapa] && (topo<fundo || base>borda || xDe(base)<esquerda)){
+      const y1 = Math.min(base,borda), y0 = Math.max(fundo, Math.min(topo, y1-(n-1)*9));
+      const dy = n>1 ? Math.min(9,(y1-y0)/(n-1)) : 0;
+      const x1 = Math.max(xDe(base), esquerda);
+      let dx = n>1 ? Math.max(4.5, Math.sqrt(Math.max(0, dist*dist-(dy*H/W)**2))) : 0;
+      if(n>1) dx = Math.min(dx, ((frente?45:31)-x1)/(n-1)); // não invade a outra fileira nem o outro time
+      y = n>1 ? y1-(n-1-k)*dy : Math.min(borda,Math.max(fundo,66.5));
+      x = n>1 ? x1+(n-1-k)*dx : Math.max(xDe(y), esquerda);
+    }
+    el.style.left = (direita?100-x:x)+"%"; el.style.top = y+"%";
+  }
+}
 const sorteio = (a,b) => (a+Math.random()*(b-a)).toFixed(2);
 function criarCena(nome,src){
   const c = CENAS[nome], q = $("quadro");
@@ -1788,6 +1821,7 @@ function criarCena(nome,src){
 function aplicarMapa(m){
   limparMapa();
   const vez = vezMapa;
+  posicionar(slug(tituloMapa(m.g).replace("'","")));
   $("mapaNome").textContent = "🗺️ Mapa: "+tituloMapa(m.g)+" ("+m.por+")";
   acharImagem("m:"+m.g,[arquivoMapa(m.g)]).then(src=>{
     if(!src || vez!==vezMapa) return;
@@ -1960,13 +1994,12 @@ function montarLuta(c){
   $("duelo").textContent = c.nomes[0]+" ⚔ "+c.nomes[1];
   $("quadro").innerHTML = c.ficha.map((time,s)=>{
     const col = frente => `<div class="col">${time.map((u,i)=>[u,i]).filter(([u])=>u.f===frente).map(([u,i],k,fila)=>{
-      // cada fileira desce em diagonal, acompanhando a perspectiva do piso (x, y = onde ficam os pés, em %)
-      const y = 66.5+(k-(fila.length-1)/2)*9, x = (frente?35.5:14.5)+(66.5-y)*.5;
-      return `<div class="lutador" style="left:${s?100-x:x}%;top:${y}%;--t:${(1.1+Math.random()*.9).toFixed(2)}s;--d:-${(Math.random()*3).toFixed(2)}s" data-l="${s}-${i}"><div class="bola">${u.k?CLASSES[u.k][0]+"<br>":""}${esc(u.n)}${u.t?`<span class="tr">${TRAITS[u.t][0]}${TRAITS[u.u][0]}</span>`:""}</div>${u.c?'<b class="coroa">👑</b>':""}</div>`;}).join("")}</div>`;
+      return `<div class="lutador" data-f="${frente?1:0}" data-k="${k}" data-n="${fila.length}" style="--t:${(1.1+Math.random()*.9).toFixed(2)}s;--d:-${(Math.random()*3).toFixed(2)}s" data-l="${s}-${i}"><div class="bola">${u.k?CLASSES[u.k][0]+"<br>":""}${esc(u.n)}${u.t?`<span class="tr">${TRAITS[u.t][0]}${TRAITS[u.u][0]}</span>`:""}</div>${u.c?'<b class="coroa">👑</b>':""}</div>`;}).join("")}</div>`;
     // a linha de frente fica perto do centro
     return `<div class="equipe e${s}"><div class="lado">${s===0?col(false)+col(true):col(true)+col(false)}</div></div>`;
   }).join("");
   $("placar").innerHTML = c.nomes.map((n,s)=>`<div class="e${s}"><span>${esc(n)}</span><b>0</b>${c.sin[s]?"<small>✨ "+colorir(c.sin[s])+"</small>":""}</div>`).join("");
+  mostra("luta",true);
   aplicarMapa(c.mapa);
   $("barras").innerHTML = c.ficha.map((time,s)=>`<div class="equipe e${s}"><div class="vidas">${time.map((u,i)=>`<div class="vida" data-v="${s}-${i}"><i style="width:100%"></i><span>${u.c?"👑 ":""}${esc(u.n)}</span><em></em></div>`).join("")}</div></div>`).join("");
   cron = {fim:Date.now()+1500+c.dur*1000, parado:0, extra:false, dur:c.dur};
