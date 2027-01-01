@@ -500,15 +500,14 @@ em.bvida{color:#4ade80}em.bdano{color:#ff9f1c}
 .morcego{left:-4%;width:2.6cqw;height:1.1cqw;background:#05060c;clip-path:polygon(0 0,28% 35%,42% 10%,50% 35%,58% 10%,72% 35%,100% 0,82% 65%,66% 55%,50% 100%,34% 55%,18% 65%);animation:voo 10s linear infinite}
 @keyframes voo{0%{left:-4%;translate:0 0;scale:1 1}10%{scale:1 .45}20%{scale:1 1;translate:0 2cqw}30%{scale:1 .45}40%{scale:1 1;translate:0 -1cqw}50%{scale:1 .45}60%{scale:1 1;translate:0 2cqw}70%{scale:1 .45}80%{scale:1 1;translate:0 0}90%{scale:1 .45}100%{left:104%;translate:0 1cqw;scale:1 1}}
 /* modo: faixa inteira, com as setas por cima */
-#salaEspera>#modos{grid-column:1/-1;display:block;position:relative}
+#salaEspera>#modos{display:block;position:relative}
+@media(min-width:901px){#salaEspera>#modos{grid-column:2;grid-row:1}#salaEspera>.box{grid-row:2}}
 #salaEspera>#modos #modoAtual{width:100%;min-height:96px;font-size:44px;padding:8px 70px}
 #salaEspera>#modos .seta{position:absolute;top:50%;translate:0 -50%;z-index:1}
 #salaEspera>#modos .seta[data-d="-1"]{left:14px}
 #salaEspera>#modos .seta[data-d="1"]{right:14px}
 @media(max-width:600px){#salaEspera>#modos #modoAtual{min-height:70px;font-size:30px;padding:6px 48px}#salaEspera>#modos .seta[data-d="-1"]{left:8px}#salaEspera>#modos .seta[data-d="1"]{right:8px}}
 img[src*="mcu/t-challa."],img[src*="mcu/stan-lee."],img[src*="mcu/professor-x."]{filter:grayscale(1)}
-.stanVaga{display:flex;align-items:center;gap:10px;margin-top:8px;padding:8px;border:3px solid #ffd700;border-radius:8px;box-shadow:0 0 14px #ffd700;background:#1a1500;color:#fff;text-align:left}
-.stanVaga img{width:52px;height:70px;object-fit:cover;border-radius:6px}.stanVaga small{display:block}
 #segredo{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.88);overflow:hidden;cursor:pointer;animation:segredoFundo .4s}
 #segredo .raios{position:absolute;width:220vmax;height:220vmax;background:repeating-conic-gradient(rgba(255,215,0,.28) 0 8deg,transparent 8deg 20deg);animation:segredoGira 14s linear infinite}
 #segredo .cartaSecreta{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 22px;max-width:90vw;text-align:center;color:#fff;background:#000;border:5px solid #ffd700;border-radius:10px;box-shadow:0 0 40px #ffd700;animation:segredoEntra .9s cubic-bezier(.2,1.6,.4,1) both}
@@ -673,9 +672,9 @@ outros: [
 ],
 // mcu: versões do cinema (imagens em img/mcu)
 mcu: [
-"darcy-lewis=Darcy Lewis,erik-selving=Erik Selvig,flash-thompson=Flash Thompson,happy-hogan=Happy Hogan,luis=Luis,may-parker=May Parker,mj=MJ,ned=Ned,miek=Miek,howard-the-duck=Howard o Pato,herbie=H.E.R.B.I.E.",
+"trevor-slattery=Trevor Slattery,darcy-lewis=Darcy Lewis,erik-selving=Erik Selvig,flash-thompson=Flash Thompson,happy-hogan=Happy Hogan,luis=Luis,may-parker=May Parker,mj=MJ,ned=Ned,miek=Miek,howard-the-duck=Howard o Pato,herbie=H.E.R.B.I.E.",
 "bobbi-morse=Bobbi Morse,maria-hill=Maria Hill,melinda-may=Melinda May,nick-fury=Nick Fury,peggy-carter=Peggy Carter,phil-coulson=Phil Coulson,sharon-carter=Sharon Carter,everett-ross=Everett Ross,jimmy-woo=Jimmy Woo,red-dagger=Red Dagger,kingpin=Rei do Crime,taskmaster=Taskmaster,treinador=Treinador,zemo=Barão Zemo,yondu=Yondu,starlord=Senhor das Estrelas,rocket-raccoon=Rocket Raccoon,kraglin=Kraglin,gamora=Gamora,nakia=Nakia,korg=Korg,american-agent=Agente Americano,ghost=Fantasma,red-guardian=Guardião Vermelho,yelena=Yelena,hawkeye=Gavião Arqueiro,natasha=Viúva Negra",
-"quake=Quake,blade=Blade,moon-knight=Cavaleiro da Lua,elsa-bloodstone=Elsa Bloodstone,iron-heart=Coração de Ferro,ms-marvel=Ms. Marvel,skaar=Skaar,tommy=Tommy Maximoff,wong=Wong,xu-xialing=Xu Xialing,demolidor=Demolidor,echo=Echo,elektra=Elektra,iron-fist=Punho de Ferro,jessica-jones=Jessica Jones,luke-cage=Luke Cage,deadpool=Deadpool,punisher=Justiceiro,ladypool=Ladypool,sylvie=Sylvie,crossbones=Ossos Cruzados,red-skull=Caveira Vermelha,korath=Korath,kro=Kro,ajak=Ajak,sprite=Sprite,cosmo=Cosmo,drax=Drax,groot=Groot,mantis=Mantis,nebulosa=Nebulosa,aneka=Aneka,mbaku=M'Baku,okoye=Okoye,namora=Namora,attuma=Attuma,lady-sif=Lady Sif,loki-filme-vingadores=Loki (Os Vingadores),skurge=Skurge,winter-soldier=Soldado Invernal,bishop=Bishop,colossus=Colossus,dente-de-sabre=Dentes de Sabre,fera=Fera,wolverine=Wolverine,psylocke=Psylocke,noturno=Noturno,mistica=Mística,x-23=X-23,reed-richards=Reed Richards,mister-fantastic-terra-838=Senhor Fantástico (Terra-838),war-machine=Máquina de Combate,capitao-america=Capitão América,sam-wilson=Sam Wilson (Capitão América),cassie-lang=Cassie Lang,joaquin-torres=Falcão (Joaquin Torres),kate-bishop=Kate Bishop,mercurio=Mercúrio,pepper-potts=Pepper Potts,lizard=Lagarto,mysterio=Mysterio,abutre=Abutre",
+"quake=Quake,kingo=Kingo,peggy-carter-terra-838=Peggy Carter (Terra-838),blade=Blade,moon-knight=Cavaleiro da Lua,elsa-bloodstone=Elsa Bloodstone,iron-heart=Coração de Ferro,ms-marvel=Ms. Marvel,skaar=Skaar,tommy=Tommy Maximoff,wong=Wong,xu-xialing=Xu Xialing,demolidor=Demolidor,echo=Echo,elektra=Elektra,iron-fist=Punho de Ferro,jessica-jones=Jessica Jones,luke-cage=Luke Cage,deadpool=Deadpool,punisher=Justiceiro,ladypool=Ladypool,sylvie=Sylvie,crossbones=Ossos Cruzados,red-skull=Caveira Vermelha,korath=Korath,kro=Kro,ajak=Ajak,sprite=Sprite,cosmo=Cosmo,drax=Drax,groot=Groot,mantis=Mantis,nebulosa=Nebulosa,aneka=Aneka,mbaku=M'Baku,okoye=Okoye,namora=Namora,attuma=Attuma,lady-sif=Lady Sif,loki-filme-vingadores=Loki (Os Vingadores),skurge=Skurge,winter-soldier=Soldado Invernal,bishop=Bishop,colossus=Colossus,dente-de-sabre=Dentes de Sabre,fera=Fera,wolverine=Wolverine,psylocke=Psylocke,noturno=Noturno,mistica=Mística,x-23=X-23,reed-richards=Reed Richards,mister-fantastic-terra-838=Senhor Fantástico (Terra-838),war-machine=Máquina de Combate,capitao-america=Capitão América,sam-wilson=Sam Wilson (Capitão América),cassie-lang=Cassie Lang,joaquin-torres=Falcão (Joaquin Torres),kate-bishop=Kate Bishop,mercurio=Mercúrio,pepper-potts=Pepper Potts,lizard=Lagarto,mysterio=Mysterio,abutre=Abutre",
 "america-chavez=America Chavez,black-bolt-terra-838=Raio Negro (Terra-838),capita-marvel-terra-838=Capitã Marvel (Terra-838),photon=Photon,she-hulk=Mulher-Hulk,wiccan=Wiccano,agatha=Agatha Harkness,abominavel=Abominável,corvus-glaive=Corvus Glaive,cull-obsidian=Cull Obsidian,ebony-maw=Ebony Maw,kaecilius=Kaecilius,killmonger=Killmonger,red-hulk=Hulk Vermelho,malekith=Malekith,proxima-midnight=Proxima Midnight,ronan=Ronan,ultron=Ultron (Vibranium),wenwu=Wenwu,druig=Druig,gilgamesh=Gilgamesh,ikaris=Ikaris,makkari=Makkari,phastos=Phastos,sersi=Sersi,thena=Thena,black-panther-shuri=Pantera Negra (Shuri),t-challa=✝ Pantera Negra (T'Challa) 🌹,heimdall=Heimdall,jane-foster=Jane Foster Thor,valquiria=Valquíria,amethyst=Ametista Hazareth,emerald=Esmeralda Hazareth,heliodor=Heliodor Hazareth,cable=Cable,ciclope=Ciclope,juggernaut=Juggernaut,storm=Tempestade,gambit=Gambit,ben-grimm=Ben Grimm,johnny-storm=Johnny Storm,mjolnir-capitao-america=Capitão América (Mjolnir),ironman=Homem de Ferro,hulk=Hulk,wasp=Vespa,scott-lang=Scott Lang,visao=Visão,visao-branco=Visão Branco,spiderman=Homem-Aranha (Tom),andrew-spiderman=Homem-Aranha (Andrew),tobey-spiderman=Homem-Aranha (Tobey),carnage=Carnificina,venom=Venom,sandman=Homem-Areia,green-goblin=Duende Verde,doutor-octopus=Doutor Octopus,electro=Electro",
 "shang-chi=Shang-Chi,gorr=Gorr,kang=Kang,thanos=Thanos,adam-warlock=Adam Warlock,ego=Ego,shalla-bal=Surfista Prateada (Shalla-Bal),namor=Namor,hela=Hela,surtur=Surtur,thor=Thor,doom=Doutor Destino,apocalypse=Apocalipse,cassandra-nova=Cassandra Nova,magneto=Magneto,professor-x=✝ Professor Xavier 🌹,jean-grey=Jean Grey,franklin-richards=Franklin Richards,sue-storm=Sue Storm,capita-marvel=Capitã Marvel,doctor-strange=Doutor Estranho",
 "thanos-manopla=Thanos (Manopla do Infinito),alioth=Alioth,arishem=Arishem,dormammu=Dormammu,eternity=Eternidade,galactus=Galactus,loki-deus-das-historias=Loki Deus das Histórias,death=Morte,thor-odinforce=Thor (Força de Odin),odin=Odin,god-emperor-doom=Deus Imperador Destino,sentry=Sentinela,void=Vácuo,scarlet-witch=Feiticeira Escarlate,homem-de-ferro-manopla=Homem de Ferro (Manopla do Infinito)"
@@ -719,12 +718,12 @@ outros:{
 },
 mcu:{
 "S.H.I.E.L.D.":"Quake:BNE,Bobbi Morse:BNV,Maria Hill:SNO,Melinda May:BNE,Nick Fury:JMO,Peggy Carter:BNV,Phil Coulson:JNI,Sharon Carter:AMO",
-"Civis":"Everett Ross:SNO,Jimmy Woo:SNI,Darcy Lewis:SNI,Erik Selvig:SDI,Flash Thompson:BNV,Happy Hogan:BNV,Luis:JNO,May Parker:SNI,MJ:JNE,Ned:SNI",
-"Heróis":"Shang-Chi:BNE,America Chavez:BNE,Raio Negro (Terra-838):SDO,Capitã Marvel (Terra-838):BDV,Photon:SDE,Mulher-Hulk:BNV,Wiccano:SDI,Blade:AML,Cavaleiro da Lua:AML,Elsa Bloodstone:AMO,Coração de Ferro:SDE,Ms. Marvel:JNE,Skaar:BDV,Tommy Maximoff:ANE,Wong:SNI,Xu Xialing:AMO,Red Dagger:AME",
+"Civis":"Everett Ross:SNO,Jimmy Woo:SNI,Darcy Lewis:SNI,Erik Selvig:SDI,Trevor Slattery:JNE,Flash Thompson:BNV,Happy Hogan:BNV,Luis:JNO,May Parker:SNI,MJ:JNE,Ned:SNI",
+"Heróis":"Shang-Chi:BNE,Peggy Carter (Terra-838):BNV,America Chavez:BNE,Raio Negro (Terra-838):SDO,Capitã Marvel (Terra-838):BDV,Photon:SDE,Mulher-Hulk:BNV,Wiccano:SDI,Blade:AML,Cavaleiro da Lua:AML,Elsa Bloodstone:AMO,Coração de Ferro:SDE,Ms. Marvel:JNE,Skaar:BDV,Tommy Maximoff:ANE,Wong:SNI,Xu Xialing:AMO,Red Dagger:AME",
 "Defensores":"Demolidor:ANL,Echo:AMV,Elektra:AME,Punho de Ferro:BNV,Jessica Jones:BNV,Luke Cage:BNV",
 "Anti-heróis":"Agatha Harkness:SMO,Deadpool:JMV,Justiceiro:AML,Ladypool:JMV,Sylvie:AME",
 "Vilões":"Thanos (Manopla do Infinito):SDI,Gorr:AMV,Kang:SDO,Thanos:BMV,Abominável:BDV,Corvus Glaive:AMO,Cull Obsidian:BDV,Ebony Maw:SNI,Kaecilius:SMI,Killmonger:AMV,Hulk Vermelho:BDV,Malekith:SMO,Proxima Midnight:AMO,Ronan:BDV,Ultron (Vibranium):SDI,Wenwu:BNV,Ossos Cruzados:BNV,Caveira Vermelha:SMO,Korath:AMO,Kro:BMV,Rei do Crime:BNV,Taskmaster:AME,Treinador:AMO,Barão Zemo:JNO",
-"Cósmicos":"Alioth:BDI,Arishem:SDI,Dormammu:SDV,Eternidade:SDE,Galactus:SDV,Loki Deus das Histórias:SNE,Morte:SME,Adam Warlock:SDE,Ego:SDI,Surfista Prateada (Shalla-Bal):SDE,Druig:SNI,Gilgamesh:BNV,Ikaris:BDV,Makkari:ANE,Phastos:SNI,Sersi:SDI,Thena:AMV,Ajak:SNI,Sprite:JNE,Miek:JNI",
+"Cósmicos":"Alioth:BDI,Arishem:SDI,Dormammu:SDV,Eternidade:SDE,Galactus:SDV,Loki Deus das Histórias:SNE,Morte:SME,Adam Warlock:SDE,Ego:SDI,Surfista Prateada (Shalla-Bal):SDE,Druig:SNI,Gilgamesh:BNV,Ikaris:BDV,Makkari:ANE,Phastos:SNI,Sersi:SDI,Thena:AMV,Ajak:SNI,Sprite:JNE,Miek:JNI,Kingo:SDE",
 "Guardiões da Galáxia":"Cosmo:SNI,Drax:BMV,Groot:BNI,Mantis:SNI,Nebulosa:AMV,Yondu:AMO,Senhor das Estrelas:JNO,Rocket Raccoon:JDO,Kraglin:JMO,Gamora:AME,Howard o Pato:JNE",
 "Wakanda":"Pantera Negra (Shuri):AMO,✝ Pantera Negra (T'Challa) 🌹:BNE,Aneka:AMO,M'Baku:BNV,Okoye:AME,Nakia:AME",
 "Talokan":"Namor:BDV,Namora:BMV,Attuma:BDV",
@@ -796,9 +795,11 @@ function podeTrocar(time,f,a,b){
 }
 const FORCA = [10,18,30,50,80,130,180];
 // Personagem secreto do MCU (nível 7): entra como 7º lutador de quem juntar os três Homens-Aranha
-const STAN = {nome:"✝ Stan Lee 🌹",arq:"stan-lee",u:"mcu",nivel:6,cls:"J",tr:"N",sub:"E",grupo:"Especial",especial:true};
-const ARANHAS = ["Homem-Aranha (Tom)","Homem-Aranha (Andrew)","Homem-Aranha (Tobey)"];
-const temStan = time => ARANHAS.every(n=>time.some(p=>p && p.u==="mcu" && p.nome===n));
+const STAN = {nome:"✝ Stan Lee 🌹",arq:"stan-lee",u:"mcu",nivel:6,cls:"J",tr:"N",sub:"E",grupo:"Especial"};
+// segredo: com estes cinco no time e a sexta vaga livre, o Stan Lee ocupa a última vaga
+const SEGREDO = ["Homem-Aranha (Tom)","Homem-Aranha (Andrew)","Homem-Aranha (Tobey)","✝ Pantera Negra (T'Challa) 🌹","✝ Professor Xavier 🌹"];
+const temSegredo = time => SEGREDO.every(n=>time.some(p=>p && p.u==="mcu" && p.nome===n));
+const temStan = time => time.some(p=>p && p.u==="mcu" && p.arq===STAN.arq);
 // homenagens: estas fotos aparecem em preto e branco
 const HOMENAGEM = /mcu\/(t-challa|stan-lee|professor-x)\./;
 const FORM = ["3-3","2-4","4-2"];
@@ -963,7 +964,11 @@ const zerarProntos = () => G.jogadores.forEach(j=>j.pronto=false);
 const qtdTime = j => j.time.filter(Boolean).length;
 const podeComprar = j => qtdTime(j)<6 && j.moedas>0;
 const podeEste = j => podeComprar(j) && aceita(j,G.atual);
-function colocar(j,p){ j.time[j.time.indexOf(null)] = p; arrumar(j); }
+function colocar(j,p){
+  j.time[j.time.indexOf(null)] = p;
+  if(qtdTime(j)===5 && temSegredo(j.time)) j.time[j.time.indexOf(null)] = {...STAN};
+  arrumar(j);
+}
 function zerarPartida(){
   Object.assign(G,{fase:"espera",fila:[],reserva:[],rejeitados:[],atual:null,lance:0,lider:null,fim:0,log:[],chave:[],passou:[],auto:[],inicio:0,num:0,total:0});
 }
@@ -1185,7 +1190,6 @@ const contar = (time,k) => time.reduce((m,p)=>{ if(p) m[p[k]] = (m[p[k]]||0)+1; 
 // 3+ do mesmo grupo: +5% de vida para eles. 6 do mesmo grupo: também +5% de dano.
 // bônus de cada posição (vida e dano) conforme a mistura de grupos; "Sem grupo" conta como diferente de todos
 function sinergias(time){
-  time = time.slice(0,6);
   const chave = (p,i) => p.grupo==="Sem grupo" ? "_"+i : p.grupo;
   const n = {};
   time.forEach((p,i)=>{ if(p) n[chave(p,i)] = (n[chave(p,i)]||0)+1; });
@@ -1209,7 +1213,6 @@ function sinergias(time){
   // o grupo Especial tem sinergia com todos os outros
   if(temStan(time)){
     de.forEach(b=>{ if(b){ b.vida += .05; b.dano += .05; } });
-    de.push({vida:.05,dano:.05});
     texto += (texto?" · ":"")+"⭐ Stan Lee: +5% vida e +5% dano para todos";
   }
   return {de,texto};
@@ -1248,9 +1251,7 @@ function sortearMapa(){
 // Empate: nos grupos vale como empate; no mata-mata o primeiro a fazer mais 10 pontos vence.
 const SEQUENCIAS = [,,"Double Kill","Triple Kill","Quadra Kill","Penta Kill","Team Wipe"];
 function batalha(a,b,podeEmpatar=false){
-  // o Stan Lee entra na fileira com menos gente (copia a classe do lugar, como todo Jester)
-  const naFrente = (p,i,f) => p.especial ? f<3 : i<f;
-  const lados = [a,b].map((j,s)=>(temStan(j.time)?[...j.time,STAN]:j.time).map((p,i)=>p && {nome:p.nome,especial:p.especial,nivel:p.nivel,frente:naFrente(p,i,+j.form[0]),papel:p.especial?(+j.form[0]<3?"B":"S"):papel(p.cls,i,+j.form[0]),sub:p.sub,revide:null,hp:100,preso:false,dono:j.nome,pts:0,elim:0,acertos:0,desvios:0,cap:p.nome===j.cap,cls:p.cls,tr:p.tr,grupo:p.grupo,fora:!!p.cls&&!cabe(p.cls,i,+j.form[0])}).filter(Boolean));
+  const lados = [a,b].map((j,s)=>j.time.map((p,i)=>p && {nome:p.nome,nivel:p.nivel,frente:i<+j.form[0],papel:papel(p.cls,i,+j.form[0]),sub:p.sub,revide:null,hp:100,preso:false,dono:j.nome,pts:0,elim:0,acertos:0,desvios:0,cap:p.nome===j.cap,cls:p.cls,tr:p.tr,grupo:p.grupo,fora:!!p.cls&&!cabe(p.cls,i,+j.form[0])}).filter(Boolean));
   [a,b].forEach((j,s)=>{
     const bonusDe = sinergias(j.time).de.filter(Boolean);
     lados[s].forEach((u,i)=>{
@@ -1262,7 +1263,7 @@ function batalha(a,b,podeEmpatar=false){
   // Lobo Solitário: único de nível diferente passa a ter o nível dos companheiros
   for(const l of lados){
     const novos = l.map(u=>{
-      const outros = l.filter(v=>v!==u && !v.especial);
+      const outros = l.filter(v=>v!==u);
       return u.sub==="L" && outros.length>1 && outros.every(v=>v.nivel===outros[0].nivel) ? outros[0].nivel : u.nivel;
     });
     l.forEach((u,i)=>u.nivel = novos[i]);
@@ -2243,8 +2244,7 @@ function desenhar(){
     if(!p) return `<div class="vaga"><div class="slot" data-i="${i}">vazio</div></div>`;
     const fora = !cabe(p.cls,i,frente);
     return `<div class="vaga"><div style="--g:${corGrupo(p.grupo)}" class="slot cheio ${sel===i?"sel":""} ${fora?"errado":""}" data-i="${i}" title="${CLASSES[p.cls][1]} · ${TRAITS[p.tr][1]} · ${TRAITS[p.sub][1]} · ${esc(p.grupo)}${fora?" · fora de posição":""}">${CLASSES[p.cls][0]}${p.nome===eu.cap?"👑":""}${fora?"⚠️":""}<br>${esc(p.nome)}<small>${CLASSES[p.cls][1]}<br>${TRAITS[p.tr][0]} ${TRAITS[p.tr][1]}<br>${TRAITS[p.sub][0]} ${TRAITS[p.sub][1]}</small></div><span class="grp" style="color:${corGrupo(p.grupo)}">${esc(p.grupo)}</span></div>`; };
-  $("time").innerHTML = `<div class="formacao"><small>Frente</small><div class="fileira">${[0,1,2,3,4,5].slice(0,frente).map(slot).join("")}</div><small>Trás</small><div class="fileira">${[0,1,2,3,4,5].slice(frente).map(slot).join("")}</div></div>`
-    + (temStan(eu.time) ? `<div class="stanVaga"><img src="img/mcu/stan-lee.jpg" alt=""><span><b>⭐ ${STAN.nome}</b><small>Personagem secreto · Nível 7<br>🃏 Jester · 💫 Nocauteador · 💨 Esquivo</small></span></div>` : "");
+  $("time").innerHTML = `<div class="formacao"><small>Frente</small><div class="fileira">${[0,1,2,3,4,5].slice(0,frente).map(slot).join("")}</div><small>Trás</small><div class="fileira">${[0,1,2,3,4,5].slice(frente).map(slot).join("")}</div></div>`;
   avisarStan();
   $("formacao").value = eu.form;
   for(const o of $("formacao").options) o.disabled = o.value!==eu.form && !serve(eu.time,+o.value[0]);
