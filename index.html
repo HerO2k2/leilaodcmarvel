@@ -501,7 +501,12 @@ em.bvida{color:#4ade80}em.bdano{color:#ff9f1c}
 @keyframes voo{0%{left:-4%;translate:0 0;scale:1 1}10%{scale:1 .45}20%{scale:1 1;translate:0 2cqw}30%{scale:1 .45}40%{scale:1 1;translate:0 -1cqw}50%{scale:1 .45}60%{scale:1 1;translate:0 2cqw}70%{scale:1 .45}80%{scale:1 1;translate:0 0}90%{scale:1 .45}100%{left:104%;translate:0 1cqw;scale:1 1}}
 /* modo: faixa inteira, com as setas por cima */
 #salaEspera>#modos{display:block;position:relative}
-@media(min-width:901px){#salaEspera>#modos{grid-column:2;grid-row:1}#salaEspera>.box{grid-row:2}}
+@media(min-width:901px){
+#salaEspera{grid-template-rows:auto 1fr}
+#salaEspera>#modos{grid-column:2;grid-row:1}
+#salaEspera>#ajustes{grid-column:2;grid-row:2}
+#salaEspera>#painelCodigo{grid-column:1;grid-row:1/span 2}
+#salaEspera>.box:last-child{grid-column:3;grid-row:1/span 2}}
 #salaEspera>#modos #modoAtual{width:100%;min-height:96px;font-size:44px;padding:8px 70px}
 #salaEspera>#modos .seta{position:absolute;top:50%;translate:0 -50%;z-index:1}
 #salaEspera>#modos .seta[data-d="-1"]{left:14px}
