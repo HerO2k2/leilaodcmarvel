@@ -499,6 +499,26 @@ em.bvida{color:#4ade80}em.bdano{color:#ff9f1c}
 @keyframes varre{from{top:-20%}to{top:110%}}
 .morcego{left:-4%;width:2.6cqw;height:1.1cqw;background:#05060c;clip-path:polygon(0 0,28% 35%,42% 10%,50% 35%,58% 10%,72% 35%,100% 0,82% 65%,66% 55%,50% 100%,34% 55%,18% 65%);animation:voo 10s linear infinite}
 @keyframes voo{0%{left:-4%;translate:0 0;scale:1 1}10%{scale:1 .45}20%{scale:1 1;translate:0 2cqw}30%{scale:1 .45}40%{scale:1 1;translate:0 -1cqw}50%{scale:1 .45}60%{scale:1 1;translate:0 2cqw}70%{scale:1 .45}80%{scale:1 1;translate:0 0}90%{scale:1 .45}100%{left:104%;translate:0 1cqw;scale:1 1}}
+/* modo: faixa inteira, com as setas por cima */
+#salaEspera>#modos{grid-column:1/-1;display:block;position:relative}
+#salaEspera>#modos #modoAtual{width:100%;min-height:96px;font-size:44px;padding:8px 70px}
+#salaEspera>#modos .seta{position:absolute;top:50%;translate:0 -50%;z-index:1}
+#salaEspera>#modos .seta[data-d="-1"]{left:14px}
+#salaEspera>#modos .seta[data-d="1"]{right:14px}
+@media(max-width:600px){#salaEspera>#modos #modoAtual{min-height:70px;font-size:30px;padding:6px 48px}#salaEspera>#modos .seta[data-d="-1"]{left:8px}#salaEspera>#modos .seta[data-d="1"]{right:8px}}
+img[src*="mcu/t-challa."],img[src*="mcu/stan-lee."],img[src*="mcu/professor-x."]{filter:grayscale(1)}
+.stanVaga{display:flex;align-items:center;gap:10px;margin-top:8px;padding:8px;border:3px solid #ffd700;border-radius:8px;box-shadow:0 0 14px #ffd700;background:#1a1500;color:#fff;text-align:left}
+.stanVaga img{width:52px;height:70px;object-fit:cover;border-radius:6px}.stanVaga small{display:block}
+#segredo{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.88);overflow:hidden;cursor:pointer;animation:segredoFundo .4s}
+#segredo .raios{position:absolute;width:220vmax;height:220vmax;background:repeating-conic-gradient(rgba(255,215,0,.28) 0 8deg,transparent 8deg 20deg);animation:segredoGira 14s linear infinite}
+#segredo .cartaSecreta{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 22px;max-width:90vw;text-align:center;color:#fff;background:#000;border:5px solid #ffd700;border-radius:10px;box-shadow:0 0 40px #ffd700;animation:segredoEntra .9s cubic-bezier(.2,1.6,.4,1) both}
+#segredo img{width:min(240px,60vw);max-height:46vh;object-fit:cover;object-position:top;border:3px solid #fff}
+#segredo small,#segredo b,#segredo em{font-family:var(--hq);letter-spacing:1px}
+#segredo small{font-size:22px;color:#ffd700}#segredo b{font-size:36px}#segredo em{font-size:30px;color:#ffd700}
+@keyframes segredoFundo{from{opacity:0}}
+@keyframes segredoGira{to{rotate:1turn}}
+@keyframes segredoEntra{from{scale:0;rotate:-40deg;opacity:0}}
+@media(prefers-reduced-motion:reduce){#segredo,#segredo *{animation:none!important}}
 </style>
 </head>
 <body>
@@ -545,13 +565,14 @@ em.bvida{color:#4ade80}em.bdano{color:#ff9f1c}
   <div id="queda" class="box linha esconde"><span style="flex:1">A conexão com a sala caiu.</span><button id="reconectar">Reconectar</button></div>
   <div class="linha box" style="margin-bottom:12px"><span id="info" style="flex:1"></span><span id="contagemInicio" class="esconde"></span><button id="pronto">Pronto</button><button id="comecar">Iniciar leilão</button><button id="mata">Iniciar mata-mata</button><button id="voltar">Voltar à sala</button><button id="olhoTopo" title="Mostrar ou ocultar o código">👁️</button><button id="som" title="Som">🔊</button><button id="sair">Sair</button></div>
   <div id="salaEspera" class="esconde">
+    <div id="modos"><button type="button" class="seta" data-d="-1" aria-label="Modo anterior">❮</button><div id="modoAtual" aria-live="polite"></div><button type="button" class="seta" data-d="1" aria-label="Próximo modo">❯</button></div>
     <div class="box" id="painelCodigo">
       <small>Código da sala</small>
       <div class="linha" style="justify-content:center"><b id="codigoSala">•••••</b><button id="olho" title="Mostrar ou ocultar o código">👁️</button><button id="copiar" title="Copiar código">📋</button></div>
       <small>Modo escolhido</small><div id="modoEscolhido"></div>
     </div>
     <div class="box" id="ajustes">
-      <div id="modos"><button type="button" class="seta" data-d="-1" aria-label="Modo anterior">❮</button><div id="modoAtual" aria-live="polite"></div><button type="button" class="seta" data-d="1" aria-label="Próximo modo">❯</button></div>
+      
       <details id="boxGrupos"><summary>🧩 Grupos de personagens <span id="contagem"></span></summary><div id="grupos"></div></details>
       <label>Quantidade de personagens<select id="limite"><option value="0">Todos</option><option>30</option><option>48</option><option>60</option><option>90</option><option>120</option></select></label>
       <div>Níveis dos personagens no leilão<div id="niveis"><label><input type="checkbox" value="0" checked> Nível 1</label><label><input type="checkbox" value="1" checked> Nível 2</label><label><input type="checkbox" value="2" checked> Nível 3</label><label><input type="checkbox" value="3" checked> Nível 4</label><label><input type="checkbox" value="4" checked> Nível 5</label><label><input type="checkbox" value="5" checked> Nível 6</label></div></div>
@@ -620,8 +641,8 @@ marvel: [
 "Yelena Belova,Senhor das Estrelas,Gamora,Soldado Invernal,Rocket,Viúva Negra,Gavião Arqueiro,Justiceiro,Falcão,Mantis,Elektra,Kate Bishop,Máquina de Combate,Gata Negra,Mercenário,Kraven,Drax,jeff-shark=Jeff Tubarão,garota-lua=Garota-Lua,Jia Jing,herbie=H.E.R.B.I.E.",
 "Demolidor,Shang-Chi,Homem-Formiga,Vespa,Capitão América,Homem-Aranha,Pantera Negra,Wolverine,Deadpool,Groot,Punho de Ferro,Luke Cage,Ciclope,Fera,Noturno,Gambit,Venom,Duende Verde,Doutor Octopus,Caveira Vermelha,Colossus,Psylocke,Nebulosa,cavaleiro-da-lua=Cavaleiro da Lua,blade=Blade,devil-dino=Dino Demônio,miles-morales=Miles Morales,morbius=Morbius,mercurio=Mercúrio,jubileu=Jubileu,mistica=Mística,manto-e-adaga=Manto e Adaga,garota-esquilo=Garota-Esquilo,anjo=Anjo,rei-do-crime=Rei do Crime,mulher-aranha=Mulher-Aranha,elsa-bloodstone=Elsa Bloodstone,rhino=Rhino,mysterio=Mysterio,abutre=Abutre,porco-aranha=Porco-Aranha,peni-parker=Peni Parker,lider=Líder,duende-macabro=Duende Macabro,x-23=X-23,rapina=Rapina,treinador=Treinador,sprite=Sprite,escorpiao=Escorpião,Luna Snow,White Fox",
 "Homem de Ferro,Mulher-Hulk,Visão,Tempestade,Vampira,Homem de Gelo,Coisa,Tocha Humana,Senhor Fantástico,Mulher Invisível,Namor,Carnificina,Emma Frost,Cable,Magia,Ultron,dracula=Drácula,agatha-agnes=Agatha Harkness,wiccano=Wiccano,valquiria=Valquíria,heimdall=Heimdall,super-skrull=Super-Skrull,modok=MODOK,homem-areia=Homem-Areia,anti-venom=Anti-Venom,electro=Electro,sr-negativo=Sr. Negativo,mancha=Mancha,noh-varr=Noh-Varr,eros=Eros,sersi=Sersi,druig=Druig,phastos=Phastos,kingo=Kingo,ajak=Ajak,Baldur,Sif,homem-aranha-2099=Homem-Aranha 2099,Sylvie Lushton",
-"Hulk,Thor,Capitã Marvel,Magneto,Doutor Estranho,Feiticeira Escarlate,Professor X,Loki,Hércules,Nova,Raio Negro,Adam Warlock,Jean Grey,Apocalipse,Dormammu,Ronan,Motoqueiro Fantasma,Hela,Kang,Surfista Prateado,hulk-vermelho=Hulk Vermelho,gorr=Gorr,angela=Angela,juggernaut=Juggernaut,foton=Fóton,blue-marvel=Blue Marvel,bill-raio-beta=Bill Raio Beta,abominavel=Abominável,magnum=Magnum,red-she-hulk=Mulher-Hulk Vermelha,capitao-britania=Capitão Britânia,vulcan=Vulcano,ikaris=Ikaris,thena=Thena,makkari=Makkari,gilgamesh=Gilgamesh,Destruidor,Desak,arma-h=Arma H,Khonshu,Bast,Sekhmet,blackheart=Coração Negro,ninrod=Nimrod,Terrax,Clea,Hyperion,dente-de-sabre=Dentes de Sabre,Encantor",
-"Thanos,Doutor Destino,Mephisto,Franklin Richards,Sentinela,Odin,Galactus,Knull,Legião,Força Fênix,Homem Molecular,surtur=Surtur,annihilus=Annihilus,vigia=Vigia,gladiador=Gladiador,zeus=Zeus,ego-planet=Ego o Planeta Vivo,Mangog,onslaught=Massacre,Shuma-Gorath",
+"Hulk,Thor,Capitã Marvel,Magneto,Doutor Estranho,Feiticeira Escarlate,Professor X,Loki,Hércules,Nova,Raio Negro,Jean Grey,Apocalipse,Dormammu,Ronan,Motoqueiro Fantasma,Hela,Kang,Surfista Prateado,hulk-vermelho=Hulk Vermelho,gorr=Gorr,angela=Angela,juggernaut=Juggernaut,foton=Fóton,blue-marvel=Blue Marvel,bill-raio-beta=Bill Raio Beta,abominavel=Abominável,magnum=Magnum,red-she-hulk=Mulher-Hulk Vermelha,capitao-britania=Capitão Britânia,vulcan=Vulcano,ikaris=Ikaris,thena=Thena,makkari=Makkari,gilgamesh=Gilgamesh,Destruidor,Desak,arma-h=Arma H,Khonshu,Bast,Sekhmet,blackheart=Coração Negro,ninrod=Nimrod,Terrax,Clea,Hyperion,dente-de-sabre=Dentes de Sabre,Encantor",
+"Thanos,Doutor Destino,Mephisto,Franklin Richards,Sentinela,Odin,Galactus,Knull,Legião,Força Fênix,Homem Molecular,surtur=Surtur,annihilus=Annihilus,vigia=Vigia,gladiador=Gladiador,zeus=Zeus,ego-planet=Ego o Planeta Vivo,Mangog,onslaught=Massacre,Shuma-Gorath,Adam Warlock",
 "Tribunal Vivo,One Above All,Beyonder,Eternidade,Morte,Infinito,Oblivion,Nêmesis,Primeiro Firmamento,Rei do Caos,The Fulcrum"
 ],
 dc: [
@@ -652,12 +673,12 @@ outros: [
 ],
 // mcu: versões do cinema (imagens em img/mcu)
 mcu: [
-"",
-"",
-"",
-"",
-"",
-""
+"darcy-lewis=Darcy Lewis,erik-selving=Erik Selvig,flash-thompson=Flash Thompson,happy-hogan=Happy Hogan,luis=Luis,may-parker=May Parker,mj=MJ,ned=Ned,miek=Miek,howard-the-duck=Howard o Pato,herbie=H.E.R.B.I.E.",
+"bobbi-morse=Bobbi Morse,maria-hill=Maria Hill,melinda-may=Melinda May,nick-fury=Nick Fury,peggy-carter=Peggy Carter,phil-coulson=Phil Coulson,sharon-carter=Sharon Carter,everett-ross=Everett Ross,jimmy-woo=Jimmy Woo,red-dagger=Red Dagger,kingpin=Rei do Crime,taskmaster=Taskmaster,treinador=Treinador,zemo=Barão Zemo,yondu=Yondu,starlord=Senhor das Estrelas,rocket-raccoon=Rocket Raccoon,kraglin=Kraglin,gamora=Gamora,nakia=Nakia,korg=Korg,american-agent=Agente Americano,ghost=Fantasma,red-guardian=Guardião Vermelho,yelena=Yelena,hawkeye=Gavião Arqueiro,natasha=Viúva Negra",
+"quake=Quake,blade=Blade,moon-knight=Cavaleiro da Lua,elsa-bloodstone=Elsa Bloodstone,iron-heart=Coração de Ferro,ms-marvel=Ms. Marvel,skaar=Skaar,tommy=Tommy Maximoff,wong=Wong,xu-xialing=Xu Xialing,demolidor=Demolidor,echo=Echo,elektra=Elektra,iron-fist=Punho de Ferro,jessica-jones=Jessica Jones,luke-cage=Luke Cage,deadpool=Deadpool,punisher=Justiceiro,ladypool=Ladypool,sylvie=Sylvie,crossbones=Ossos Cruzados,red-skull=Caveira Vermelha,korath=Korath,kro=Kro,ajak=Ajak,sprite=Sprite,cosmo=Cosmo,drax=Drax,groot=Groot,mantis=Mantis,nebulosa=Nebulosa,aneka=Aneka,mbaku=M'Baku,okoye=Okoye,namora=Namora,attuma=Attuma,lady-sif=Lady Sif,loki-filme-vingadores=Loki (Os Vingadores),skurge=Skurge,winter-soldier=Soldado Invernal,bishop=Bishop,colossus=Colossus,dente-de-sabre=Dentes de Sabre,fera=Fera,wolverine=Wolverine,psylocke=Psylocke,noturno=Noturno,mistica=Mística,x-23=X-23,reed-richards=Reed Richards,mister-fantastic-terra-838=Senhor Fantástico (Terra-838),war-machine=Máquina de Combate,capitao-america=Capitão América,sam-wilson=Sam Wilson (Capitão América),cassie-lang=Cassie Lang,joaquin-torres=Falcão (Joaquin Torres),kate-bishop=Kate Bishop,mercurio=Mercúrio,pepper-potts=Pepper Potts,lizard=Lagarto,mysterio=Mysterio,abutre=Abutre",
+"america-chavez=America Chavez,black-bolt-terra-838=Raio Negro (Terra-838),capita-marvel-terra-838=Capitã Marvel (Terra-838),photon=Photon,she-hulk=Mulher-Hulk,wiccan=Wiccano,agatha=Agatha Harkness,abominavel=Abominável,corvus-glaive=Corvus Glaive,cull-obsidian=Cull Obsidian,ebony-maw=Ebony Maw,kaecilius=Kaecilius,killmonger=Killmonger,red-hulk=Hulk Vermelho,malekith=Malekith,proxima-midnight=Proxima Midnight,ronan=Ronan,ultron=Ultron (Vibranium),wenwu=Wenwu,druig=Druig,gilgamesh=Gilgamesh,ikaris=Ikaris,makkari=Makkari,phastos=Phastos,sersi=Sersi,thena=Thena,black-panther-shuri=Pantera Negra (Shuri),t-challa=✝ Pantera Negra (T'Challa) 🌹,heimdall=Heimdall,jane-foster=Jane Foster Thor,valquiria=Valquíria,amethyst=Ametista Hazareth,emerald=Esmeralda Hazareth,heliodor=Heliodor Hazareth,cable=Cable,ciclope=Ciclope,juggernaut=Juggernaut,storm=Tempestade,gambit=Gambit,ben-grimm=Ben Grimm,johnny-storm=Johnny Storm,mjolnir-capitao-america=Capitão América (Mjolnir),ironman=Homem de Ferro,hulk=Hulk,wasp=Vespa,scott-lang=Scott Lang,visao=Visão,visao-branco=Visão Branco,spiderman=Homem-Aranha (Tom),andrew-spiderman=Homem-Aranha (Andrew),tobey-spiderman=Homem-Aranha (Tobey),carnage=Carnificina,venom=Venom,sandman=Homem-Areia,green-goblin=Duende Verde,doutor-octopus=Doutor Octopus,electro=Electro",
+"shang-chi=Shang-Chi,gorr=Gorr,kang=Kang,thanos=Thanos,adam-warlock=Adam Warlock,ego=Ego,shalla-bal=Surfista Prateada (Shalla-Bal),namor=Namor,hela=Hela,surtur=Surtur,thor=Thor,doom=Doutor Destino,apocalypse=Apocalipse,cassandra-nova=Cassandra Nova,magneto=Magneto,professor-x=✝ Professor Xavier 🌹,jean-grey=Jean Grey,franklin-richards=Franklin Richards,sue-storm=Sue Storm,capita-marvel=Capitã Marvel,doctor-strange=Doutor Estranho",
+"thanos-manopla=Thanos (Manopla do Infinito),alioth=Alioth,arishem=Arishem,dormammu=Dormammu,eternity=Eternidade,galactus=Galactus,loki-deus-das-historias=Loki Deus das Histórias,death=Morte,thor-odinforce=Thor (Força de Odin),odin=Odin,god-emperor-doom=Deus Imperador Destino,sentry=Sentinela,void=Vácuo,scarlet-witch=Feiticeira Escarlate,homem-de-ferro-manopla=Homem de Ferro (Manopla do Infinito)"
 ]};
 // Cada personagem: Nome:XYZ →  X = classe (B brawler, A assassin, S sorcerer, J jester)
 //                        Y = trait principal (N nocauteador, M executor, D destruidor)
@@ -696,7 +717,24 @@ outros:{
 "Máskara":"Máskara:JNE",
 "Variantes+":"Mulher-Spawn:AME,Gunslinger Spawn:JMO,Plague Spawn:SNI,Monolith Spawn:BDV,Mark Sinistro:AMV,Mark Moicano:BNV,Mark Viltrumita:BMV,Omni-Mark:JMV,Máskara Coringa:JME,Omega Spawn:SDE,Atom Eve sem Limitador:SDI,Divine Spawn:SDO,Doutor Estranho Destino:SDI,Thanoseid:BDV,Sinistron:JDO,Speed Demon:AME"
 },
-mcu:{},
+mcu:{
+"S.H.I.E.L.D.":"Quake:BNE,Bobbi Morse:BNV,Maria Hill:SNO,Melinda May:BNE,Nick Fury:JMO,Peggy Carter:BNV,Phil Coulson:JNI,Sharon Carter:AMO",
+"Civis":"Everett Ross:SNO,Jimmy Woo:SNI,Darcy Lewis:SNI,Erik Selvig:SDI,Flash Thompson:BNV,Happy Hogan:BNV,Luis:JNO,May Parker:SNI,MJ:JNE,Ned:SNI",
+"Heróis":"Shang-Chi:BNE,America Chavez:BNE,Raio Negro (Terra-838):SDO,Capitã Marvel (Terra-838):BDV,Photon:SDE,Mulher-Hulk:BNV,Wiccano:SDI,Blade:AML,Cavaleiro da Lua:AML,Elsa Bloodstone:AMO,Coração de Ferro:SDE,Ms. Marvel:JNE,Skaar:BDV,Tommy Maximoff:ANE,Wong:SNI,Xu Xialing:AMO,Red Dagger:AME",
+"Defensores":"Demolidor:ANL,Echo:AMV,Elektra:AME,Punho de Ferro:BNV,Jessica Jones:BNV,Luke Cage:BNV",
+"Anti-heróis":"Agatha Harkness:SMO,Deadpool:JMV,Justiceiro:AML,Ladypool:JMV,Sylvie:AME",
+"Vilões":"Thanos (Manopla do Infinito):SDI,Gorr:AMV,Kang:SDO,Thanos:BMV,Abominável:BDV,Corvus Glaive:AMO,Cull Obsidian:BDV,Ebony Maw:SNI,Kaecilius:SMI,Killmonger:AMV,Hulk Vermelho:BDV,Malekith:SMO,Proxima Midnight:AMO,Ronan:BDV,Ultron (Vibranium):SDI,Wenwu:BNV,Ossos Cruzados:BNV,Caveira Vermelha:SMO,Korath:AMO,Kro:BMV,Rei do Crime:BNV,Taskmaster:AME,Treinador:AMO,Barão Zemo:JNO",
+"Cósmicos":"Alioth:BDI,Arishem:SDI,Dormammu:SDV,Eternidade:SDE,Galactus:SDV,Loki Deus das Histórias:SNE,Morte:SME,Adam Warlock:SDE,Ego:SDI,Surfista Prateada (Shalla-Bal):SDE,Druig:SNI,Gilgamesh:BNV,Ikaris:BDV,Makkari:ANE,Phastos:SNI,Sersi:SDI,Thena:AMV,Ajak:SNI,Sprite:JNE,Miek:JNI",
+"Guardiões da Galáxia":"Cosmo:SNI,Drax:BMV,Groot:BNI,Mantis:SNI,Nebulosa:AMV,Yondu:AMO,Senhor das Estrelas:JNO,Rocket Raccoon:JDO,Kraglin:JMO,Gamora:AME,Howard o Pato:JNE",
+"Wakanda":"Pantera Negra (Shuri):AMO,✝ Pantera Negra (T'Challa) 🌹:BNE,Aneka:AMO,M'Baku:BNV,Okoye:AME,Nakia:AME",
+"Talokan":"Namor:BDV,Namora:BMV,Attuma:BDV",
+"Asgard":"Thor (Força de Odin):JDV,Odin:SDI,Hela:SMV,Surtur:BDV,Thor:BNV,Heimdall:BNO,Jane Foster Thor:JNV,Valquíria:BMV,Lady Sif:AMO,Loki (Os Vingadores):SNE,Skurge:BMV,Korg:BNV",
+"Latvéria":"Deus Imperador Destino:SDI,Doutor Destino:SDO,Ametista Hazareth:SNI,Esmeralda Hazareth:SMI,Heliodor Hazareth:BNV",
+"Thunderbolts":"Sentinela:BDV,Vácuo:SDI,Soldado Invernal:AMO,Agente Americano:BNV,Fantasma:AME,Guardião Vermelho:BNV,Yelena:AME",
+"X-Men":"Apocalipse:BDV,Cassandra Nova:SMI,Magneto:SDI,✝ Professor Xavier 🌹:SNI,Jean Grey:SDV,Cable:JMO,Ciclope:SNO,Juggernaut:BDV,Tempestade:SNI,Gambit:JNE,Bishop:JMV,Colossus:BNV,Dentes de Sabre:BMV,Fera:BNE,Wolverine:BML,Psylocke:AME,Noturno:ANE,Mística:JME,X-23:AMV",
+"Quarteto Fantástico":"Franklin Richards:SDE,Sue Storm:SNI,Ben Grimm:BNV,Johnny Storm:SDO,Reed Richards:SNI,Senhor Fantástico (Terra-838):SNO,H.E.R.B.I.E.:JNI",
+"Vingadores":"Feiticeira Escarlate:SDV,Homem de Ferro (Manopla do Infinito):JDO,Capitã Marvel:BDE,Doutor Estranho:SNI,Capitão América (Mjolnir):BNV,Homem de Ferro:SDO,Hulk:BDV,Vespa:ANE,Scott Lang:JNE,Visão:SNE,Visão Branco:SDE,Máquina de Combate:SDO,Capitão América:BNV,Sam Wilson (Capitão América):BNE,Cassie Lang:JNI,Falcão (Joaquin Torres):AME,Kate Bishop:AMO,Mercúrio:ANE,Pepper Potts:SNO,Gavião Arqueiro:SMO,Viúva Negra:AME",
+"Aranhaverso":"Homem-Aranha (Tom):ANE,Homem-Aranha (Andrew):ANE,Homem-Aranha (Tobey):BNV,Carnificina:BMV,Venom:BMI,Homem-Areia:BNI,Duende Verde:JMO,Doutor Octopus:JNI,Electro:SDO,Lagarto:BMV,Mysterio:SNI,Abutre:AMO"},
 variantes:{
 "Aranhaverso":"Aranha Humana:JMI,Homem-Aranha Noir:AME,Homem-Aranha Superior:JMI,Cavaleiro Aranha:AME,Homem-Aranha Simbionte:BNV,Homem-Aranha Capitão Universo:JNE,Venompool:AMV,Carnificina Cósmica:BMI,Venom Rei de Preto:BMI,Spider-Gwen:AME,Gwenpool:JMO,Venom Força Enigma:JDV,Spirit-Spider:JNE,God Carnage:BMV,Assassin Spider:AME,Duende Vermelho:BMV,Carnificina-Aranha:BMI,Chasm:SMV",
 "Vingadores":"Capitão América da Hidra:BNE,Capitão América com Mjolnir:BNI,Homem de Ferro Extremis:SNE,Homem de Ferro Matador de Deuses:SMO,Homem de Ferro Cósmico:SDE,Justiceiro Máquina de Combate:SMO,Hulk Maestro:BNV,Hulk Quebra-Mundos:BMV,Hulk O Abaixo de Todos:BDV,Capitã Carter:BNV,Nômade:JME,Homem de Ferro Superior:SMI,Doutor Estranho Supremo:SDE,Hulk Imortal:BNV,Motoqueiro Fantasma Cósmico:JME,Surfista Negro:JDL,Blade Cavaleiro da Lua:AMV,Velho Gavião Arqueiro:AMO,Ghost Panther:BMV,Martelo de Ferro:JNO,Soldado Supremo:JDI",
@@ -716,7 +754,7 @@ const CLASSES = {
 const TRAITS = {D:["☄️","Destruidor","Foco em destruir"],M:["💀","Executor","Foco em matar"],N:["💫","Nocauteador","Foco em nocautear"],
   I:["⛓️","Imobilizador","Imobiliza muito mais"],E:["💨","Esquivo","Desvia mais (ainda mais se for o último de pé)"],O:["🎯","Oportunista","Assassin ganha +10% de dano; Sorcerer mira nos imobilizados; os outros atacam mais atrás"],V:["🔥","Vingativo","Contra-ataca quem o acerta e seus golpes não podem ser desviados"],
   L:["🐺","Lobo Solitário","Se for o único de nível diferente, iguala ao da equipe; sendo o último de pé, recupera 25% da vida e ganha 15% de dano"]};
-const CORES_GRUPO = {"Vingadores":"#4fa3ff","X-Men":"#ffd23f","Quarteto Fantástico":"#4fe3ff","Guardiões da Galáxia":"#c58bff","Aranhaverso":"#ff6b6b","Defensores":"#ff9f43","Anti-heróis":"#c8c8c8","Vilões":"#7dff6b","Cósmicos":"#ff8fdc","Liga da Justiça":"#6ea8ff","Jovens Titãs":"#b6ff5c","Bat-Família":"#ffe66d","Lanternas":"#38d97a","Esquadrão Suicida":"#ff5ca8","Liga Sombria":"#a78bfa","Novos Deuses":"#ffb4a2","Superman":"#ff8b8b","Sem grupo":"#ffffff","Variantes":"#ffa8ff","Spawn":"#ff5b4d","Invencível":"#ffe14d","The Boys":"#9fd0ff","Máskara":"#5cff7a","Variantes+":"#ff9de2","Hellboy":"#ff8a3d","Asgard":"#7de3d0","Sociedade da Justiça":"#e8b86d"};
+const CORES_GRUPO = {"S.H.I.E.L.D.":"#8fb4d6","Civis":"#d9c2a0","Heróis":"#5fe08a","Wakanda":"#a678ff","Talokan":"#27c7c0","Latvéria":"#3fae5a","Thunderbolts":"#ff8a5c","Especial":"#ffd700","Vingadores":"#4fa3ff","X-Men":"#ffd23f","Quarteto Fantástico":"#4fe3ff","Guardiões da Galáxia":"#c58bff","Aranhaverso":"#ff6b6b","Defensores":"#ff9f43","Anti-heróis":"#c8c8c8","Vilões":"#7dff6b","Cósmicos":"#ff8fdc","Liga da Justiça":"#6ea8ff","Jovens Titãs":"#b6ff5c","Bat-Família":"#ffe66d","Lanternas":"#38d97a","Esquadrão Suicida":"#ff5ca8","Liga Sombria":"#a78bfa","Novos Deuses":"#ffb4a2","Superman":"#ff8b8b","Sem grupo":"#ffffff","Variantes":"#ffa8ff","Spawn":"#ff5b4d","Invencível":"#ffe14d","The Boys":"#9fd0ff","Máskara":"#5cff7a","Variantes+":"#ff9de2","Hellboy":"#ff8a3d","Asgard":"#7de3d0","Sociedade da Justiça":"#e8b86d"};
 const FICHAS = {};
 for(const u in GRUPOS) for(const grupo in GRUPOS[u]) for(const item of GRUPOS[u][grupo].split(",")){
   const [nome,x] = item.split(":");
@@ -756,7 +794,13 @@ function podeTrocar(time,f,a,b){
   const depois = [...time]; [depois[a],depois[b]] = [depois[b],depois[a]];
   return ok(time[a],a,b) && ok(time[b],b,a) && validos(depois,f)>=validos(time,f);
 }
-const FORCA = [10,18,30,50,80,130];
+const FORCA = [10,18,30,50,80,130,180];
+// Personagem secreto do MCU (nível 7): entra como 7º lutador de quem juntar os três Homens-Aranha
+const STAN = {nome:"✝ Stan Lee 🌹",arq:"stan-lee",u:"mcu",nivel:6,cls:"J",tr:"N",sub:"E",grupo:"Especial",especial:true};
+const ARANHAS = ["Homem-Aranha (Tom)","Homem-Aranha (Andrew)","Homem-Aranha (Tobey)"];
+const temStan = time => ARANHAS.every(n=>time.some(p=>p && p.u==="mcu" && p.nome===n));
+// homenagens: estas fotos aparecem em preto e branco
+const HOMENAGEM = /mcu\/(t-challa|stan-lee|professor-x)\./;
 const FORM = ["3-3","2-4","4-2"];
 const VENCE = {"4-2":"3-3","3-3":"2-4","2-4":"4-2"};
 const VANTAGEM = 1.03; // vantagem leve de uma formação sobre a outra
@@ -846,6 +890,27 @@ document.addEventListener("change",e=>{
   else if(e.target.tagName==="SELECT") somHud("clique");
 },true);
 
+function somSegredo(){
+  if(mudo || !audio) return;
+  [523,659,784,1047,1319,1568].forEach((f,i)=>nota("square",f,f,.16,.12,i*.11));
+  [523,659,784,1047].forEach(f=>nota("triangle",f,f,1.1,.14,.7));
+  ruido(.9,800,.18,6000);
+}
+const stanVistos = new Set();
+function avisarStan(){
+  if(V.fase==="espera"){ stanVistos.clear(); return; }
+  for(const j of V.jogadores){
+    if(stanVistos.has(j.id) || !temStan(j.time)) continue;
+    stanVistos.add(j.id);
+    if(!ehLocal && !j.bot && j.id!==meuId) continue; // a festa é na tela de quem liberou (bot: todos veem)
+    const d = document.createElement("div");
+    d.id = "segredo"; d.setAttribute("role","alert");
+    d.innerHTML = `<div class="raios"></div><div class="cartaSecreta"><small>Personagem secreto liberado!</small><img src="img/mcu/stan-lee.jpg" alt=""><b>${STAN.nome}</b><span>Entrou para a equipe de ${esc(j.nome)}</span><em>Excelsior!</em></div>`;
+    d.onclick = ()=>d.remove();
+    $("segredo")?.remove(); document.body.appendChild(d);
+    somSegredo(); setTimeout(()=>d.remove(),6000);
+  }
+}
 function somPonto(){
   if(mudo || !audio) return;
   nota("sine",1047,1047,.08,.12,.18); nota("sine",1568,1568,.14,.12,.26);
@@ -1019,7 +1084,6 @@ function riscar(j,p){
 
 function comecar(){
   if(!ehHost || G.fase!=="espera" || faltaPronto()) return;
-  if(G.modo==="mcu" && !baralho("mcu").length){ alert("O modo MCU ainda está sem personagens. Em breve!"); return; }
   if(G.jogadores.length<2){ alert("Precisa de pelo menos 2 (jogadores ou bots)."); return; }
   const todos = embaralhar(baralho(G.modo,G.cfg.off,G.cfg.var,G.cfg.extra,G.cfg.niveis));
   if(G.jogadores.length*6>todos.length){ alert("Há só "+todos.length+" personagens: dá para "+maxParticipantes()+" participantes. Habilite mais grupos, aumente o nível ou reduza os participantes."); return; }
@@ -1121,6 +1185,7 @@ const contar = (time,k) => time.reduce((m,p)=>{ if(p) m[p[k]] = (m[p[k]]||0)+1; 
 // 3+ do mesmo grupo: +5% de vida para eles. 6 do mesmo grupo: também +5% de dano.
 // bônus de cada posição (vida e dano) conforme a mistura de grupos; "Sem grupo" conta como diferente de todos
 function sinergias(time){
+  time = time.slice(0,6);
   const chave = (p,i) => p.grupo==="Sem grupo" ? "_"+i : p.grupo;
   const n = {};
   time.forEach((p,i)=>{ if(p) n[chave(p,i)] = (n[chave(p,i)]||0)+1; });
@@ -1141,6 +1206,12 @@ function sinergias(time){
     else if(forma==="33") texto = "3 + 3: +10% vida";
     else if(forma==="111111") texto = "Todos diferentes: +7% vida e +3% dano";
   }
+  // o grupo Especial tem sinergia com todos os outros
+  if(temStan(time)){
+    de.forEach(b=>{ if(b){ b.vida += .05; b.dano += .05; } });
+    de.push({vida:.05,dano:.05});
+    texto += (texto?" · ":"")+"⭐ Stan Lee: +5% vida e +5% dano para todos";
+  }
   return {de,texto};
 }
 const textoSinergia = time => sinergias(time).texto;
@@ -1154,7 +1225,8 @@ function mapasDoModo(modo,cfg){
   if(modo!=="mcu") l.push(...cfg.extra);
   // mapas que não pertencem a um grupo
   for(const u of ["marvel","dc"]) if(modo===u || modo==="mix" || modo==="variantes") l.push(...MAPAS_LIVRES[u]);
-  return l.filter((g,i)=>g!=="Sem grupo" && l.findIndex(x=>tituloMapa(x)===tituloMapa(g))===i);
+  if(modo==="mcu") l.push(...MAPAS_LIVRES.mcu);
+  return l.filter((g,i)=>!SEM_MAPA.includes(g) && l.findIndex(x=>tituloMapa(x)===tituloMapa(g))===i);
 }
 function escolherMapa(a,b){
   const escolhas = [a,b].filter(j=>!j.bot && j.mapa);
@@ -1176,7 +1248,9 @@ function sortearMapa(){
 // Empate: nos grupos vale como empate; no mata-mata o primeiro a fazer mais 10 pontos vence.
 const SEQUENCIAS = [,,"Double Kill","Triple Kill","Quadra Kill","Penta Kill","Team Wipe"];
 function batalha(a,b,podeEmpatar=false){
-  const lados = [a,b].map((j,s)=>j.time.map((p,i)=>p && {nome:p.nome,nivel:p.nivel,frente:i<+j.form[0],papel:papel(p.cls,i,+j.form[0]),sub:p.sub,revide:null,hp:100,preso:false,dono:j.nome,pts:0,elim:0,acertos:0,desvios:0,cap:p.nome===j.cap,cls:p.cls,tr:p.tr,grupo:p.grupo,fora:!!p.cls&&!cabe(p.cls,i,+j.form[0])}).filter(Boolean));
+  // o Stan Lee entra na fileira com menos gente (copia a classe do lugar, como todo Jester)
+  const naFrente = (p,i,f) => p.especial ? f<3 : i<f;
+  const lados = [a,b].map((j,s)=>(temStan(j.time)?[...j.time,STAN]:j.time).map((p,i)=>p && {nome:p.nome,especial:p.especial,nivel:p.nivel,frente:naFrente(p,i,+j.form[0]),papel:p.especial?(+j.form[0]<3?"B":"S"):papel(p.cls,i,+j.form[0]),sub:p.sub,revide:null,hp:100,preso:false,dono:j.nome,pts:0,elim:0,acertos:0,desvios:0,cap:p.nome===j.cap,cls:p.cls,tr:p.tr,grupo:p.grupo,fora:!!p.cls&&!cabe(p.cls,i,+j.form[0])}).filter(Boolean));
   [a,b].forEach((j,s)=>{
     const bonusDe = sinergias(j.time).de.filter(Boolean);
     lados[s].forEach((u,i)=>{
@@ -1188,7 +1262,7 @@ function batalha(a,b,podeEmpatar=false){
   // Lobo Solitário: único de nível diferente passa a ter o nível dos companheiros
   for(const l of lados){
     const novos = l.map(u=>{
-      const outros = l.filter(v=>v!==u);
+      const outros = l.filter(v=>v!==u && !v.especial);
       return u.sub==="L" && outros.length>1 && outros.every(v=>v.nivel===outros[0].nivel) ? outros[0].nivel : u.nivel;
     });
     l.forEach((u,i)=>u.nivel = novos[i]);
@@ -1461,7 +1535,7 @@ function relogio(){
 // não é esperado no leilão e pode voltar entrando com o mesmo código.
 // A raridade (nivel) NÃO é enviada para os outros jogadores.
 function visao(){
-  const limpa = p => p && {nome:p.nome,arq:p.arq,cls:p.cls,tr:p.tr,sub:p.sub,grupo:p.grupo};
+  const limpa = p => p && {nome:p.nome,arq:p.arq,u:p.u,cls:p.cls,tr:p.tr,sub:p.sub,grupo:p.grupo};
   return {modo:G.modo,cfg:G.cfg,fase:G.fase,lance:G.lance,lider:G.lider,log:G.log,chave:G.chave,passou:G.passou,num:G.num,total:G.total,
     atual:limpa(G.atual), contagem:G.inicio?Math.max(0,G.inicio-Date.now()):0, resta:Math.max(0,G.fim-Date.now()),
     jogadores:G.jogadores.map(j=>({id:j.id,nome:j.nome,bot:j.bot,pronto:j.pronto,convidado:!j.bot&&!!j.chave&&j.chave!=="host",moedas:j.moedas,form:j.form,cap:j.cap,mapa:j.mapa,on:j.on,time:j.time.map(limpa)}))};
@@ -1640,7 +1714,9 @@ const TITULO_MAPA = {"X-Men":"Mansão Xavier","Vingadores":"Torre dos Vingadores
   "Liga Sombria":"Dimensão Espelhada","Esquadrão Suicida":"Penitenciária Belle Reve","Hellboy":"Bureau de Pesquisas e Defesa Paranormal","Spawn":"Ruas do Inferno","Invencível":"Viltrum em Ruínas","The Boys":"Torre da Vought",
   "Defensores":"Hell's Kitchen","Máskara":"Cogo Bongo","Anti-heróis":"Zona de Guerra Urbana","Superman":"Fortaleza da Solidão"};
 const MAPAS_LIVRES = {marvel:["Wakanda","Latvéria","Sakaar","Ta-Lo","Terra Selvagem"],
-  dc:["Atlântida","Gotham","Themyscira","Força de Aceleração","Casa dos Mistérios"]};
+  dc:["Atlântida","Gotham","Themyscira","Força de Aceleração","Casa dos Mistérios"],mcu:["Sakaar","Ta-Lo"]};
+// grupos sem mapa próprio
+const SEM_MAPA = ["Sem grupo","S.H.I.E.L.D.","Civis","Heróis","Talokan","Thunderbolts"];
 const tituloMapa = g => TITULO_MAPA[g]||g;
 // imagem em img/maps/ com o nome do mapa (ex.: mansao-xavier.jpg)
 const arquivoMapa = g => "img/maps/"+slug(tituloMapa(g).replace("'",""))+".jpg";
@@ -1651,6 +1727,11 @@ function limparMapa(){ vezMapa++; $("quadro").classList.remove("commapa"); $("qu
 //   luzes: brilho [x, y, tamanho, cor, tipo]   brasas/fumaca: partículas [x, y, cor]
 //   po, lume (vaga-lumes), queda (água), bolha, faisca, cintila: [x0, y0, x1, y1, quantidade, cor]
 const CENAS = {
+  "torre-de-vigilancia":{"vivos":[[39.8,23.0,2.0,1.8,"voa"],[55.7,21.2,1.7,1.6,"voa"],[64.2,20.3,2.3,1.9,"voa"],[61.9,27.1,1.5,1.5,"voa"],[10.4,33.8,5.7,9.8,"respira"]],"luzes":[[10.4,33.8,19.2,"#59b8ff","pulsa"],[24.2,41.8,10.8,"#7fe6ff","pulsa"],[77.1,41.8,10.8,"#7fe6ff","pulsa"],[86.7,22.2,9.2,"#59b8ff","pisca"],[86.8,35.6,10.0,"#59b8ff","pisca"],[50.0,39.7,9.2,"#7fe6ff","pisca"],[50.0,1.5,20.0,"#59b8ff","pulsa"],[50.1,28.1,12.5,"#dff0ff","pulsa"],[32.8,5.6,6.2,"#ffd98a"],[67.3,5.6,6.2,"#ffd98a"],[38.5,11.6,6.2,"#ffd98a"],[61.5,11.6,6.2,"#ffd98a"],[4.2,86.8,6.2,"#ffd98a"],[20.7,89.8,6.2,"#ffd98a"],[79.3,89.8,6.2,"#ffd98a"],[95.8,86.8,6.2,"#ffd98a"],[28.1,89.8,5.8,"#59b8ff","pulsa"],[71.9,89.8,5.8,"#59b8ff","pulsa"],[16.9,8.6,5.8,"#59b8ff","pulsa"],[83.5,8.1,5.8,"#59b8ff","pulsa"],[4.7,45.2,3.3,"#7fe6ff","pisca"],[12.5,46.8,3.3,"#7fe6ff","pisca"],[15.8,46.2,3.3,"#7fe6ff","pisca"],[31.7,43.0,3.3,"#7fe6ff","pisca"],[46.1,40.1,3.3,"#7fe6ff","pisca"],[54.0,40.1,3.3,"#7fe6ff","pisca"],[66.9,43.1,3.3,"#7fe6ff","pisca"],[83.6,44.9,3.3,"#7fe6ff","pisca"],[88.9,46.2,3.3,"#7fe6ff","pisca"]],"cintila":[[32.5,26.7,65.8,43.0,24,"#ffe9a8"]],"po":[[12.5,44.4,87.5,77.0,14,"#bfe4ff"]]},
+  "hells-kitchen":{"vivos":[],"luzes":[[44.3,28.1,19.2,"#ff4a4a","pisca"],[41.2,36.4,6.7,"#ff4a4a","pulsa"],[81.0,40.7,14.2,"#ff4a4a","pulsa"],[91.0,29.6,15.8,"#ff4a4a","pulsa"],[33.6,11.1,7.5,"#ffd98a","pulsa"],[5.8,88.9,10.8,"#ffb03a"],[94.8,89.3,10.8,"#ffb03a"],[50.0,44.4,25.0,"#ff4a4a","pulsa"],[50.6,9.2,2.5,"#ff4a4a","pisca"],[59.3,4.4,2.5,"#ff4a4a","pisca"],[16.7,11.9,27.5,"#cfe0ff","raio"],[63.3,3.0,31.7,"#e8f0ff","raio"]],"fumaca":[[22.5,41.5],[93.5,51.6],[39.8,11.1,"#b9c2d6"]],"queda":[[0.0,0.0,100.0,80.0,45,"#b9d4ff"],[0.0,14.8,100.0,100.0,30,"#b9d4ff"]],"cintila":[[21.7,8.9,35.0,37.0,10,"#ffd98a"],[66.7,8.9,77.5,34.1,10,"#ffd98a"],[1.7,4.4,10.8,44.4,8,"#ffd98a"]]},
+  "sociedade-da-justica":{"vivos":[[50.0,5.3,4.0,5.6,"respira"]],"luzes":[[50.0,7.1,25.0,"#ffd27a"],[49.8,20.7,19.2,"#ffd98a","pulsa"],[4.3,43.0,11.7,"#46ff7a","pulsa"],[19.2,42.2,9.2,"#ffd98a","pulsa"],[79.3,39.3,10.0,"#ffb03a","pulsa"],[65.8,37.8,5.8,"#7fe6ff","pisca"],[6.8,88.6,8.3,"#ffb03a"],[92.7,88.6,8.3,"#ffb03a"],[23.3,90.1,10.8,"#ffd98a","pulsa"],[76.2,90.1,10.8,"#ffd98a","pulsa"],[50.0,66.7,35.0,"#ffd98a","pulsa"],[1.8,31.1,6.2,"#ffb03a"],[18.2,31.9,6.2,"#ffb03a"],[27.1,32.9,6.2,"#ffb03a"],[72.8,33.3,6.2,"#ffb03a"],[98.1,29.6,6.2,"#ffb03a"],[29.3,5.9,6.2,"#ffb03a"],[70.7,5.9,6.2,"#ffb03a"]],"faisca":[[3.3,38.5,5.8,48.9,8,"#b8ffb0"]],"cintila":[[25.8,0.7,38.3,19.3,8,"#ffffff"],[61.7,0.7,74.2,19.3,8,"#ffffff"],[35.0,60.7,65.0,74.1,14,"#fff2c0"]],"po":[[12.5,17.8,87.5,74.1,26,"#ffe9a8"]]},
+  "dimensao-espelhada":{"vivos":[[49.8,17.0,5.7,10.1,"gira"],[7.8,24.0,3.3,6.5,"gira"],[32.1,5.9,2.2,4.1,"gira"],[72.3,8.9,2.2,4.1,"gira"],[26.5,17.5,3.5,5.9,"voa"],[39.2,16.6,3.8,7.1,"voa"],[81.0,21.5,3.5,6.5,"voa"],[3.8,31.9,2.5,3.9,"voa"],[21.7,44.4,3.3,3.3,"voa"],[78.9,44.4,3.3,3.6,"voa"]],"luzes":[[49.8,17.0,22.5,"#ffb03a","pulsa"],[7.8,24.0,14.2,"#ffb03a","pulsa"],[32.1,5.9,9.2,"#ffb03a","pulsa"],[72.3,8.9,9.2,"#ffb03a","pulsa"],[27.2,46.2,8.3,"#ffb03a","pisca"],[73.8,45.9,8.3,"#ffb03a","pisca"],[79.8,33.5,10.8,"#ffb03a","pisca"],[10.4,45.6,5.8,"#ffb03a","pulsa"],[50.0,63.7,39.2,"#ffb03a","pulsa"],[7.5,63.1,9.2,"#ffb03a","pulsa"],[92.9,62.8,9.2,"#ffb03a","pulsa"],[2.3,90.4,15.8,"#ffb03a","pulsa"],[26.2,94.8,11.7,"#ffb03a","pulsa"],[97.5,91.1,15.8,"#ffb03a","pulsa"]],"brasas":[[49.8,28.1,"#ffb03a"],[2.3,90.4,"#ffb03a"],[97.5,90.4,"#ffb03a"]],"cintila":[[1.7,3.0,98.3,44.4,36,"#d9f2ff"]],"po":[[8.3,11.9,91.7,62.2,30,"#ffd08a"]]},
+  "zona-de-guerra-urbana":{"vivos":[[55.7,10.4,4.2,3.9,"voa"],[8.5,17.8,4.2,15.6,"respira"],[83.5,29.6,3.8,14.8,"respira"]],"luzes":[[8.3,42.7,5.4,"#3b7bff","pisca"],[11.8,42.7,5.4,"#ff4a4a","pisca"],[23.6,21.0,9.2,"#ffd98a","pulsa"],[77.2,35.6,6.7,"#ffd98a"],[66.2,11.4,6.7,"#ffffff","pulsa"],[1.5,79.3,15.8,"#ffb03a"],[98.6,78.5,15.8,"#ffb03a"],[1.7,30.4,9.2,"#ffb03a"],[25.0,32.9,8.3,"#ffb03a"],[51.8,40.3,9.2,"#ffb03a"],[63.3,41.9,10.0,"#ffb03a"],[37.1,37.8,6.7,"#ffb03a"],[60.0,31.9,10.8,"#ffb03a"],[50.0,28.1,41.7,"#ff7a2a","pulsa"]],"brasas":[[1.5,80.7,"#ffb03a"],[98.6,80.0,"#ffb03a"],[25.0,34.1,"#ffb03a"],[63.3,43.0,"#ffb03a"],[51.8,41.2,"#ffb03a"]],"fumaca":[[28.3,11.1,"#6a625f"],[1.7,28.1,"#6a625f"],[62.1,35.6,"#6a625f"]],"po":[[8.3,11.9,91.7,74.1,26,"#ffb070"]],"cintila":[[40.0,8.9,58.3,32.6,14,"#ffd98a"],[67.5,3.0,73.3,17.8,5,"#ffd98a"]]},
   "wakanda":{"vivos":[[43.8,12.3,2.8,2.4,"voa"],[66.8,7.1,4.3,3.3,"voa"],[6.2,6.7,9.2,10.4,"respira"]],"luzes":[[11.3,40.0,7.9,"#ffb03a"],[36.4,42.4,7.9,"#ffb03a"],[67.2,42.4,7.9,"#ffb03a"],[97.9,51.9,7.9,"#ffb03a"],[2.1,52.6,7.9,"#ffb03a"],[9.3,93.0,7.9,"#ffb03a"],[23.8,93.0,7.9,"#ffb03a"],[76.5,93.0,7.9,"#ffb03a"],[91.5,93.0,7.9,"#ffb03a"],[13.9,25.2,15.8,"#59b8ff","pulsa"],[39.2,16.0,2.2,"#b45cff","pulsa"],[69.2,16.0,2.2,"#b45cff","pulsa"],[55.0,16.3,20.8,"#ffd98a","pulsa"],[6.7,8.1,19.2,"#b45cff","pulsa"],[89.2,17.0,19.2,"#cfe0ff","pulsa"],[50.0,67.4,35.8,"#ffb03a","pulsa"],[88.5,37.3,3.8,"#7fe6ff","pisca"],[84.2,39.7,3.3,"#7fe6ff","pisca"]],"queda":[[46.7,26.7,48.8,35.0,14,"#eaf6ff"],[58.1,27.9,59.5,35.0,9,"#eaf6ff"],[87.3,10.7,91.0,25.2,26,"#eaf6ff"],[83.2,28.4,86.0,38.8,14,"#eaf6ff"]],"fumaca":[[85.4,27.4,"#cfe0ff"],[47.5,34.4,"#cfe0ff"]],"lume":[[0.8,13.3,22.5,44.4,10,"#e79bff"],[25.0,35.6,35.0,48.9,4,"#ffe08a"],[64.2,35.6,80.0,48.9,4,"#ffe08a"]],"cintila":[[44.2,4.4,66.7,32.6,26,"#ffe9a8"],[36.7,0.7,71.7,6.7,10,"#ffffff"]],"po":[[0.8,14.8,27.5,62.2,16,"#d98cff"]]},
   "torre-dos-titas":{"vivos":[[20.8,16.6,2.7,6.8,"respira"]],"luzes":[[20.8,16.6,15.8,"#46ff7a","pulsa"],[12.3,36.3,13.3,"#59b8ff","pisca"],[51.5,11.1,31.7,"#7fe6ff","pulsa"],[3.8,4.1,9.2,"#59b8ff","pulsa"],[12.7,8.4,7.5,"#ff5ce0","pulsa"],[7.3,17.2,5.8,"#ffb03a","pisca"],[13.3,16.6,6.7,"#59b8ff","pisca"],[97.1,29.2,7.5,"#b45cff","pulsa"],[98.2,43.0,10.8,"#b45cff","pulsa"],[86.9,23.4,5.8,"#dff0ff","pulsa"],[94.0,24.1,5.8,"#ffb03a","pulsa"],[5.2,46.7,6.7,"#ffb03a"],[7.1,53.6,7.1,"#ffb03a"],[2.5,43.0,5.8,"#b45cff","pulsa"],[8.3,91.1,6.7,"#ffb03a"],[92.1,91.1,6.7,"#ffb03a"],[15.7,95.3,9.2,"#59b8ff","pulsa"],[23.3,95.0,9.2,"#59b8ff","pulsa"],[78.5,95.0,9.2,"#59b8ff","pulsa"],[3.3,95.6,9.2,"#59b8ff","pulsa"],[97.1,95.6,9.2,"#59b8ff","pulsa"],[51.1,48.6,12.5,"#59b8ff","pulsa"],[19.4,39.7,4.6,"#7fe6ff","pisca"],[22.7,38.8,4.6,"#7fe6ff","pisca"],[26.5,39.3,4.6,"#7fe6ff","pisca"],[29.6,39.7,4.6,"#7fe6ff","pisca"],[31.7,40.0,4.6,"#7fe6ff","pisca"]],"bolha":[[18.8,12.6,22.9,23.7,12,"#baffc9"]],"cintila":[[36.7,25.2,65.8,42.2,24,"#ffffff"],[82.1,32.9,90.0,36.3,5,"#ffe9a8"]],"po":[[12.5,32.6,87.5,74.1,18,"#a9d4ff"]]},
   "edificio-baxter":{"vivos":[[24.4,33.3,2.7,5.9,"voa"],[17.9,22.2,4.3,5.3,"voa"],[90.4,39.3,7.3,6.5,"voa"]],"luzes":[[6.3,36.3,17.5,"#59b8ff","pulsa"],[24.4,34.8,9.2,"#7fe6ff","pulsa"],[17.9,22.2,9.2,"#7fe6ff","pisca"],[50.2,63.7,35.0,"#59b8ff","pulsa"],[87.8,43.3,5.8,"#dff0ff","pulsa"],[94.2,43.7,5.8,"#dff0ff","pulsa"],[93.2,29.6,13.3,"#59b8ff","pulsa"],[12.2,2.2,6.7,"#59b8ff","pulsa"],[40.2,2.2,6.7,"#59b8ff","pulsa"],[59.8,2.2,6.7,"#59b8ff","pulsa"],[87.7,2.1,6.7,"#59b8ff","pulsa"],[3.2,88.9,6.7,"#59b8ff","pulsa"],[17.9,88.9,6.7,"#59b8ff","pulsa"],[82.8,88.9,6.7,"#59b8ff","pulsa"],[97.1,88.9,6.7,"#59b8ff","pulsa"],[15.5,31.4,3.3,"#7fe6ff","pisca"],[19.3,33.8,3.3,"#7fe6ff","pisca"],[45.0,33.5,3.3,"#7fe6ff","pisca"],[50.0,33.2,3.3,"#7fe6ff","pisca"],[55.4,33.5,3.3,"#7fe6ff","pisca"],[97.7,47.4,3.3,"#7fe6ff","pisca"]],"faisca":[[3.3,28.1,9.6,44.4,10,"#bff2ff"]],"cintila":[[27.5,22.2,40.8,37.0,16,"#ffd98a"],[42.5,19.3,58.3,30.4,14,"#ffd98a"],[60.0,22.2,75.0,37.0,16,"#ffd98a"]],"po":[[12.5,37.0,87.5,77.0,14,"#bfe4ff"]]},
@@ -1774,7 +1855,9 @@ function pintarCartaz(d,fotos,minhasFotos){
     const f = imgs[i];
     if(f){ // recorta a foto para preencher o cartão
       const k = Math.max(L/f.width,A/f.height), w = L/k, h = A/k;
+      x.filter = HOMENAGEM.test(f.src) ? "grayscale(1)" : "none";
       x.drawImage(f,(f.width-w)/2,(f.height-h)*.25,w,h,px,py,L,A);
+      x.filter = "none";
     } else texto(p.nome.split(/[ -]/).map(t=>t[0]).slice(0,2).join("").toUpperCase(),px+L/2,py+A/2+24,68,"rgba(255,255,255,.6)");
     x.lineWidth = eMvp||p.cap ? 7 : 5; x.strokeStyle = p.cap ? "#ffd23f" : eMvp ? "#7dff6b" : "#000";
     x.strokeRect(px,py,L,A+100);
@@ -2116,7 +2199,7 @@ function desenhar(){
   mostra("olho",!ehLocal); mostra("copiar",!ehLocal);
   $("modoEscolhido").textContent = NOMES_MODO[V.modo];
   $("modoAtual").dataset.m = V.modo;
-  $("modoAtual").innerHTML = NOMES_MODO[V.modo]+(V.modo==="mcu"?"<small>em breve</small>":"");
+  $("modoAtual").innerHTML = NOMES_MODO[V.modo];
   for(const b of $("modos").querySelectorAll("button")) b.disabled = !ehHost;
   for(const k of ["limite","bots","dinheiro","tLeilao","tLuta","dif","ver"]){ $(k).value = V.cfg[k]; $(k).disabled = !ehHost; }
   if(ehLocal){ $("ver").value = "todos"; $("ver").disabled = true; }
@@ -2129,8 +2212,7 @@ function desenhar(){
     const botao = (alvo,extra="") => ehHost ? `<button type="button" class="todos" data-todos="${alvo}" data-liga="1">✅ Ativar todos${extra}</button><button type="button" class="todos nenhum" data-todos="${alvo}" data-liga="">✖ Desativar todos${extra}</button>` : "";
     $("grupos").innerHTML = (V.modo==="mix" ? botao("marvel,dc"," (Marvel e DC)") : "") + unis.map(u=>`<h4>${NOMES_MODO[u]} ${botao(u)}</h4><div class="marcas">${Object.entries(GRUPOS[u]).map(([g,l])=>`<label style="color:${CORES_GRUPO[g]}"><input type="checkbox" data-g="${esc(u+":"+g)}" ${V.cfg.off.includes(u+":"+g)?"":"checked"} ${ehHost?"":"disabled"}> ${esc(g)} (${l.split(",").length})</label>`).join("")}</div>`).join("");
     if(V.modo!=="variantes" && V.modo!=="mcu") $("grupos").innerHTML += `<h4>Extra</h4><div class="marcas"><label style="color:${CORES_GRUPO.Variantes}"><input type="checkbox" data-g="var" ${V.cfg.var?"checked":""} ${ehHost?"":"disabled"}> Variantes (${variantesDe(V.modo).length})</label></div>`;
-    if(V.modo==="mcu") $("grupos").innerHTML = "<p>O modo MCU ainda não tem personagens.</p>";
-    else $("grupos").innerHTML += `<h4>Outros Universos ${botao("outros")}</h4><div class="marcas">${Object.entries(GRUPOS.outros).map(([g,l])=>`<label style="color:${CORES_GRUPO[g]}"><input type="checkbox" data-g="outros:${esc(g)}" ${V.cfg.extra.includes(g)?"checked":""} ${ehHost?"":"disabled"}> ${esc(g)} (${l.split(",").length})</label>`).join("")}</div>`;
+    if(V.modo!=="mcu") $("grupos").innerHTML += `<h4>Outros Universos ${botao("outros")}</h4><div class="marcas">${Object.entries(GRUPOS.outros).map(([g,l])=>`<label style="color:${CORES_GRUPO[g]}"><input type="checkbox" data-g="outros:${esc(g)}" ${V.cfg.extra.includes(g)?"checked":""} ${ehHost?"":"disabled"}> ${esc(g)} (${l.split(",").length})</label>`).join("")}</div>`;
     const n = baralho(V.modo,V.cfg.off,V.cfg.var,V.cfg.extra,V.cfg.niveis).length;
     $("contagem").textContent = "· "+n+" personagens, até "+Math.min(26,Math.floor(n/6))+" participantes";
   }
@@ -2161,7 +2243,9 @@ function desenhar(){
     if(!p) return `<div class="vaga"><div class="slot" data-i="${i}">vazio</div></div>`;
     const fora = !cabe(p.cls,i,frente);
     return `<div class="vaga"><div style="--g:${corGrupo(p.grupo)}" class="slot cheio ${sel===i?"sel":""} ${fora?"errado":""}" data-i="${i}" title="${CLASSES[p.cls][1]} · ${TRAITS[p.tr][1]} · ${TRAITS[p.sub][1]} · ${esc(p.grupo)}${fora?" · fora de posição":""}">${CLASSES[p.cls][0]}${p.nome===eu.cap?"👑":""}${fora?"⚠️":""}<br>${esc(p.nome)}<small>${CLASSES[p.cls][1]}<br>${TRAITS[p.tr][0]} ${TRAITS[p.tr][1]}<br>${TRAITS[p.sub][0]} ${TRAITS[p.sub][1]}</small></div><span class="grp" style="color:${corGrupo(p.grupo)}">${esc(p.grupo)}</span></div>`; };
-  $("time").innerHTML = `<div class="formacao"><small>Frente</small><div class="fileira">${[0,1,2,3,4,5].slice(0,frente).map(slot).join("")}</div><small>Trás</small><div class="fileira">${[0,1,2,3,4,5].slice(frente).map(slot).join("")}</div></div>`;
+  $("time").innerHTML = `<div class="formacao"><small>Frente</small><div class="fileira">${[0,1,2,3,4,5].slice(0,frente).map(slot).join("")}</div><small>Trás</small><div class="fileira">${[0,1,2,3,4,5].slice(frente).map(slot).join("")}</div></div>`
+    + (temStan(eu.time) ? `<div class="stanVaga"><img src="img/mcu/stan-lee.jpg" alt=""><span><b>⭐ ${STAN.nome}</b><small>Personagem secreto · Nível 7<br>🃏 Jester · 💫 Nocauteador · 💨 Esquivo</small></span></div>` : "");
+  avisarStan();
   $("formacao").value = eu.form;
   for(const o of $("formacao").options) o.disabled = o.value!==eu.form && !serve(eu.time,+o.value[0]);
   const meus = eu.time.filter(Boolean).map(p=>p.nome), assinatura = JSON.stringify([eu.id,meus]);
