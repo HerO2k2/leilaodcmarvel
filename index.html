@@ -968,6 +968,13 @@ function avisarStan(){
     somSegredo(); setTimeout(()=>d.remove(),6000);
   }
 }
+// toque heroico quando um dos cinco do segredo (MCU) vai a leilão
+function somEspecial(){
+  if(mudo || !audio) return;
+  [[392,0],[587,.14],[784,.28],[988,.46],[1175,.6]].forEach(([f,t])=>{ nota("square",f,f,.22,.09,t); nota("triangle",f/2,f/2,.28,.14,t); });
+  [784,988,1175,1568].forEach(f=>nota("triangle",f,f,1,.1,.8));
+  [2093,2637,3136].forEach((f,i)=>nota("sine",f,f,.25,.07,1+i*.09));
+}
 function somPonto(){
   if(mudo || !audio) return;
   nota("sine",1047,1047,.08,.12,.18); nota("sine",1568,1568,.14,.12,.26);
@@ -1597,7 +1604,7 @@ function visao(){
   const limpa = p => p && {nome:p.nome,arq:p.arq,u:p.u,cls:p.cls,tr:p.tr,sub:p.sub,grupo:p.grupo};
   return {modo:G.modo,cfg:G.cfg,fase:G.fase,lance:G.lance,lider:G.lider,log:G.log,chave:G.chave,passou:G.passou,num:G.num,total:G.total,
     atual:limpa(G.atual), contagem:G.inicio?Math.max(0,G.inicio-Date.now()):0, resta:Math.max(0,G.fim-Date.now()),
-    jogadores:G.jogadores.map(j=>({id:j.id,nome:j.nome,bot:j.bot,pronto:j.pronto,convidado:!j.bot&&!!j.chave&&j.chave!=="host",moedas:j.moedas,form:j.form,cap:j.cap,mapa:j.mapa,on:j.on,time:j.time.map(limpa)}))};
+    jogadores:G.jogadores.map(j=>({id:j.id,nome:j.nome,bot:j.bot,conta:!!j.conta,pronto:j.pronto,convidado:!j.bot&&!!j.chave&&j.chave!=="host",moedas:j.moedas,form:j.form,cap:j.cap,mapa:j.mapa,on:j.on,time:j.time.map(limpa)}))};
 }
 function enviar(){
   const v = visao();
@@ -1645,8 +1652,12 @@ function aoConectar(c){
         if(G.fase==="espera") G.jogadores = G.jogadores.filter(j=>!j.bot);
         if(G.fase!=="espera" || G.jogadores.length>=10){ c.send({t:"recusado"}); return; }
         let nome = (typeof a.nome==="string" && a.nome.trim().slice(0,16)) || "Jogador";
+        const conta = a.conta===true;
+        const parecidos = G.jogadores.filter(x=>!x.bot && mesmoNome(x.nome,nome));
+        if(conta && !parecidos.some(x=>x.conta)) for(const x of parecidos) x.nome = nomeLivre(); // o dono do nome chegou
+        else if(parecidos.some(x=>x.conta)) nome = nomeLivre();
         while(G.jogadores.some(x=>x.nome===nome)) nome+="*";
-        j = novoJogador(nome,false,a.chave); G.jogadores.push(j);
+        j = novoJogador(nome,false,a.chave); j.conta = conta; G.jogadores.push(j);
         conexoes.set(c,j.id); sincronizarBots();
       }
       for(const [velha,id] of conexoes) if(id===j.id && velha!==c){ conexoes.delete(velha); visto.delete(velha); velha.close(); }
@@ -1655,6 +1666,11 @@ function aoConectar(c){
   });
   c.on("close",()=>{ if(s===sessao) saiu(c); });
 }
+// quem entrou com o Google fica com o nome protegido: maiúsculas, acentos, espaços e símbolos não disfarçam
+const logado = () => !!(GOOGLE_CLIENT_ID && contaSalva());
+const basico = n => n.normalize("NFKD").replace(/\p{M}/gu,"").toLowerCase().replace(/[^\p{L}\p{N}]/gu,"") || n.trim();
+const mesmoNome = (a,b) => basico(a)===basico(b);
+function nomeLivre(){ let n = 1; while(G.jogadores.some(x=>mesmoNome(x.nome,"Jogador "+n))) n++; return "Jogador "+n; }
 const PREFIXO = "leilao-herois-";
 // TURN é um servidor de reserva: quando dois jogadores não conseguem se ligar direto, a conversa passa por ele.
 // Crie uma conta gratuita (ex.: expressturn.com ou metered.ca) e cole aqui os dados que o painel mostrar:
@@ -1683,7 +1699,7 @@ function criarSala(){
   aviso("Criando sala...");
   abrirPeerHost(cod,()=>{
     ehHost = true; codSala = cod; criarJogo();
-    G.jogadores.push(novoJogador(meuNome(),false,"host"));
+    G.jogadores.push({...novoJogador(meuNome(),false,"host"),conta:logado()});
     abrirSala(); sincronizarBots();
   });
 }
@@ -1714,7 +1730,7 @@ function conectar(cod,vez=1,trocando=false){
   peer.on("open",()=>{
     if(s!==sessao) return;
     conHost = peer.connect(PREFIXO+cod,{reliable:true});
-    conHost.on("open",()=>{ if(s!==sessao) return; ultimoHost=Date.now(); conHost.send({t:"ping",t0:Date.now()}); conHost.send({t:"oi",nome:meuNome(),chave:minhaChave(),disp:meuAparelho()}); });
+    conHost.on("open",()=>{ if(s!==sessao) return; ultimoHost=Date.now(); conHost.send({t:"ping",t0:Date.now()}); conHost.send({t:"oi",nome:meuNome(),chave:minhaChave(),disp:meuAparelho(),conta:logado()}); });
     conHost.on("error",()=>falhar(semRota));
     conHost.on("data",m=>{
       if(s!==sessao) return;
@@ -1760,7 +1776,7 @@ function passarHost(id){
   G.inicio = 0; menuJog = null;
   troca = {c,s:sessao};
   c.send({t:"viraHost",estado:{novo:id,modo:G.modo,cfg:G.cfg,nomesBots:G.nomesBots,banidos:G.banidos,chat:G.chat,
-    jogadores:G.jogadores.filter(j=>!j.bot).map(j=>({id:j.id,nome:j.nome,chave:j.id?j.chave:minhaChave(),disp:j.id?j.disp:meuAparelho()}))}});
+    jogadores:G.jogadores.filter(j=>!j.bot).map(j=>({id:j.id,nome:j.nome,chave:j.id?j.chave:minhaChave(),disp:j.id?j.disp:meuAparelho(),conta:j.conta}))}});
   enviar();
 }
 function concluirTroca(c){
@@ -1784,7 +1800,7 @@ function assumirSala(e){
     const eu = e.jogadores.find(j=>j.id===e.novo);
     for(const d of [eu,...e.jogadores.filter(j=>j!==eu)]){
       const j = novoJogador(d.nome,false,d===eu?"host":d.chave);
-      j.disp = d.disp; j.on = d===eu; G.jogadores.push(j); // os outros voltam sozinhos em seguida
+      j.disp = d.disp; j.conta = d.conta; j.on = d===eu; G.jogadores.push(j); // os outros voltam sozinhos em seguida
     }
     mensagens = G.chat; aviso(""); sincronizarBots();
   },12);
@@ -1832,7 +1848,7 @@ function desenharLista(){
   $("listaSala").innerHTML = V.jogadores.map(j=>{
     const ms = !ehLocal && !j.bot && j.on && j.id ? pings[j.id] : 0;
     const clica = ehHost && !ehLocal && !j.bot && j.id!==0 && V.fase==="espera";
-    return `<div class="jog ${clica?"clicavel":""}" data-id="${j.id}">${ms?`<span class="ping ${ms<150?"bom":ms<300?"medio":"ruim"}">${ms} ms</span>`:""}<b>${esc(j.nome)}</b> ${j.on?"":"(caiu)"} ${!ehLocal&&!j.bot?(j.pronto?"✔ pronto":"⏳"):""}${clica&&menuJog===j.id?`<div class="acoesJog"><button type="button" data-a="expulsar">👢 Expulsar</button><button type="button" data-a="banir">⛔ Banir</button><button type="button" data-a="host" ${j.on?"":"disabled"}>👑 Passar host</button></div>`:""}</div>`;
+    return `<div class="jog ${clica?"clicavel":""}" data-id="${j.id}">${ms?`<span class="ping ${ms<150?"bom":ms<300?"medio":"ruim"}">${ms} ms</span>`:""}<b>${esc(j.nome)}</b>${j.conta?' <span title="Entrou com Google: nome protegido">🔒</span>':""} ${j.on?"":"(caiu)"} ${!ehLocal&&!j.bot?(j.pronto?"✔ pronto":"⏳"):""}${clica&&menuJog===j.id?`<div class="acoesJog"><button type="button" data-a="expulsar">👢 Expulsar</button><button type="button" data-a="banir">⛔ Banir</button><button type="button" data-a="host" ${j.on?"":"disabled"}>👑 Passar host</button></div>`:""}</div>`;
   }).join("");
 }
 $("listaSala").onclick = e => {
@@ -2483,7 +2499,7 @@ function desenhar(){
   $("jogo").classList.toggle("torneando",V.fase==="fim");
   estatisticasFinais();
   if(terminou) prepararCompartilhar();
-  if(V.fase==="leilao" && V.num!==numSom){ numSom = V.num; tocar(); }
+  if(V.fase==="leilao" && V.num!==numSom){ numSom = V.num; V.atual && V.atual.u==="mcu" && SEGREDO.includes(V.atual.nome) ? somEspecial() : tocar(); }
   if(V.fase!=="leilao") numSom = 0;
 
   $("donoTime").textContent = "Equipe de "+eu.nome;
@@ -2520,7 +2536,8 @@ function desenhar(){
       const img = new Image(); img.alt = nome; img.src = src; $("foto").appendChild(img);
     });
   }
-  $("contador").textContent = V.fase==="leilao" ? "Personagem "+V.num+" / "+V.total : "";
+  const niveis = V.cfg.niveis.length<6 ? " · Níveis "+[...V.cfg.niveis].sort().map(n=>n+1).join(", ") : "";
+  $("contador").textContent = V.fase==="leilao" ? "Personagem "+V.num+" / "+V.total+niveis : "";
   $("personagem").textContent = nome || (V.fase==="espera"?"Aguardando começar":"Ajustem as formações");
   const at = V.atual;
   $("trait").innerHTML = at ? `<small>Trait</small><i>${TRAITS[at.tr][0]}</i><b>${TRAITS[at.tr][1]}</b><span>${TRAITS[at.tr][2]}</span><div class="subt"><b>${TRAITS[at.sub][0]} ${TRAITS[at.sub][1]}</b><span>${TRAITS[at.sub][2]}</span></div>` : "";
