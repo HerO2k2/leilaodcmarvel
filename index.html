@@ -505,7 +505,7 @@ em.bvida{color:#4ade80}em.bdano{color:#ff9f1c}
 #salaEspera{grid-template-rows:auto 1fr}
 #salaEspera>#modos{grid-column:2;grid-row:1}
 #salaEspera>#ajustes{grid-column:2;grid-row:2}
-#salaEspera>#painelCodigo{grid-column:1;grid-row:1/span 2}
+#salaEspera>#esquerdaLobby{grid-column:1;grid-row:1/span 2}
 #salaEspera>.box:last-child{grid-column:3;grid-row:1/span 2}}
 #salaEspera>#modos #modoAtual{width:100%;min-height:96px;font-size:44px;padding:8px 70px}
 #salaEspera>#modos .seta{position:absolute;top:50%;translate:0 -50%;z-index:1}
@@ -523,6 +523,36 @@ img[src*="mcu/t-challa."],img[src*="mcu/stan-lee."],img[src*="mcu/professor-x."]
 @keyframes segredoGira{to{rotate:1turn}}
 @keyframes segredoEntra{from{scale:0;rotate:-40deg;opacity:0}}
 @media(prefers-reduced-motion:reduce){#segredo,#segredo *{animation:none!important}}
+#esquerdaLobby{display:flex;flex-direction:column;gap:12px;min-width:0}
+@media(max-width:900px){#esquerdaLobby{display:contents}#esquerdaLobby>#chat{order:1}}
+#chat{min-width:0;text-align:left}
+.chatTopo{display:flex;justify-content:space-between;align-items:center}
+.chatTopo h3{margin:0}
+#chatCfg{font-size:15px;padding:3px 8px}
+#chatOpcoes label{display:flex;gap:6px;align-items:center;font-size:13px;margin-top:8px}
+#chatAviso{font-size:13px;opacity:.75;margin-top:6px}
+#chatMsgs{height:190px;overflow-y:auto;margin:8px 0;font-size:13px;overflow-wrap:anywhere}
+#chatMsgs div{margin-bottom:4px}
+#chatEnvio{flex-wrap:nowrap}
+#chatEnviar{font-size:15px}
+#listaSala .jog.clicavel{cursor:pointer}
+.acoesJog{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.acoesJog button{font-size:14px;padding:4px 8px}
+.ping{float:right;font-size:11px;opacity:.85}
+.ping.bom{color:#5dff8f}.ping.medio{color:#ffd23f}.ping.ruim{color:#ff6b6b}
+@media(min-width:901px){
+#jogo:not(.formando):not(.torneando){grid-template-rows:auto 1fr}
+#jogo:not(.formando):not(.torneando)>#caixaEquipe{grid-column:1;grid-row:1}
+#jogo:not(.formando):not(.torneando)>#chat{grid-column:1;grid-row:2}
+#jogo:not(.formando):not(.torneando)>#centro{grid-column:2;grid-row:1/span 2}
+#jogo:not(.formando):not(.torneando)>#direita{grid-column:3;grid-row:1/span 2}
+#jogo.formando>#direita{grid-row:1}
+#jogo.formando>#chat{grid-column:2;grid-row:2/span 2;align-self:start}
+#jogo>#chat #chatMsgs{height:120px}
+#jogo.torneando{grid-template-rows:auto auto 1fr}
+#jogo.torneando>#chat{grid-column:1;grid-row:2}
+#jogo.torneando>#caixaChave{grid-row:3}
+#jogo.torneando>#centro,#jogo.torneando>#direita{grid-row:1/span 3}}
 </style>
 </head>
 <body>
@@ -570,10 +600,19 @@ img[src*="mcu/t-challa."],img[src*="mcu/stan-lee."],img[src*="mcu/professor-x."]
   <div class="linha box" style="margin-bottom:12px"><span id="info" style="flex:1"></span><span id="contagemInicio" class="esconde"></span><button id="pronto">Pronto</button><button id="comecar">Iniciar leilão</button><button id="mata">Iniciar mata-mata</button><button id="voltar">Voltar à sala</button><button id="olhoTopo" title="Mostrar ou ocultar o código">👁️</button><button id="som" title="Som">🔊</button><button id="sair">Sair</button></div>
   <div id="salaEspera" class="esconde">
     <div id="modos"><button type="button" class="seta" data-d="-1" aria-label="Modo anterior">❮</button><div id="modoAtual" aria-live="polite"></div><button type="button" class="seta" data-d="1" aria-label="Próximo modo">❯</button></div>
+    <div id="esquerdaLobby">
     <div class="box" id="painelCodigo">
       <small>Código da sala</small>
       <div class="linha" style="justify-content:center"><b id="codigoSala">•••••</b><button id="olho" title="Mostrar ou ocultar o código">👁️</button><button id="copiar" title="Copiar código">📋</button></div>
       <small>Modo escolhido</small><div id="modoEscolhido"></div>
+    </div>
+    <div id="chat" class="box esconde">
+      <div class="chatTopo"><h3>Chat 💬</h3><button type="button" id="chatCfg" title="Opções do chat" aria-label="Opções do chat">⚙️</button></div>
+      <div id="chatOpcoes" class="esconde"><label><input type="checkbox" id="chatMostrar" checked> Mostrar o chat para mim</label><label id="chatSalaRotulo"><input type="checkbox" id="chatSala" checked> Chat liberado para a sala</label></div>
+      <div id="chatAviso"></div>
+      <div id="chatMsgs"></div>
+      <div class="linha" id="chatEnvio"><input id="chatTexto" maxlength="200" placeholder="Mensagem" autocomplete="off" aria-label="Mensagem"><button type="button" id="chatEnviar">Enviar</button></div>
+    </div>
     </div>
     <div class="box" id="ajustes">
       
@@ -958,6 +997,7 @@ function limparSessao(){
   fecharRede();
   G = V = null; meuId = 0; ehHost = ehLocal = false; ativo = 0; sel = null;
   codSala = ""; verCodigo = false; numSom = 0; latencia = 0; ultimoHost = 0; tentativas = 0; fotoAtual = undefined; mostrados = 0;
+  mensagens = []; pings = {}; menuJog = null; troca = null; $("chatTexto").value = ""; $("chatOpcoes").classList.add("esconde");
   limparArena(); $("custom").value = ""; $("queda").classList.add("esconde");
   document.body.className = "";
 }
@@ -1042,7 +1082,7 @@ function alternarNivel(n,ligado){
   sincronizarBots();
 }
 function criarJogo(){
-  G = {modo:"mix",jogadores:[],cfg:{off:[],var:false,extra:[]}};
+  G = {modo:"mix",jogadores:[],banidos:[],chat:[],cfg:{off:[],var:false,extra:[],chat:true}};
   for(const k of ["limite","bots","dinheiro","tLeilao","tLuta"]) G.cfg[k] = +$(k).value;
   G.cfg.niveis = [...$("niveis").querySelectorAll("input:checked")].map(i=>+i.value);
   G.cfg.dif = $("dif").value; G.cfg.ver = $("ver").value;
@@ -1566,6 +1606,7 @@ function executar(id,a){
   if(a.t==="form") definirFormacao(id,a.v);
   if(a.t==="mapa" && G.fase==="formacao" && (a.v===null || mapasDoModo(G.modo,G.cfg).includes(a.v))){ G.jogadores[id].mapa=a.v; enviar(); }
   if(a.t==="troca") trocar(id,a.a,a.b);
+  if(a.t==="chat") dizer(id,a.v);
 }
 function saiu(c){
   const id = conexoes.get(c);
@@ -1580,8 +1621,10 @@ function aoConectar(c){
   c.on("data",a=>{
     if(s!==sessao || !a || typeof a!=="object") return;
     visto.set(c,Date.now());
-    if(a.t==="ping") return c.send({t:"pong",t0:a.t0});
+    if(a.t==="ping"){ const j = conexoes.has(c) && G.jogadores[conexoes.get(c)]; if(j && a.ms>0) j.ping = Math.round(a.ms); return c.send({t:"pong",t0:a.t0}); }
+    if(a.t==="viraHostOk") return concluirTroca(c);
     if(a.t==="oi"){
+      if(G.banidos.some(b=>b===a.chave||(a.disp&&b===a.disp))){ c.send({t:"banido"}); return; }
       let j = G.jogadores.find(j=>!j.bot && j.chave===a.chave); // voltou depois de cair
       if(!j){
         if(G.fase==="espera") G.jogadores = G.jogadores.filter(j=>!j.bot);
@@ -1592,61 +1635,208 @@ function aoConectar(c){
         conexoes.set(c,j.id); sincronizarBots();
       }
       for(const [velha,id] of conexoes) if(id===j.id && velha!==c){ conexoes.delete(velha); visto.delete(velha); velha.close(); }
-      j.on = true; conexoes.set(c,j.id); enviar();
+      j.on = true; j.disp = a.disp; conexoes.set(c,j.id); enviar(); c.send({t:"chatHist",l:G.chat});
     } else if(conexoes.has(c)) executar(conexoes.get(c),a);
   });
   c.on("close",()=>{ if(s===sessao) saiu(c); });
 }
 const PREFIXO = "leilao-herois-";
+// Se um dia você criar um servidor TURN próprio (ajuda quem não consegue conectar), cole os dados aqui:
+const SERVIDORES_TURN = []; // ex.: {urls:"turn:servidor:3478",username:"...",credential:"..."}
+try{ window.peerjs.util.defaultConfig.iceServers.push({urls:["stun:stun1.l.google.com:19302","stun:stun.cloudflare.com:3478"]},...SERVIDORES_TURN); }catch(e){}
+// abre a sala com o código; se o código ainda estiver ocupado (troca de host), insiste
+function abrirPeerHost(cod,pronto,insistir=0){
+  const s = sessao; let abriu = false;
+  peer = new Peer(PREFIXO+cod);
+  peer.on("open",()=>{ if(s!==sessao || abriu) return; abriu = true; pronto(); });
+  peer.on("connection",c=>{ if(s===sessao) aoConectar(c); });
+  peer.on("disconnected",()=>{ if(s===sessao) religar(); });
+  peer.on("error",e=>{
+    if(s!==sessao || abriu) return;
+    if(insistir>0){ peer.destroy(); setTimeout(()=>{ if(s===sessao) abrirPeerHost(cod,pronto,insistir-1); },1200); }
+    else aviso("Erro ao criar sala: "+e.type);
+  });
+}
+// o servidor que apresenta os jogadores pode derrubar o host (aba em segundo plano, troca de rede)
+function religar(){ if(ehHost && !ehLocal && peer && peer.disconnected && !peer.destroyed) peer.reconnect(); }
 function criarSala(){
   limparSessao();
   if(!window.Peer) return aviso("Não carregou a biblioteca online. Verifique a internet ou use o modo local.");
   const cod = Array.from({length:5},()=>rand("ABCDEFGHJKLMNPQRSTUVWXYZ23456789")).join("");
   aviso("Criando sala...");
-  const s = sessao; let abriu = false;
-  peer = new Peer(PREFIXO+cod);
-  peer.on("open",()=>{
-    if(s!==sessao || abriu) return;
-    abriu = true; ehHost = true; codSala = cod; criarJogo();
+  abrirPeerHost(cod,()=>{
+    ehHost = true; codSala = cod; criarJogo();
     G.jogadores.push(novoJogador(meuNome(),false,"host"));
     abrirSala(); sincronizarBots();
   });
-  peer.on("connection",c=>{ if(s===sessao) aoConectar(c); });
-  peer.on("disconnected",()=>{ if(s===sessao && peer && !peer.destroyed) peer.reconnect(); });
-  peer.on("error",e=>{ if(s===sessao && !abriu) aviso("Erro ao criar sala: "+e.type); });
 }
-function minhaChave(){
-  let chave; try{ chave=sessionStorage.getItem("chave"); }catch(e){}
-  if(!chave){ chave=window.chaveMemoria || Math.random().toString(36).slice(2); window.chaveMemoria=chave; try{sessionStorage.setItem("chave",chave);}catch(e){} }
-  return chave;
+function idGuardado(area,nome){
+  let v; try{ v=area().getItem(nome); }catch(e){}
+  if(!v){ v=window["id_"+nome] || Math.random().toString(36).slice(2); window["id_"+nome]=v; try{area().setItem(nome,v);}catch(e){} }
+  return v;
 }
-function conectar(cod){
+const minhaChave = () => idGuardado(()=>sessionStorage,"chave"); // identifica a aba (para voltar depois de cair)
+const meuAparelho = () => idGuardado(()=>localStorage,"aparelho"); // identifica o navegador (para o banimento)
+// tenta até 3 vezes: em muitas redes a ligação direta só fecha na segunda
+function conectar(cod,vez=1,trocando=false){
   fecharRede();
-  const s = sessao;
+  const s = sessao; const maximo = trocando ? 10 : 3; let feito = false;
   peer = new Peer();
-  const falhou = setTimeout(()=>{ if(s===sessao && !(conHost&&conHost.open&&V)) aviso("Não conectou. Confira o código ou tente outra rede (ex.: sem VPN)."); },12000);
-  peer.on("error",e=>{ if(s!==sessao) return; clearTimeout(falhou); aviso(e.type==="peer-unavailable"?"Sala não encontrada.":"Erro: "+e.type); });
+  const falhar = motivo => {
+    if(s!==sessao || feito) return;
+    feito = true; clearTimeout(prazo);
+    if(vez<maximo){ aviso("Tentando conectar de novo ("+(vez+1)+"/"+maximo+")..."); setTimeout(()=>{ if(s===sessao) conectar(cod,vez+1,trocando); },1500); }
+    else aviso(motivo);
+  };
+  const semRota = "Não conectou. Tente outra rede (sem VPN, ou o 4G do celular) ou peça para outra pessoa criar a sala.";
+  const prazo = setTimeout(()=>falhar(semRota),12000);
+  peer.on("error",e=>{
+    if(e.type==="peer-unavailable" && !trocando && !V){ feito = true; clearTimeout(prazo); return s===sessao && aviso("Sala não encontrada."); }
+    falhar(e.type==="peer-unavailable"?"Sala não encontrada.":semRota);
+  });
   peer.on("open",()=>{
     if(s!==sessao) return;
     conHost = peer.connect(PREFIXO+cod,{reliable:true});
-    conHost.on("open",()=>{ if(s!==sessao) return; ultimoHost=Date.now(); conHost.send({t:"ping",t0:Date.now()}); conHost.send({t:"oi",nome:meuNome(),chave:minhaChave()}); });
+    conHost.on("open",()=>{ if(s!==sessao) return; ultimoHost=Date.now(); conHost.send({t:"ping",t0:Date.now()}); conHost.send({t:"oi",nome:meuNome(),chave:minhaChave(),disp:meuAparelho()}); });
+    conHost.on("error",()=>falhar(semRota));
     conHost.on("data",m=>{
       if(s!==sessao) return;
-      clearTimeout(falhou); ultimoHost = Date.now();
+      feito = true; clearTimeout(prazo); ultimoHost = Date.now();
       if(m.t==="pong"){ latencia = Math.min(1000,(Date.now()-m.t0)/2); return; }
       if(m.t==="recusado") return aviso("Sala cheia ou partida já começou.");
+      if(m.t==="expulso" || m.t==="banido") return foiRemovido(m.t==="banido");
+      if(m.t==="chat"){ mensagens.push(m.m); if(mensagens.length>50) mensagens.shift(); return desenharChat(); }
+      if(m.t==="chatHist"){ mensagens = m.l; return desenharChat(); }
+      if(m.t==="pings"){ pings = m.p; return desenharLista(); }
+      // ao virar host, a queda do host antigo é esperada: a sessão muda para ignorá-la
+      if(m.t==="viraHost"){ conHost.send({t:"viraHostOk"}); const n = ++sessao; conHost = null; return setTimeout(()=>{ if(n===sessao) assumirSala(m.estado); },900); }
+      if(m.t==="mudouHost"){ aviso("O host mudou. Reconectando..."); fecharRede(); const n=sessao; return setTimeout(()=>{ if(n===sessao) conectar(cod,1,true); },2500); }
       meuId = m.id; codSala = cod; tentativas = 0;
-      $("queda").classList.add("esconde"); abrirSala(); receber(m.v);
+      $("queda").classList.add("esconde"); aviso(""); abrirSala(); receber(m.v);
     });
-    conHost.on("close",()=>{ if(s===sessao) caiu(); });
+    conHost.on("close",()=>{ if(s===sessao){ if(V) caiu(); else falhar(semRota); } });
   });
 }
+function foiRemovido(banido){
+  limparSessao();
+  $("sala").classList.add("esconde"); $("lobby").classList.remove("esconde");
+  const t = banido ? "Você foi banido desta sala." : "Você foi expulso da sala.";
+  aviso(t); alert(t);
+}
+
+// ===== HOST: expulsar, banir e passar a sala =====
+const conexaoDe = id => [...conexoes].find(([c,i])=>i===id)?.[0];
+function remover(id,banir){
+  const alvo = G.jogadores[id];
+  if(!ehHost || ehLocal || G.fase!=="espera" || !id || !alvo || alvo.bot) return;
+  if(banir) G.banidos.push(...[alvo.chave,alvo.disp].filter(Boolean));
+  const c = conexaoDe(id);
+  if(c){ conexoes.delete(c); visto.delete(c); c.send({t:banir?"banido":"expulso"}); setTimeout(()=>c.close(),800); }
+  G.jogadores.splice(id,1); G.jogadores.forEach((j,i)=>j.id=i);
+  for(const [x,i] of conexoes) if(i>id) conexoes.set(x,i-1);
+  G.inicio = 0; menuJog = null; sincronizarBots();
+}
+let troca = null; // passagem da sala em andamento
+function passarHost(id){
+  const c = conexaoDe(id);
+  if(!ehHost || ehLocal || G.fase!=="espera" || !c || !c.open) return;
+  G.inicio = 0; menuJog = null;
+  troca = {c,s:sessao};
+  c.send({t:"viraHost",estado:{novo:id,modo:G.modo,cfg:G.cfg,nomesBots:G.nomesBots,banidos:G.banidos,chat:G.chat,
+    jogadores:G.jogadores.filter(j=>!j.bot).map(j=>({id:j.id,nome:j.nome,chave:j.id?j.chave:minhaChave(),disp:j.id?j.disp:meuAparelho()}))}});
+  enviar();
+}
+function concluirTroca(c){
+  if(!troca || troca.c!==c || troca.s!==sessao) return;
+  troca = null;
+  const cod = codSala;
+  for(const [x] of conexoes) if(x!==c && x.open) x.send({t:"mudouHost"});
+  ehHost = false;
+  setTimeout(()=>{
+    if(ehHost || codSala!==cod) return;
+    G = null; fecharRede(); const s = sessao;
+    setTimeout(()=>{ if(s===sessao) conectar(cod,1,true); },2500);
+  },600);
+}
+function assumirSala(e){
+  const cod = codSala;
+  fecharRede(); aviso("Você está virando o host...");
+  abrirPeerHost(cod,()=>{
+    ehHost = true; meuId = 0; latencia = 0; pings = {}; criarJogo();
+    Object.assign(G,{modo:e.modo,cfg:e.cfg,nomesBots:e.nomesBots,banidos:e.banidos,chat:e.chat});
+    const eu = e.jogadores.find(j=>j.id===e.novo);
+    for(const d of [eu,...e.jogadores.filter(j=>j!==eu)]){
+      const j = novoJogador(d.nome,false,d===eu?"host":d.chave);
+      j.disp = d.disp; j.on = d===eu; G.jogadores.push(j); // os outros voltam sozinhos em seguida
+    }
+    mensagens = G.chat; aviso(""); sincronizarBots();
+  },12);
+}
+
+// ===== CHAT =====
+let mensagens = [], pings = {}, menuJog = null;
+function dizer(id,texto){
+  const j = G.jogadores[id];
+  texto = String(texto||"").trim().slice(0,200);
+  if(!j || !texto || G.cfg.chat===false || Date.now()-(j.falou||0)<600) return;
+  j.falou = Date.now();
+  const m = {n:j.nome,x:texto};
+  G.chat.push(m); if(G.chat.length>50) G.chat.shift();
+  for(const [c] of conexoes) if(c.open) c.send({t:"chat",m});
+  mensagens = G.chat; desenharChat();
+}
+const verChat = () => { try{ return localStorage.getItem("chat")!=="0"; }catch(e){ return window.chatVisivel!==false; } };
+function desenharChat(){
+  const caixa = $("chat");
+  mostra("chat",!!V && !ehLocal);
+  if(!V || ehLocal) return;
+  const lugar = V.fase==="espera" ? $("esquerdaLobby") : $("jogo");
+  if(caixa.parentElement!==lugar){
+    if(lugar===$("jogo")) $("caixaEquipe").after(caixa); else lugar.appendChild(caixa);
+  }
+  const liberado = V.cfg.chat!==false, meu = verChat();
+  $("chatMostrar").checked = meu;
+  mostra("chatSalaRotulo",ehHost); $("chatSala").checked = liberado;
+  mostra("chatMsgs",meu && liberado); mostra("chatEnvio",meu && liberado);
+  $("chatAviso").textContent = !liberado ? "O host desativou o chat." : !meu ? "Chat desativado para você." : "";
+  const quadro = $("chatMsgs"), ultima = mensagens[mensagens.length-1];
+  if(quadro.ultima===ultima && quadro.childElementCount===mensagens.length) return; // não mexe na rolagem à toa
+  quadro.ultima = ultima;
+  quadro.replaceChildren(...mensagens.map(m=>{ const d=document.createElement("div"), b=document.createElement("b"); b.textContent=m.n+": "; d.append(b,m.x); return d; }));
+  quadro.scrollTop = quadro.scrollHeight;
+}
+function enviarChat(){
+  const t = $("chatTexto").value.trim();
+  if(!t) return;
+  acao({t:"chat",v:t}); $("chatTexto").value = "";
+}
+function desenharLista(){
+  if(!V) return;
+  $("listaSala").innerHTML = V.jogadores.map(j=>{
+    const ms = !ehLocal && !j.bot && j.on && j.id ? pings[j.id] : 0;
+    const clica = ehHost && !ehLocal && !j.bot && j.id!==0 && V.fase==="espera";
+    return `<div class="jog ${clica?"clicavel":""}" data-id="${j.id}">${ms?`<span class="ping ${ms<150?"bom":ms<300?"medio":"ruim"}">${ms} ms</span>`:""}<b>${esc(j.nome)}</b> ${j.on?"":"(caiu)"} ${!ehLocal&&!j.bot?(j.pronto?"✔ pronto":"⏳"):""}${clica&&menuJog===j.id?`<div class="acoesJog"><button type="button" data-a="expulsar">👢 Expulsar</button><button type="button" data-a="banir">⛔ Banir</button><button type="button" data-a="host" ${j.on?"":"disabled"}>👑 Passar host</button></div>`:""}</div>`;
+  }).join("");
+}
+$("listaSala").onclick = e => {
+  const d = e.target.closest(".jog.clicavel"); if(!d) return;
+  const id = +d.dataset.id, a = e.target.closest("[data-a]")?.dataset.a, nome = V.jogadores[id].nome;
+  if(!a){ menuJog = menuJog===id ? null : id; return desenharLista(); }
+  if(a==="expulsar" && confirm("Expulsar "+nome+" da sala?")) remover(id,false);
+  if(a==="banir" && confirm("Banir "+nome+"? Essa pessoa não consegue voltar para esta sala.")) remover(id,true);
+  if(a==="host" && confirm("Passar o host para "+nome+"?")) passarHost(id);
+};
+$("chatCfg").onclick = () => $("chatOpcoes").classList.toggle("esconde");
+$("chatMostrar").onchange = e => { window.chatVisivel = e.target.checked; try{ localStorage.setItem("chat",e.target.checked?"1":"0"); }catch(x){} desenharChat(); };
+$("chatSala").onchange = e => { if(!ehHost) return; G.cfg.chat = e.target.checked; enviar(); };
+$("chatEnviar").onclick = enviarChat;
+$("chatTexto").onkeydown = e => { if(e.key==="Enter") enviarChat(); };
 function caiu(){
   if(!V) return aviso("A conexão caiu. Tente entrar de novo.");
   const cod = codSala;
   fecharRede();
   $("queda").classList.remove("esconde");
-  if(tentativas++<3){ const s=sessao; setTimeout(()=>{ if(s===sessao) conectar(cod); },3000); }
+  if(tentativas++<3){ const s=sessao; setTimeout(()=>{ if(s===sessao) conectar(cod,1,true); },3000); }
 }
 function entrar(){
   const cod = $("codigo").value.trim().toUpperCase();
@@ -2257,7 +2447,8 @@ function desenhar(){
     $("contagem").textContent = "· "+n+" personagens, até "+Math.min(26,Math.floor(n/6))+" participantes";
   }
   $("tituloLista").textContent = "Na sala ("+V.jogadores.length+")";
-  $("listaSala").innerHTML = V.jogadores.map(j=>`<div class="jog"><b>${esc(j.nome)}</b> ${j.on?"":"(caiu)"} ${!ehLocal&&!j.bot?(j.pronto?"✔ pronto":"⏳"):""}</div>`).join("");
+  desenharLista();
+  desenharChat();
   mostra("comecar",ehHost&&V.fase==="espera");
   mostra("mata",ehHost&&V.fase==="formacao");
   const antes = V.fase==="espera"||V.fase==="formacao";
@@ -2459,8 +2650,12 @@ $("time").onclick = e => {
 function escolher(id){ if(ehLocal && V && V.jogadores[id] && !V.jogadores[id].bot){ ativo=id; sel=null; desenhar(); } }
 $("lista").onclick = e => { const d=e.target.closest(".jog"); if(d) escolher(+d.dataset.id); };
 document.addEventListener("keydown",e=>{ if(e.target.tagName!=="INPUT" && /^[0-9]$/.test(e.key)) escolher(e.key==="0"?9:+e.key-1); });
-setInterval(()=>{
-  if(ehHost) relogio();
+function aCada(ms,fn){
+  try{ const w = new Worker(URL.createObjectURL(new Blob([`setInterval(()=>postMessage(0),${ms})`],{type:"text/javascript"}))); w.onmessage = fn; }
+  catch(e){ setInterval(fn,ms); }
+}
+aCada(200,()=>{
+  if(ehHost && G) relogio();
   const t = V && V.fase==="leilao" ? Math.max(0,Math.ceil((V.fim-Date.now())/1000)) : "-";
   $("timer").textContent = t;
   $("timer").classList.toggle("fim",t!=="-"&&t<=3);
@@ -2470,17 +2665,26 @@ setInterval(()=>{
   if(comeca) $("contagemInicio").textContent = "🚀 Começando em "+falta;
   if(falta && falta!==ultimoBipe) somContagem(falta);
   ultimoBipe = falta;
-},200);
+});
 setInterval(mostrarCron,200);
 setInterval(()=>{ if(V && V.fase==="fim" && Date.now()>=esperaArena) revelar(1,true); },100);
 // sinal de vida: detecta quedas que o navegador não avisa
-setInterval(()=>{
+aCada(4000,()=>{
   const agora = Date.now();
-  if(ehHost){ for(const [c,t] of visto) if(agora-t>20000){ saiu(c); c.close(); } }
-  else if(conHost && conHost.open){
-    if(V && agora-ultimoHost>20000) caiu(); else conHost.send({t:"ping",t0:agora});
+  if(ehHost){
+    religar();
+    for(const [c,t] of visto) if(agora-t>30000){ saiu(c); c.close(); }
+    if(G && !ehLocal && G.fase==="espera" && conexoes.size){
+      pings = Object.fromEntries(G.jogadores.filter(j=>j.ping).map(j=>[j.id,j.ping]));
+      for(const [c] of conexoes) if(c.open) c.send({t:"pings",p:pings});
+      desenharLista();
+    }
   }
-},4000);
+  else if(conHost && conHost.open){
+    if(V && agora-ultimoHost>30000) caiu(); else conHost.send({t:"ping",t0:agora,ms:latencia*2});
+  }
+});
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden) religar(); });
 window.onbeforeunload = () => V && V.fase!=="fim" && V.fase!=="espera" ? true : undefined;
 </script>
 </body>
