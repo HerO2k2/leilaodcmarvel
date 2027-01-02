@@ -2611,7 +2611,7 @@ try{ $("nome").value = localStorage.getItem("nome")||""; }catch(e){}
 
 // ===== CONTA GOOGLE =====
 // Para ativar: cole o "ID do cliente" criado no Google Cloud Console (não é senha, pode ficar no código).
-const GOOGLE_CLIENT_ID = "";
+const GOOGLE_CLIENT_ID = "948113654506-tf78baut9bfntq9rug3oe47o6ljs1k9c.apps.googleusercontent.com";
 const contaSalva = () => { try{ return JSON.parse(localStorage.getItem("google")); }catch(e){ return null; } };
 function mostrarConta(c){
   mostra("conta",!!c); mostra("googleBotao",!c);
