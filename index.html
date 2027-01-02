@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Leilão dos Heróis</title>
+<!-- segurança: o navegador só carrega o que está nesta lista. Site ou script novo precisa ser incluído aqui. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/peerjs@1.5.4/ https://accounts.google.com/gsi/client; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style; font-src https://fonts.gstatic.com; img-src 'self' file: data: blob: https://*.googleusercontent.com; connect-src 'self' https://0.peerjs.com wss://0.peerjs.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; worker-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&display=swap">
 <style>
@@ -553,6 +556,12 @@ img[src*="mcu/t-challa."],img[src*="mcu/stan-lee."],img[src*="mcu/professor-x."]
 #jogo.torneando>#chat{grid-column:1;grid-row:2}
 #jogo.torneando>#caixaChave{grid-row:3}
 #jogo.torneando>#centro,#jogo.torneando>#direita{grid-row:1/span 3}}
+#google{display:flex;justify-content:center;margin:6px 0}
+#conta{display:flex;align-items:center;gap:6px;font-size:13px}
+#conta img{width:28px;height:28px;border-radius:50%;border:2px solid #000}
+#conta button,#testar{font-size:12px;padding:3px 8px}
+#testar{position:relative;z-index:1;display:block;margin:8px auto}
+#diag{position:fixed;z-index:20;left:50%;bottom:12px;transform:translateX(-50%);width:min(440px,calc(100vw - 32px));max-height:80vh;overflow:auto;margin:0;font-size:14px;text-align:left;white-space:pre-line;cursor:pointer}
 </style>
 </head>
 <body>
@@ -578,6 +587,7 @@ img[src*="mcu/t-challa."],img[src*="mcu/stan-lee."],img[src*="mcu/professor-x."]
         <h3>🦸 Seu herói</h3>
         <input id="nome" placeholder="Seu nome" maxlength="16"><button id="confirmar">Confirmar</button>
         <div id="ola"></div>
+        <div id="google" class="esconde"><div id="googleBotao"></div><div id="conta" class="esconde"><img id="contaFoto" alt="" referrerpolicy="no-referrer"><span id="contaNome"></span><button type="button" id="contaSair">Sair da conta</button></div></div>
         <button id="criar">⚡ Criar sala online</button>
       </section>
       <section class="face esconde">
@@ -593,6 +603,8 @@ img[src*="mcu/t-challa."],img[src*="mcu/stan-lee."],img[src*="mcu/professor-x."]
   </div>
   <div id="pontosJoia"><button type="button" aria-label="Joia azul: nome"></button><button type="button" aria-label="Joia rosa: entrar por código"></button><button type="button" aria-label="Joia vermelha: jogo local"></button></div>
   <div id="aviso"></div>
+  <button type="button" id="testar">🔧 Testar conexão</button>
+  <div id="diag" class="box esconde" aria-live="polite"></div>
 </div>
 
 <div id="sala" class="esconde">
@@ -1624,12 +1636,15 @@ function aoConectar(c){
     if(a.t==="ping"){ const j = conexoes.has(c) && G.jogadores[conexoes.get(c)]; if(j && a.ms>0) j.ping = Math.round(a.ms); return c.send({t:"pong",t0:a.t0}); }
     if(a.t==="viraHostOk") return concluirTroca(c);
     if(a.t==="oi"){
+      // "host" é a identidade de quem criou a sala: ninguém de fora pode usar
+      const idValido = v => typeof v==="string" && /^[a-z0-9-]{1,64}$/i.test(v) && v!=="host";
+      if(conexoes.has(c) || !idValido(a.chave) || (a.disp!==undefined && !idValido(a.disp))) return;
       if(G.banidos.some(b=>b===a.chave||(a.disp&&b===a.disp))){ c.send({t:"banido"}); return; }
       let j = G.jogadores.find(j=>!j.bot && j.chave===a.chave); // voltou depois de cair
       if(!j){
         if(G.fase==="espera") G.jogadores = G.jogadores.filter(j=>!j.bot);
         if(G.fase!=="espera" || G.jogadores.length>=10){ c.send({t:"recusado"}); return; }
-        let nome = String(a.nome).slice(0,16)||"Jogador";
+        let nome = (typeof a.nome==="string" && a.nome.trim().slice(0,16)) || "Jogador";
         while(G.jogadores.some(x=>x.nome===nome)) nome+="*";
         j = novoJogador(nome,false,a.chave); G.jogadores.push(j);
         conexoes.set(c,j.id); sincronizarBots();
@@ -1641,13 +1656,15 @@ function aoConectar(c){
   c.on("close",()=>{ if(s===sessao) saiu(c); });
 }
 const PREFIXO = "leilao-herois-";
-// Se um dia você criar um servidor TURN próprio (ajuda quem não consegue conectar), cole os dados aqui:
-const SERVIDORES_TURN = []; // ex.: {urls:"turn:servidor:3478",username:"...",credential:"..."}
-try{ window.peerjs.util.defaultConfig.iceServers.push({urls:["stun:stun1.l.google.com:19302","stun:stun.cloudflare.com:3478"]},...SERVIDORES_TURN); }catch(e){}
+// TURN é um servidor de reserva: quando dois jogadores não conseguem se ligar direto, a conversa passa por ele.
+// Crie uma conta gratuita (ex.: expressturn.com ou metered.ca) e cole aqui os dados que o painel mostrar:
+const SERVIDORES_TURN = []; // ex.: {urls:["turn:servidor:3478","turn:servidor:3478?transport=tcp"],username:"...",credential:"..."}
+const ICE = [{urls:["stun:stun.l.google.com:19302","stun:stun.cloudflare.com:3478"]},...SERVIDORES_TURN];
+const novoPeer = id => new Peer(id,{config:{iceServers:ICE,sdpSemantics:"unified-plan"}});
 // abre a sala com o código; se o código ainda estiver ocupado (troca de host), insiste
 function abrirPeerHost(cod,pronto,insistir=0){
   const s = sessao; let abriu = false;
-  peer = new Peer(PREFIXO+cod);
+  peer = novoPeer(PREFIXO+cod);
   peer.on("open",()=>{ if(s!==sessao || abriu) return; abriu = true; pronto(); });
   peer.on("connection",c=>{ if(s===sessao) aoConectar(c); });
   peer.on("disconnected",()=>{ if(s===sessao) religar(); });
@@ -1672,7 +1689,7 @@ function criarSala(){
 }
 function idGuardado(area,nome){
   let v; try{ v=area().getItem(nome); }catch(e){}
-  if(!v){ v=window["id_"+nome] || Math.random().toString(36).slice(2); window["id_"+nome]=v; try{area().setItem(nome,v);}catch(e){} }
+  if(!v){ v=window["id_"+nome] || (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2).padEnd(12,"0")); window["id_"+nome]=v; try{area().setItem(nome,v);}catch(e){} }
   return v;
 }
 const minhaChave = () => idGuardado(()=>sessionStorage,"chave"); // identifica a aba (para voltar depois de cair)
@@ -1681,7 +1698,7 @@ const meuAparelho = () => idGuardado(()=>localStorage,"aparelho"); // identifica
 function conectar(cod,vez=1,trocando=false){
   fecharRede();
   const s = sessao; const maximo = trocando ? 10 : 3; let feito = false;
-  peer = new Peer();
+  peer = novoPeer();
   const falhar = motivo => {
     if(s!==sessao || feito) return;
     feito = true; clearTimeout(prazo);
@@ -2027,7 +2044,7 @@ function desenharMapas(eu){
   if($("mapas").dataset.de===marca) return;
   $("mapas").dataset.de = marca;
   const sel = eu.mapa;
-  const imagem = g => g ? `<img src="${arquivoMapa(g)}" alt="" onerror="this.remove()">` : "";
+  const imagem = g => g ? `<img src="${arquivoMapa(g)}" alt="">` : "";
   const itens = [null,...lista];
   const i = Math.max(0, sel ? itens.findIndex(g=>g && tituloMapa(g)===tituloMapa(sel)) : 0);
   const em = d => itens[(i+d+itens.length)%itens.length];
@@ -2037,6 +2054,7 @@ function desenharMapas(eu){
   const lado = d => `<button type="button" class="mapa lado" data-m="${valor(em(d))}" data-som="passa">${cartao(em(d))}</button>`;
   const seta = (d,t,r) => `<button type="button" class="seta" data-m="${valor(em(d))}" data-som="passa" aria-label="${r}">${t}</button>`;
   $("mapas").innerHTML = lado(-1)+seta(-1,"❮","Mapa anterior")+`<div class="mapa ativo" aria-live="polite">${cartao(em(0))}</div>`+seta(1,"❯","Próximo mapa")+lado(1);
+  for(const i of $("mapas").querySelectorAll("img")){ i.onerror = ()=>i.remove(); if(i.complete && !i.naturalWidth) i.remove(); }
 }
 
 // ===== COMPARTILHAR O CAMPEÃO =====
@@ -2590,6 +2608,84 @@ function confirmarNome(){
 }
 $("confirmar").onclick = confirmarNome;
 try{ $("nome").value = localStorage.getItem("nome")||""; }catch(e){}
+
+// ===== CONTA GOOGLE =====
+// Para ativar: cole o "ID do cliente" criado no Google Cloud Console (não é senha, pode ficar no código).
+const GOOGLE_CLIENT_ID = "";
+const contaSalva = () => { try{ return JSON.parse(localStorage.getItem("google")); }catch(e){ return null; } };
+function mostrarConta(c){
+  mostra("conta",!!c); mostra("googleBotao",!c);
+  if(!c) return;
+  $("contaNome").textContent = c.nome;
+  const foto = /^https:\/\/[a-z0-9-]+\.googleusercontent\.com\//.test(c.foto||"") ? c.foto : "";
+  mostra("contaFoto",!!foto); if(foto) $("contaFoto").src = foto;
+}
+function entrouGoogle(r){
+  let d;
+  try{ d = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(r.credential.split(".")[1].replace(/-/g,"+").replace(/_/g,"/")),x=>x.charCodeAt(0)))); }catch(e){}
+  if(!d || d.aud!==GOOGLE_CLIENT_ID) return aviso("Não deu para entrar com o Google.");
+  const conta = {nome:String(d.name||d.given_name||"Jogador").slice(0,60),foto:String(d.picture||"")};
+  try{ localStorage.setItem("google",JSON.stringify(conta)); }catch(e){} // só nome e foto; o token não é guardado
+  if(!$("nome").value.trim()){ $("nome").value = String(d.given_name||conta.nome).slice(0,16); confirmarNome(); }
+  mostrarConta(conta);
+}
+if(GOOGLE_CLIENT_ID){
+  mostra("google",true); mostrarConta(contaSalva());
+  const g = document.createElement("script"); g.src = "https://accounts.google.com/gsi/client"; g.async = true;
+  g.onload = ()=>{
+    google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID,callback:entrouGoogle});
+    google.accounts.id.renderButton($("googleBotao"),{theme:"outline",size:"medium",text:"signin_with",locale:"pt-BR"});
+  };
+  document.head.appendChild(g);
+}
+$("contaSair").onclick = () => {
+  try{ localStorage.removeItem("google"); }catch(e){}
+  window.google?.accounts.id.disableAutoSelect();
+  mostrarConta(null);
+};
+
+// ===== TESTE DE CONEXÃO =====
+// mostra o que a rede deste aparelho permite; ajuda a descobrir por que alguém não entra
+async function candidatosRede(){
+  const pc = new RTCPeerConnection({iceServers:ICE}), lista = [];
+  try{
+    pc.createDataChannel("teste");
+    const fim = new Promise(ok=>{ setTimeout(ok,8000); pc.onicecandidate = e => e.candidate ? lista.push(e.candidate.candidate.split(" ")) : ok(); });
+    await pc.setLocalDescription(await pc.createOffer());
+    await fim;
+  } finally { pc.close(); }
+  return lista;
+}
+const servidorResponde = () => new Promise(ok=>{
+  if(!window.Peer) return ok(false);
+  const p = novoPeer(); const fim = r => { clearTimeout(t); p.destroy(); ok(r); };
+  const t = setTimeout(()=>fim(false),10000);
+  p.on("open",()=>fim(true)); p.on("error",()=>fim(false));
+});
+async function testarConexao(){
+  const linha = (ok,t) => (ok?"✅ ":"❌ ")+t;
+  $("testar").disabled = true; mostra("diag",true); $("diag").textContent = "Testando, espere uns 10 segundos...";
+  try{
+    const [serv,c] = await Promise.all([servidorResponde(), candidatosRede().catch(()=>[])]);
+    // campos do candidato: [4] endereço, [5] porta, [7] tipo
+    const fora = c.filter(x=>x[7]==="srflx"), reserva = c.some(x=>x[7]==="relay");
+    const ip4 = fora.filter(x=>x[4].includes("."));
+    const restrita = ip4.some(x=>ip4.some(y=>x[4]===y[4] && x[5]!==y[5]));
+    const conclusao = !window.Peer || !serv ? "Este aparelho não alcança o servidor das salas. Tente outro navegador e desligue bloqueadores."
+      : !c.length ? "O navegador está bloqueando a conexão entre jogadores (WebRTC). Tente outro navegador e desligue extensões."
+      : reserva ? "Tudo certo: mesmo em rede difícil, este aparelho consegue usar o servidor de reserva."
+      : !fora.length || restrita ? "Rede restrita: com alguns jogadores a ligação direta não vai fechar. Precisa do servidor de reserva (TURN)."
+      : "A rede parece boa. Se ainda falhar com uma pessoa específica, as duas redes não se ligam direto e precisa do servidor de reserva (TURN).";
+    $("diag").textContent = [
+      linha(!!window.Peer,"Biblioteca online carregada"),
+      linha(serv,"Servidor das salas respondeu"),
+      linha(fora.length>0,"Endereço de internet encontrado (STUN)"+(restrita?" – rede restrita":"")),
+      linha(reserva,SERVIDORES_TURN.length?"Servidor de reserva (TURN)":"Servidor de reserva (TURN): ainda não configurado"),
+      "", conclusao, "", "(toque aqui para fechar)" ].join("\n");
+  } finally { $("testar").disabled = false; }
+}
+$("testar").onclick = testarConexao;
+$("diag").onclick = () => mostra("diag",false);
 
 // faíscas que seguem o cursor na tela inicial
 (()=>{
