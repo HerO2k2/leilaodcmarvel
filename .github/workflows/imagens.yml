@@ -12,7 +12,7 @@ jobs:
   arrumar:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: pip install "pillow>=11.3"
       - run: python tools/otimizar_imagens.py
       - name: Salvar e publicar
